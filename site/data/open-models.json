@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-11-30",
   "quantizations": [
     {
       "id": "q8",
@@ -246,6 +246,1455 @@
   ],
   "models": [
     {
+      "id": "gigachat-3.5-omni-432b-a28b",
+      "name": "GigaChat 3.5 Omni",
+      "family": "GigaChat 3.5",
+      "vendor": "Sber (GigaChat)",
+      "country": "RU",
+      "released": "2026-11-27",
+      "huggingface": "ai-sage/GigaChat3.5-Omni-432B-A28B",
+      "architecture": "moe",
+      "paramsB": 432,
+      "activeParamsB": 28,
+      "nativePrecision": "fp8",
+      "contextWindow": 131072,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "unknown",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "vision-documents",
+        "speech",
+        "agents"
+      ],
+      "strengths": {
+        "en": "Multimodal version of GigaChat 3.5 Ultra (432B MoE, 28B active) that accepts any mix of text, images, audio and video with soundtrack and answers in text; InternViT image/video encoder and GigaAM audio encoder, tool calling via an SGLang parser. The card lists Russian and English.",
+        "de": "Multimodale Version von GigaChat 3.5 Ultra (432 Mrd. MoE, 28 Mrd. aktiv), die beliebige Kombinationen aus Text, Bildern, Audio und Video mit Tonspur annimmt und mit Text antwortet; InternViT-Bild-/Video-Encoder und GigaAM-Audio-Encoder, Tool Calling über einen SGLang-Parser. Die Karte nennt Russisch und Englisch."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B/blob/main/LICENSE.txt",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, copy, modify, redistribute and commercially deploy the model under the MIT license as long as the copyright and permission notice are kept.",
+          "de": "Das Modell darf unter der MIT-Lizenz genutzt, kopiert, verändert, weitergegeben und kommerziell betrieben werden, solange Urheberrechts- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "SGLang"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": []
+      }
+    },
+    {
+      "id": "gigachat4-708b-a41b",
+      "name": "GigaChat 4 708B-A41B",
+      "family": "GigaChat 4",
+      "vendor": "Sber (GigaChat)",
+      "country": "RU",
+      "released": "2026-11-26",
+      "huggingface": "ai-sage/GigaChat4-708B-A41B",
+      "architecture": "moe",
+      "paramsB": 708,
+      "activeParamsB": 41,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "general",
+        "agents",
+        "reasoning",
+        "coding",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Flagship hybrid MoE (708B total, 41B active; Gated DeltaNet plus DeepSeek Sparse Attention) with a 1M-token context, instant and reasoning modes in one model selectable per request, tool calling and structured outputs. The card lists Russian and English; German is not mentioned.",
+        "de": "Hybrides Flaggschiff-MoE (708 Mrd. gesamt, 41 Mrd. aktiv; Gated DeltaNet plus DeepSeek Sparse Attention) mit 1 Mio. Token Kontext, Sofort- und Reasoning-Modus in einem Modell pro Anfrage wählbar, Tool Calling und strukturierten Ausgaben. Die Karte nennt Russisch und Englisch; Deutsch wird nicht erwähnt."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B/blob/main/LICENSE.txt",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, copy, modify, redistribute and commercially deploy the model under the MIT license as long as the copyright and permission notice are kept.",
+          "de": "Das Modell darf unter der MIT-Lizenz genutzt, kopiert, verändert, weitergegeben und kommerziell betrieben werden, solange Urheberrechts- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "ai-sage/GigaChat4-708B-A41B-GGUF",
+        "other": [
+          {
+            "repo": "ai-sage/GigaChat4-708B-A41B-bf16",
+            "format": "BF16 (official)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gigachat4-37b-a4b",
+      "name": "GigaChat 4 37B-A4B",
+      "family": "GigaChat 4",
+      "vendor": "Sber (GigaChat)",
+      "country": "RU",
+      "released": "2026-11-26",
+      "huggingface": "ai-sage/GigaChat4-37B-A4B",
+      "architecture": "moe",
+      "paramsB": 37,
+      "activeParamsB": 4,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "general",
+        "agents",
+        "long-context",
+        "on-device"
+      ],
+      "strengths": {
+        "en": "Compact member of the GigaChat 4 family (37B total, 4B active, hybrid Gated DeltaNet plus sparse attention) with a 1M-token context, instant and reasoning modes, tool calling and structured outputs. The card lists Russian and English; German is not mentioned. Released only under a license for individuals' noncommercial use.",
+        "de": "Kompaktes Mitglied der GigaChat-4-Familie (37 Mrd. gesamt, 4 Mrd. aktiv, hybrid aus Gated DeltaNet und Sparse Attention) mit 1 Mio. Token Kontext, Sofort- und Reasoning-Modus, Tool Calling und strukturierten Ausgaben. Die Karte nennt Russisch und Englisch; Deutsch wird nicht erwähnt. Nur unter einer Lizenz für die nichtkommerzielle Nutzung durch Einzelpersonen veröffentlicht."
+      },
+      "license": {
+        "name": "Noncommercial License for Individuals 1.0",
+        "spdx": null,
+        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/main/LICENSE.txt",
+        "category": "non-commercial",
+        "commercialUse": "no",
+        "selfHosting": "conditions",
+        "offerAsService": "no",
+        "modifications": "conditions",
+        "conditions": {
+          "en": [
+            "All use, modification and distribution of the model and its Derivatives is licensed solely for noncommercial purposes; using the model or Derivatives to generate outputs for commercial purposes is prohibited.",
+            "Permitted purposes are personal use: research, experiment and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits or religious observance, without anticipated commercial application.",
+            "Use by charitable organizations, educational institutions, public research organizations, public safety or health organizations, environmental protection organizations and government institutions is prohibited under this license.",
+            "Derivatives include modified versions, adapters, derived model components and models trained to reproduce or transfer its capabilities using it as a teacher or its outputs as training data.",
+            "When distributing the model or Derivatives: include a copy of the terms, keep copyright and license notices, offer recipients the same terms directly from the licensor and grant no conflicting permissions.",
+            "No sublicensing or transfer of the licenses; the patent license ends if you make a written patent infringement claim about the software.",
+            "A violation can be cured within 10 days of written notice; otherwise all licenses end immediately."
+          ],
+          "de": [
+            "Nutzung, Veränderung und Weitergabe des Modells und seiner Derivate sind ausschließlich für nichtkommerzielle Zwecke lizenziert; die Nutzung des Modells oder von Derivaten, um Ausgaben für kommerzielle Zwecke zu erzeugen, ist untersagt.",
+            "Zulässige Zwecke sind persönliche Nutzung: Forschung, Experimente und Tests zum Nutzen des öffentlichen Wissens, persönliches Studium, private Unterhaltung, Hobbyprojekte, Liebhaberei oder religiöse Betätigung, jeweils ohne absehbare kommerzielle Anwendung.",
+            "Die Nutzung durch gemeinnützige Organisationen, Bildungseinrichtungen, öffentliche Forschungseinrichtungen, Organisationen der öffentlichen Sicherheit oder Gesundheit, Umweltschutzorganisationen und staatliche Institutionen ist nach dieser Lizenz untersagt.",
+            "Derivate umfassen veränderte Fassungen, Adapter, abgeleitete Modellkomponenten und Modelle, die darauf trainiert wurden, seine Fähigkeiten nachzubilden oder zu übertragen, indem es als Lehrer oder seine Ausgaben als Trainingsdaten dienen.",
+            "Bei Weitergabe des Modells oder von Derivaten: eine Kopie der Bedingungen beilegen, Urheberrechts- und Lizenzhinweise behalten, Empfängern dasselbe Angebot direkt vom Lizenzgeber machen und keine widersprechenden Rechte einräumen.",
+            "Keine Unterlizenzierung oder Übertragung der Lizenzen; die Patentlizenz endet, wenn Sie schriftlich eine Patentverletzung durch die Software geltend machen.",
+            "Ein Verstoß kann innerhalb von 10 Tagen nach schriftlicher Mitteilung geheilt werden; andernfalls enden alle Lizenzen sofort."
+          ]
+        },
+        "summary": {
+          "en": "Free for personal, noncommercial use, modification and sharing by individuals only; any commercial use, and use by organizations such as universities, charities or government bodies, is not covered.",
+          "de": "Kostenlos nur für persönliche, nichtkommerzielle Nutzung, Veränderung und Weitergabe durch Einzelpersonen; jede kommerzielle Nutzung sowie die Nutzung durch Organisationen wie Hochschulen, gemeinnützige Einrichtungen oder Behörden ist nicht abgedeckt."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "ai-sage/GigaChat4-37B-A4B-GGUF",
+        "other": [
+          {
+            "repo": "ai-sage/GigaChat4-37B-A4B-bf16",
+            "format": "BF16 (official)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hy-mt3-30b-a3b",
+      "name": "Hy-MT3-30B-A3B",
+      "family": "Hy-MT3 (Tencent Hy translation)",
+      "vendor": "Tencent",
+      "country": "CN",
+      "released": "2026-11-24",
+      "huggingface": "tencent/Hy-MT3-30B-A3B",
+      "architecture": "moe",
+      "paramsB": 30.1,
+      "activeParamsB": 3,
+      "nativePrecision": "bf16",
+      "contextWindow": 8192,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "unknown",
+      "toolCalling": "unknown",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 102,
+        "german": "yes"
+      },
+      "bestFor": [
+        "translation",
+        "multilingual"
+      ],
+      "strengths": {
+        "en": "Translation-specialized mixture-of-experts model (30B parameters, 3B active) of the Tencent Hy family covering 102 languages, German included. The card reports the best overall result among all evaluated models in non-thinking mode, strong game-localization and image-translation (OCR cascade) results, and instruction following for terminology, style, delimiters and structured data. The card gives 8,192 tokens as the maximum context.",
+        "de": "Auf Übersetzung spezialisiertes Mixture-of-Experts-Modell (30 Mrd. Parameter, 3 Mrd. aktiv) der Tencent-Hy-Familie mit 102 Sprachen, darunter Deutsch. Die Modellkarte nennt das beste Gesamtergebnis aller bewerteten Modelle im Nicht-Denkmodus, starke Ergebnisse bei Spiele-Lokalisierung und Bildübersetzung (OCR-Kaskade) sowie Anweisungsbefolgung bei Terminologie, Stil, Trennzeichen und strukturierten Daten. Als maximaler Kontext werden 8.192 Token angegeben."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/blob/main/LICENSE.txt",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model for any purpose, including commercially, as long as the license and notices are kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "tencent/Hy-MT3-30B-A3B-GGUF",
+        "other": [
+          {
+            "repo": "tencent/Hy-MT3-30B-A3B-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hy-mt3-7b",
+      "name": "Hy-MT3-7B",
+      "family": "Hy-MT3 (Tencent Hy translation)",
+      "vendor": "Tencent",
+      "country": "CN",
+      "released": "2026-11-24",
+      "huggingface": "tencent/Hy-MT3-7B",
+      "architecture": "dense",
+      "paramsB": 7.5,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 8192,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "unknown",
+      "toolCalling": "unknown",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 102,
+        "german": "yes"
+      },
+      "bestFor": [
+        "translation",
+        "multilingual"
+      ],
+      "strengths": {
+        "en": "Translation-specialized dense model with 7B parameters from the Tencent Hy family, covering 102 languages including German, with the same instruction types as the 30B model (terminology, style, delimiters, structured data). The card gives 8,192 tokens as the maximum context.",
+        "de": "Auf Übersetzung spezialisiertes dichtes Modell mit 7 Mrd. Parametern aus der Tencent-Hy-Familie mit 102 Sprachen, darunter Deutsch, und denselben Anweisungstypen wie das 30B-Modell (Terminologie, Stil, Trennzeichen, strukturierte Daten). Als maximaler Kontext werden 8.192 Token angegeben."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/tencent/Hy-MT3-7B/blob/main/LICENSE.txt",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model for any purpose, including commercially, as long as the license and notices are kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "tencent/Hy-MT3-7B-GGUF",
+        "other": [
+          {
+            "repo": "tencent/Hy-MT3-7B-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hy-mt3-1.8b",
+      "name": "Hy-MT3-1.8B",
+      "family": "Hy-MT3 (Tencent Hy translation)",
+      "vendor": "Tencent",
+      "country": "CN",
+      "released": "2026-11-24",
+      "huggingface": "tencent/Hy-MT3-1.8B",
+      "architecture": "dense",
+      "paramsB": 1.79,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 8192,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "unknown",
+      "toolCalling": "unknown",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 102,
+        "german": "yes"
+      },
+      "bestFor": [
+        "translation",
+        "multilingual"
+      ],
+      "strengths": {
+        "en": "Lightweight translation model with 1.8B parameters from the Tencent Hy family, covering 102 languages including German; the card says it outperforms commercial translation APIs such as iFlytek Translator, Microsoft Translator and Qwen-MT-Flash on general translation. The card gives 8,192 tokens as the maximum context.",
+        "de": "Leichtgewichtiges Übersetzungsmodell mit 1,8 Mrd. Parametern aus der Tencent-Hy-Familie mit 102 Sprachen, darunter Deutsch; laut Modellkarte schlägt es kommerzielle Übersetzungs-APIs wie iFlytek Translator, Microsoft Translator und Qwen-MT-Flash bei allgemeiner Übersetzung. Als maximaler Kontext werden 8.192 Token angegeben."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/blob/main/LICENSE.txt",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model for any purpose, including commercially, as long as the license and notices are kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "tencent/Hy-MT3-1.8B-GGUF",
+        "other": [
+          {
+            "repo": "tencent/Hy-MT3-1.8B-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "raon-1-mini",
+      "name": "Raon-1 mini",
+      "family": "Raon",
+      "vendor": "KRAFTON",
+      "country": "KR",
+      "released": "2026-11-24",
+      "huggingface": "KRAFTON/Raon-1-mini",
+      "architecture": "moe",
+      "paramsB": 28.8,
+      "activeParamsB": 4.3,
+      "nativePrecision": "fp8",
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 7,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "multilingual",
+        "agents",
+        "reasoning",
+        "general"
+      ],
+      "strengths": {
+        "en": "30B-A4B MoE trained from scratch by KRAFTON AI with strong Korean conversation and agentic abilities, a 262,144-token context, tool calling (Hermes Agent, Pi, OpenCode) and six reasoning-effort levels from none to max; trained on Korean, English, Japanese, Chinese, Spanish, French and Thai.",
+        "de": "Von KRAFTON AI von Grund auf trainiertes 30B-A4B-MoE mit starker koreanischer Gesprächs- und Agentenleistung, 262.144 Token Kontext, Tool Calling (Hermes Agent, Pi, OpenCode) und sechs Denkaufwand-Stufen von none bis max; trainiert auf Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Französisch und Thai."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model under Apache 2.0, including a patent grant, as long as license and notices are kept.",
+          "de": "Das Modell darf unter Apache 2.0 einschließlich Patentlizenz genutzt, verändert, weitergegeben und kommerziell betrieben werden, solange Lizenz und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the NVFP4 build fits a full 256K-token request in 24 GB of VRAM (BF16 KV cache); the highlights mention 20 GiB for NVFP4 with 256K context.",
+        "de": "Laut Karte passt die NVFP4-Variante mit einer vollen 256K-Token-Anfrage in 24 GB VRAM (KV-Cache in BF16); die Highlights nennen 20 GiB für NVFP4 mit 256K Kontext."
+      },
+      "serving": [
+        "Transformers",
+        "vLLM",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "KRAFTON/Raon-1-mini-gguf",
+        "other": [
+          {
+            "repo": "KRAFTON/Raon-1-mini-nvfp4",
+            "format": "NVFP4 (official)"
+          },
+          {
+            "repo": "KRAFTON/Raon-1-mini-mlx",
+            "format": "MLX (official)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ernie-5.5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "family": "ERNIE 5.5",
+      "vendor": "Baidu",
+      "country": "CN",
+      "released": "2026-11-23",
+      "huggingface": "baidu/ERNIE-5.5-Flash-Preview",
+      "architecture": "moe",
+      "paramsB": 280,
+      "activeParamsB": 14,
+      "nativePrecision": "fp4",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 2,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "coding",
+        "agents",
+        "long-context",
+        "reasoning"
+      ],
+      "strengths": {
+        "en": "First post-trained model of ERNIE 5.5 Flash: 280B mixture-of-experts with 14B active parameters and a 1-million-token context, trained for coding and game development, 3D modeling, knowledge work and video creation. Routed experts ship as FP4 (W4A8, quantization-aware trained) with a DSpark draft head for fast decoding. The card calls it an intermediate checkpoint, post-training is ongoing.",
+        "de": "Erstes nachtrainiertes Modell von ERNIE 5.5 Flash: 280 Mrd. Parameter als Mixture of Experts mit 14 Mrd. aktiven Parametern und 1 Mio. Token Kontext, trainiert für Programmieren und Spieleentwicklung, 3D-Modellierung, Wissensarbeit und Videoerstellung. Die Experten liegen als FP4 vor (W4A8, quantisierungsbewusst trainiert), dazu ein DSpark-Draft-Kopf für schnelles Dekodieren. Laut Modellkarte ein Zwischenstand, das Nachtraining läuft weiter."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model for any purpose, including commercially, as long as the license and notices are kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the SGLang and vLLM examples run on 4 GPUs (tensor parallel 4 / data parallel 4) at a 131,072-token context, FP4 expert weights need FP4 kernels (otherwise use the FP8 or BF16 repository), and both servers accept up to 1,048,576 tokens.",
+        "de": "Laut Modellkarte laufen die SGLang- und vLLM-Beispiele auf 4 GPUs (Tensor-Parallelität 4 / Daten-Parallelität 4) mit 131.072 Token Kontext; die FP4-Expertengewichte brauchen FP4-Kernel (sonst das FP8- oder BF16-Repository nutzen), beide Server akzeptieren bis zu 1.048.576 Token."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": [
+          {
+            "repo": "baidu/ERNIE-5.5-Flash-Preview-FP8",
+            "format": "FP8"
+          },
+          {
+            "repo": "baidu/ERNIE-5.5-Flash-Preview-BF16",
+            "format": "BF16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ling-3.2-air",
+      "name": "Ling-3.2-air",
+      "family": "Ling",
+      "vendor": "inclusionAI (Ant Group)",
+      "country": "CN",
+      "released": "2026-11-23",
+      "huggingface": "inclusionAI/Ling-3.2-air",
+      "architecture": "moe",
+      "paramsB": 127.9,
+      "activeParamsB": 5.5,
+      "nativePrecision": "fp8",
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "vision-documents",
+        "reasoning",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Natively multimodal hybrid-linear mixture-of-experts model with 124B parameters in total and only 5.5B active, a 256K-token context and text, image and video input. The card reports large gains over its predecessor in workflow automation and reasoning over professional documents (AutomationBench-AA 15.7% to 61%, AA-Briefcase Elo 987 to 1340, Terminal-Bench 4.0 0% to 27%) and an 87.7% criterion pass rate on Harvey LAB-AA.",
+        "de": "Nativ multimodales, hybrid-lineares Mixture-of-Experts-Modell mit 124 Mrd. Parametern insgesamt und nur 5,5 Mrd. aktiv, 256K Token Kontext sowie Text-, Bild- und Videoeingabe. Die Modellkarte nennt deutliche Fortschritte gegenüber dem Vorgänger bei Workflow-Automatisierung und Schlussfolgern über Fachdokumente (AutomationBench-AA 15,7 % auf 61 %, AA-Briefcase-Elo 987 auf 1340, Terminal-Bench 4.0 0 % auf 27 %) und 87,7 % Kriterien-Erfüllung bei Harvey LAB-AA."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and sell the model for any purpose, including commercially, as long as the copyright and license notice is kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, weitergegeben und verkauft werden, solange Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: recommended recipe for a 256K context on 4 GPUs with 141 GB (H20-3e / H200) or on a 4-GPU Blackwell node (B300 / GB300); on 80 GB cards (H100 / H800) scale out to 8 GPUs.",
+        "de": "Laut Modellkarte empfiehlt sich für 256K Kontext ein Aufbau mit 4 GPUs à 141 GB (H20-3e / H200) oder ein Blackwell-Knoten mit 4 GPUs (B300 / GB300); bei 80-GB-Karten (H100 / H800) auf 8 GPUs ausweiten."
+      },
+      "serving": [
+        "SGLang",
+        "vLLM"
+      ],
+      "quantized": {
+        "gguf": "bartowski/Ling-3.2-air-GGUF",
+        "other": []
+      }
+    },
+    {
+      "id": "kolibri-1.1",
+      "name": "Kolibri 1.1",
+      "family": "Kolibri",
+      "vendor": "Aleph Alpha",
+      "country": "DE",
+      "released": "2026-11-23",
+      "huggingface": "Aleph-Alpha/Kolibri-1.1",
+      "architecture": "moe",
+      "paramsB": 75.1,
+      "activeParamsB": 3.44,
+      "nativePrecision": "fp8",
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": 2,
+        "german": "yes"
+      },
+      "bestFor": [
+        "multilingual",
+        "reasoning",
+        "rag",
+        "agents",
+        "coding"
+      ],
+      "strengths": {
+        "en": "German-and-English MoE reasoning model (75B total, 3.44B active) with sparse attention for cheaper long contexts (262,144 tokens native, up to 1,048,576), a German-optimized tokenizer, tool calling and structured output; thinking can be set to low/medium/high or switched off. Two languages by design.",
+        "de": "Deutsch-englisches MoE-Reasoning-Modell (75 Mrd. gesamt, 3,44 Mrd. aktiv) mit Sparse Attention für günstigere lange Kontexte (262.144 Token nativ, bis 1.048.576), auf Deutsch optimiertem Tokenizer, Tool Calling und strukturierter Ausgabe; das Denken lässt sich auf low/medium/high stellen oder abschalten. Bewusst nur zwei Sprachen."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model under Apache 2.0, including a patent grant, as long as license and notices are kept.",
+          "de": "Das Modell darf unter Apache 2.0 einschließlich Patentlizenz genutzt, verändert, weitergegeben und kommerziell betrieben werden, solange Lizenz und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: model memory footprint about 77.6 GB; minimum 2x H100 SXM5, 2x H200, 1x B200 or 1x B300; recommended 4x H100 SXM5, 2x H200, 2x B200 or 1x B300.",
+        "de": "Laut Karte rund 77,6 GB Speicherbedarf für das Modell; Minimum 2x H100 SXM5, 2x H200, 1x B200 oder 1x B300; empfohlen 4x H100 SXM5, 2x H200, 2x B200 oder 1x B300."
+      },
+      "serving": [
+        "vLLM",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "Aleph-Alpha/Kolibri-1.1-GGUF",
+        "other": []
+      }
+    },
+    {
+      "id": "hy4",
+      "name": "Hy4",
+      "family": "Hy4 (Tencent Hunyuan)",
+      "vendor": "Tencent",
+      "country": "CN",
+      "released": "2026-11-20",
+      "huggingface": "tencent/Hy4",
+      "architecture": "moe",
+      "paramsB": 774.4,
+      "activeParamsB": 49,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "long-context",
+        "vision-documents"
+      ],
+      "strengths": {
+        "en": "Tencent's flagship mixture-of-experts model with 770B parameters (49B active), a 1-million-token context and image understanding, built on gated sparse attention. The card names gains in vision and computer use, front-end and game development, finance and office workflows, research and long-horizon assistant tasks, and says the model ranks first among open-weight models on its internal finance evaluation; reasoning effort can be switched between high and off.",
+        "de": "Tencents Flaggschiff als Mixture-of-Experts-Modell mit 770 Mrd. Parametern (49 Mrd. aktiv), 1 Mio. Token Kontext und Bildverständnis, aufgebaut auf Gated Sparse Attention. Die Modellkarte nennt Fortschritte bei Vision und Computernutzung, Frontend- und Spieleentwicklung, Finanz- und Büroabläufen, Forschung und langen Assistenzaufgaben und sieht das Modell in der eigenen Finanzbewertung unter den offenen Modellen vorn; der Reasoning-Aufwand lässt sich zwischen hoch und aus umschalten."
+      },
+      "license": {
+        "name": "Tencent Hy License 1.0",
+        "spdx": null,
+        "url": "https://huggingface.co/tencent/Hy4/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "Apache-2.0-style duties on redistribution: give recipients a copy of the license, mark modified files, and keep copyright, patent, trademark and attribution notices (and the NOTICE file, if any). Fine-tuned, quantized, distilled, merged or pruned versions count as derivative works.",
+            "If you operate a \"MaaS\" business (giving third parties remote access to model inference or fine-tuning, e.g. via API) and your aggregate worldwide gross revenue exceeds US$50 million in any consecutive 12 months (whether or not it comes from the model), you need a separate written license from Tencent before using the model or derivatives.",
+            "A MaaS operator also needs a separate license before using the model or derivatives in or for any product or service with more than 100 million monthly active users in any calendar month.",
+            "Internal use is exempt as long as neither the model, nor derivatives, nor their outputs are made available to third parties.",
+            "Not counted as MaaS: end-user products whose model capabilities are confined to specific features or workflows without general-purpose model access, and merely relaying requests to an independently operated third-party model service.",
+            "Terms you add for derivatives must not remove or limit the MaaS terms, which bind every recipient. Patent licenses end if you sue alleging that the model infringes a patent."
+          ],
+          "de": [
+            "Weitergabepflichten wie bei Apache 2.0: Empfängern eine Kopie der Lizenz mitgeben, geänderte Dateien kennzeichnen sowie Urheberrechts-, Patent-, Marken- und Zuschreibungshinweise (und eine vorhandene NOTICE-Datei) erhalten. Feinabgestimmte, quantisierte, destillierte, zusammengeführte oder beschnittene Fassungen gelten als abgeleitete Werke.",
+            "Wer ein „MaaS“-Geschäft betreibt (Dritten Fernzugriff auf Inferenz oder Fine-Tuning geben, etwa per API) und als Gruppe weltweit in zwölf aufeinanderfolgenden Monaten mehr als 50 Millionen US-Dollar Bruttoumsatz erzielt (gleich ob aus dem Modell oder nicht), braucht vor der Nutzung des Modells oder seiner Ableitungen eine gesonderte schriftliche Lizenz von Tencent.",
+            "Ein MaaS-Betreiber braucht außerdem eine gesonderte Lizenz, bevor er Modell oder Ableitungen in oder für ein Produkt oder einen Dienst mit mehr als 100 Millionen monatlich aktiven Nutzern in einem Kalendermonat einsetzt.",
+            "Die interne Nutzung ist ausgenommen, solange weder Modell noch Ableitungen noch deren Ausgaben Dritten zugänglich gemacht werden.",
+            "Nicht als MaaS zählen Endnutzerprodukte, in denen die Modellfähigkeiten auf einzelne Funktionen oder Abläufe beschränkt sind und kein allgemeiner Modellzugriff besteht, sowie das bloße Weiterleiten von Anfragen an einen unabhängig betriebenen fremden Modelldienst.",
+            "Eigene Bedingungen für Ableitungen dürfen die MaaS-Regeln nicht aufheben oder einschränken; sie gelten für jeden Empfänger. Patentlizenzen enden, wenn Sie klagen und behaupten, das Modell verletze ein Patent."
+          ]
+        },
+        "summary": {
+          "en": "Apache-2.0-based terms allow use, modification, redistribution and commercial deployment; operators of a model-as-a-service business with more than 50 million US dollars revenue (or a product with more than 100 million monthly users) need a separate license from Tencent, internal use is exempt.",
+          "de": "Auf Apache 2.0 beruhende Bedingungen erlauben Nutzung, Veränderung, Weitergabe und kommerziellen Betrieb; Betreiber eines Model-as-a-Service-Geschäfts mit mehr als 50 Millionen US-Dollar Umsatz (oder eines Produkts mit mehr als 100 Millionen monatlichen Nutzern) brauchen eine gesonderte Lizenz von Tencent, die interne Nutzung ist ausgenommen."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the vLLM and SGLang examples serve Hy4-FP8 with tensor parallelism across 8 GPUs (prebuilt images vllm/vllm-openai:hy4 and lmsysorg/sglang:hy4); a built-in DFly2 drafter (3.3B parameters) supports speculative decoding.",
+        "de": "Laut Modellkarte bedienen die vLLM- und SGLang-Beispiele Hy4-FP8 mit Tensor-Parallelität über 8 GPUs (fertige Images vllm/vllm-openai:hy4 und lmsysorg/sglang:hy4); ein eingebauter DFly2-Drafter (3,3 Mrd. Parameter) unterstützt spekulatives Dekodieren."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang"
+      ],
+      "quantized": {
+        "gguf": "AngelSlim/Hy4-GGUF",
+        "other": [
+          {
+            "repo": "tencent/Hy4-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "family": "Inkling 2",
+      "vendor": "Thinking Machines Lab",
+      "country": "US",
+      "released": "2026-11-20",
+      "huggingface": "thinkingmachines/Inkling-2-Mini",
+      "architecture": "moe",
+      "paramsB": 26.4,
+      "activeParamsB": 3.4,
+      "nativePrecision": "fp4",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "general",
+        "coding",
+        "agents",
+        "on-device"
+      ],
+      "strengths": {
+        "en": "Small multimodal looped MoE (26.4B total, 3.4B active; the middle layers run three times, about 5.4B effective active parameters per token) that fits local hardware, with a 1M-token context, tool use and an adjustable thinking effort. Natively trained in mixed NVFP4/MXFP8 (about 20 GB).",
+        "de": "Kleines multimodales Looped-MoE (26,4 Mrd. gesamt, 3,4 Mrd. aktiv; die mittleren Schichten laufen dreimal, rund 5,4 Mrd. effektiv aktive Parameter pro Token) für lokale Hardware, mit 1 Mio. Token Kontext, Tool-Nutzung und einstellbarem Denkaufwand. Nativ in gemischtem NVFP4/MXFP8 trainiert (rund 20 GB)."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model under Apache 2.0, including a patent grant, as long as license and notices are kept.",
+          "de": "Das Modell darf unter Apache 2.0 einschließlich Patentlizenz genutzt, verändert, weitergegeben und kommerziell betrieben werden, solange Lizenz und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: one checkpoint of about 20 GB (mixed NVFP4 and MXFP8); runs on one NVIDIA DGX Spark or Apple silicon with 32 GB or more memory; other GPUs and platforms work, 32 GB or more VRAM recommended.",
+        "de": "Laut Karte ein Checkpoint von rund 20 GB (gemischt NVFP4 und MXFP8); läuft auf einer NVIDIA DGX Spark oder Apple Silicon mit mindestens 32 GB Speicher; andere GPUs und Plattformen sind möglich, empfohlen werden mindestens 32 GB VRAM."
+      },
+      "serving": [
+        "SGLang",
+        "vLLM",
+        "TokenSpeed",
+        "Unsloth",
+        "llama.cpp",
+        "Ollama",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "unsloth/Inkling-2-Mini-GGUF",
+        "other": [
+          {
+            "repo": "ggml-org/Inkling-2-Mini-GGUF",
+            "format": "GGUF"
+          },
+          {
+            "repo": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+            "format": "MLX 4-bit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aion-1.0-instruct-2.3b",
+      "name": "Aion 1.0 Instruct",
+      "family": "Aion",
+      "vendor": "Microsoft",
+      "country": "US",
+      "released": "2026-11-18",
+      "huggingface": "microsoft/Aion-1.0-Instruct-2.3B",
+      "architecture": "dense",
+      "paramsB": 2.29,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 32768,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "none",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 8,
+        "german": "yes"
+      },
+      "bestFor": [
+        "on-device",
+        "general",
+        "multilingual"
+      ],
+      "strengths": {
+        "en": "Small on-device language model of Microsoft's Windows team (preview of the future Windows OS SLM) for document comprehension, summarizing, rewriting, Q&A and chat with a 32K-token context and a documented tool-call format; supports English, German, Spanish, Portuguese, Italian, French, Chinese and Japanese. Not trained for world knowledge; custom code needs trust_remote_code.",
+        "de": "Kleines On-Device-Sprachmodell des Windows-Teams von Microsoft (Vorschau auf das künftige Windows-OS-SLM) für Dokumentverständnis, Zusammenfassen, Umschreiben, Fragen und Chat mit 32K Token Kontext und dokumentiertem Tool-Call-Format; unterstützt Englisch, Deutsch, Spanisch, Portugiesisch, Italienisch, Französisch, Chinesisch und Japanisch. Nicht auf Weltwissen trainiert; der Custom-Code erfordert trust_remote_code."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, copy, modify, redistribute and commercially deploy the model under the MIT license as long as the copyright and permission notice are kept.",
+          "de": "Das Modell darf unter der MIT-Lizenz genutzt, kopiert, verändert, weitergegeben und kommerziell betrieben werden, solange Urheberrechts- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "AtomicChat/Aion-1.0-Instruct-2.3B-GGUF",
+        "other": [
+          {
+            "repo": "microsoft/Aion-1.0-Instruct-2.3B-ONNX-WebGPU",
+            "format": "ONNX (WebGPU, official)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hy4-flash",
+      "name": "Hy4 flash",
+      "family": "Hy4 (Tencent Hunyuan)",
+      "vendor": "Tencent",
+      "country": "CN",
+      "released": "2026-11-17",
+      "huggingface": "tencent/Hy4-flash",
+      "architecture": "moe",
+      "paramsB": 220.3,
+      "activeParamsB": 12,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "long-context",
+        "vision-documents",
+        "general"
+      ],
+      "strengths": {
+        "en": "Cost-efficient sibling of Hy4: 220B parameters in total (64B of them n-gram embedding parameters) with 12B active, a 1-million-token context and text and image input. Hybrid sparse and sliding-window attention cuts the KV cache to a sixth of Hy4; the card recommends it for everyday productivity work (deep search, documents, slides, simple front ends, computer use) and Hy4 for long-horizon software engineering.",
+        "de": "Kostengünstiges Schwestermodell von Hy4: 220 Mrd. Parameter insgesamt (davon 64 Mrd. N-Gramm-Embedding-Parameter), 12 Mrd. aktiv, 1 Mio. Token Kontext und Text- und Bildeingabe. Hybride Sparse- und Sliding-Window-Attention senkt den KV-Cache auf ein Sechstel von Hy4; die Modellkarte empfiehlt es für alltägliche Produktivitätsaufgaben (Tiefensuche, Dokumente, Folien, einfache Frontends, Computernutzung) und Hy4 für langfristige Softwareentwicklung."
+      },
+      "license": {
+        "name": "Tencent Hy License 1.0",
+        "spdx": null,
+        "url": "https://huggingface.co/tencent/Hy4-flash/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "Apache-2.0-style duties on redistribution: give recipients a copy of the license, mark modified files, and keep copyright, patent, trademark and attribution notices (and the NOTICE file, if any). Fine-tuned, quantized, distilled, merged or pruned versions count as derivative works.",
+            "If you operate a \"MaaS\" business (giving third parties remote access to model inference or fine-tuning, e.g. via API) and your aggregate worldwide gross revenue exceeds US$50 million in any consecutive 12 months (whether or not it comes from the model), you need a separate written license from Tencent before using the model or derivatives.",
+            "A MaaS operator also needs a separate license before using the model or derivatives in or for any product or service with more than 100 million monthly active users in any calendar month.",
+            "Internal use is exempt as long as neither the model, nor derivatives, nor their outputs are made available to third parties.",
+            "Not counted as MaaS: end-user products whose model capabilities are confined to specific features or workflows without general-purpose model access, and merely relaying requests to an independently operated third-party model service.",
+            "Terms you add for derivatives must not remove or limit the MaaS terms, which bind every recipient. Patent licenses end if you sue alleging that the model infringes a patent."
+          ],
+          "de": [
+            "Weitergabepflichten wie bei Apache 2.0: Empfängern eine Kopie der Lizenz mitgeben, geänderte Dateien kennzeichnen sowie Urheberrechts-, Patent-, Marken- und Zuschreibungshinweise (und eine vorhandene NOTICE-Datei) erhalten. Feinabgestimmte, quantisierte, destillierte, zusammengeführte oder beschnittene Fassungen gelten als abgeleitete Werke.",
+            "Wer ein „MaaS“-Geschäft betreibt (Dritten Fernzugriff auf Inferenz oder Fine-Tuning geben, etwa per API) und als Gruppe weltweit in zwölf aufeinanderfolgenden Monaten mehr als 50 Millionen US-Dollar Bruttoumsatz erzielt (gleich ob aus dem Modell oder nicht), braucht vor der Nutzung des Modells oder seiner Ableitungen eine gesonderte schriftliche Lizenz von Tencent.",
+            "Ein MaaS-Betreiber braucht außerdem eine gesonderte Lizenz, bevor er Modell oder Ableitungen in oder für ein Produkt oder einen Dienst mit mehr als 100 Millionen monatlich aktiven Nutzern in einem Kalendermonat einsetzt.",
+            "Die interne Nutzung ist ausgenommen, solange weder Modell noch Ableitungen noch deren Ausgaben Dritten zugänglich gemacht werden.",
+            "Nicht als MaaS zählen Endnutzerprodukte, in denen die Modellfähigkeiten auf einzelne Funktionen oder Abläufe beschränkt sind und kein allgemeiner Modellzugriff besteht, sowie das bloße Weiterleiten von Anfragen an einen unabhängig betriebenen fremden Modelldienst.",
+            "Eigene Bedingungen für Ableitungen dürfen die MaaS-Regeln nicht aufheben oder einschränken; sie gelten für jeden Empfänger. Patentlizenzen enden, wenn Sie klagen und behaupten, das Modell verletze ein Patent."
+          ]
+        },
+        "summary": {
+          "en": "Apache-2.0-based terms allow use, modification, redistribution and commercial deployment; operators of a model-as-a-service business with more than 50 million US dollars revenue (or a product with more than 100 million monthly users) need a separate license from Tencent, internal use is exempt.",
+          "de": "Auf Apache 2.0 beruhende Bedingungen erlauben Nutzung, Veränderung, Weitergabe und kommerziellen Betrieb; Betreiber eines Model-as-a-Service-Geschäfts mit mehr als 50 Millionen US-Dollar Umsatz (oder eines Produkts mit mehr als 100 Millionen monatlichen Nutzern) brauchen eine gesonderte Lizenz von Tencent, die interne Nutzung ist ausgenommen."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the vLLM and SGLang examples serve Hy4-flash-FP8 with tensor parallelism across 8 GPUs (prebuilt images vllm/vllm-openai:hy4-flash and lmsysorg/sglang:hy4-flash); a built-in DFly2 drafter (0.85B parameters) supports speculative decoding.",
+        "de": "Laut Modellkarte bedienen die vLLM- und SGLang-Beispiele Hy4-flash-FP8 mit Tensor-Parallelität über 8 GPUs (fertige Images vllm/vllm-openai:hy4-flash und lmsysorg/sglang:hy4-flash); ein eingebauter DFly2-Drafter (0,85 Mrd. Parameter) unterstützt spekulatives Dekodieren."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "AngelSlim/Hy4-flash-GGUF",
+        "other": [
+          {
+            "repo": "tencent/Hy4-flash-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sarvam-105b-1711",
+      "name": "Sarvam-105B-1711",
+      "family": "Sarvam",
+      "vendor": "Sarvam AI",
+      "country": "IN",
+      "released": "2026-11-17",
+      "huggingface": "sarvamai/sarvam-105b-1711-bf16",
+      "architecture": "moe",
+      "paramsB": 106,
+      "activeParamsB": 10.3,
+      "nativePrecision": "bf16",
+      "contextWindow": 131072,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "reasoning",
+        "multilingual",
+        "coding"
+      ],
+      "strengths": {
+        "en": "Further post-training of Sarvam-105B (105B mixture-of-experts, 10.3B active) for tool calling, instruction following, agentic tasks and Indian languages. The card reports IFEval 96.5, tau2-Bench 85.5, AIME 2026 89.7 and LiveCodeBench v6 75.3 in thinking mode; thinking is on by default and can be switched off per request.",
+        "de": "Weiteres Nachtraining von Sarvam-105B (105 Mrd. Parameter als Mixture of Experts, 10,3 Mrd. aktiv) für Tool-Aufrufe, Anweisungsbefolgung, agentische Aufgaben und indische Sprachen. Die Modellkarte nennt im Denkmodus IFEval 96,5, tau2-Bench 85,5, AIME 2026 89,7 und LiveCodeBench v6 75,3; das Denken ist standardmäßig an und lässt sich pro Anfrage abschalten."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model for any purpose, including commercially, as long as the license and notices are kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: throughput is measured with the NVFP4 build on one B200 GPU (128k context) and on one RTX PRO 6000 Blackwell GPU with 96 GB (50k context); the vLLM example runs with tensor parallel 1 and a 131,072-token context.",
+        "de": "Laut Modellkarte wurde der Durchsatz mit dem NVFP4-Build auf einer B200-GPU (128k Kontext) und auf einer RTX PRO 6000 Blackwell mit 96 GB (50k Kontext) gemessen; das vLLM-Beispiel läuft mit Tensor-Parallelität 1 und 131.072 Token Kontext."
+      },
+      "serving": [
+        "vLLM"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": [
+          {
+            "repo": "sarvamai/sarvam-105b-1711",
+            "format": "NVFP4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sage-s2.1-flash",
+      "name": "Sage S2.1 Flash",
+      "family": "Sage (Shanghai AI Laboratory)",
+      "vendor": "Shanghai AI Laboratory (InternLM)",
+      "country": "CN",
+      "released": "2026-11-15",
+      "huggingface": "internlm/Sage-S2.1-Flash",
+      "architecture": "moe",
+      "paramsB": 321.3,
+      "activeParamsB": 18,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "unknown",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "math-science",
+        "coding",
+        "vision-documents"
+      ],
+      "strengths": {
+        "en": "Scientific multimodal model on the GLM-5.3-Flash architecture (320B parameters, 18B active, 1M-token context) for research tasks with several rounds of analysis and verification; scientific projectors feed molecular graphs, crystal structures and protein data into the model, next to retrieval, programming and tool use. The card reports first place on MLE-bench Lite (90.3), OfficeQA Pro, Harvey LAB and SpreadsheetBench 2 among six compared models.",
+        "de": "Wissenschaftliches multimodales Modell auf der GLM-5.3-Flash-Architektur (320 Mrd. Parameter, 18 Mrd. aktiv, 1 Mio. Token Kontext) für Forschungsaufgaben mit mehreren Analyse- und Prüfrunden; wissenschaftliche Projektoren führen Molekülgraphen, Kristallstrukturen und Proteindaten in das Modell ein, dazu Recherche, Programmierung und Tool-Nutzung. Die Modellkarte nennt Platz 1 bei MLE-bench Lite (90,3), OfficeQA Pro, Harvey LAB und SpreadsheetBench 2 unter sechs verglichenen Modellen."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and sell the model for any purpose, including commercially, as long as the copyright and license notice is kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, weitergegeben und verkauft werden, solange Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Deployment guide: about 645 GB of BF16 weights; the vLLM and SGLang examples use 8 H200 GPUs; vLLM needs a patch from the repository.",
+        "de": "Laut Betriebsanleitung rund 645 GB BF16-Gewichte; die vLLM- und SGLang-Beispiele nutzen 8 H200-GPUs; vLLM braucht einen Patch aus dem Repository."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "LMDeploy"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": [
+          {
+            "repo": "internlm/Sage-S2.1-Flash-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "family": "Inkling 2",
+      "vendor": "Thinking Machines Lab",
+      "country": "US",
+      "released": "2026-11-12",
+      "huggingface": "thinkingmachines/Inkling-2-Small",
+      "architecture": "moe",
+      "paramsB": 594,
+      "activeParamsB": 17,
+      "nativePrecision": "fp4",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "general",
+        "coding",
+        "agents",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "General-purpose multimodal sparse MoE (594B total, 17B active) for agentic and tool-use systems, coding assistants, chatbots and RAG, with a 1M-token context and an adjustable thinking effort (none to 0.99) set through the chat template. Natively trained in NVFP4; the card gives English plus general multilingual support without a language list.",
+        "de": "Allzweck-Modell mit Text- und Bildeingabe (sparse MoE, 594 Mrd. gesamt, 17 Mrd. aktiv) für agentische Systeme mit Tool-Nutzung, Coding-Assistenten, Chatbots und RAG, mit 1 Mio. Token Kontext und einstellbarem Denkaufwand (none bis 0,99) über das Chat-Template. Nativ in NVFP4 trainiert; die Karte nennt Englisch und allgemeine Mehrsprachigkeit ohne Sprachliste."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model under Apache 2.0, including a patent grant, as long as license and notices are kept.",
+          "de": "Das Modell darf unter Apache 2.0 einschließlich Patentlizenz genutzt, verändert, weitergegeben und kommerziell betrieben werden, solange Lizenz und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the main NVFP4 checkpoint needs at least 500 GB of aggregate VRAM (e.g. 2x NVIDIA B300 or 4x NVIDIA H200); the MXFP8 checkpoint needs at least 800 GB (4x B300 or 8x H200).",
+        "de": "Laut Karte benötigt der NVFP4-Haupt-Checkpoint mindestens 500 GB gesamten VRAM (z. B. 2x NVIDIA B300 oder 4x NVIDIA H200); der MXFP8-Checkpoint mindestens 800 GB (4x B300 oder 8x H200)."
+      },
+      "serving": [
+        "SGLang",
+        "vLLM",
+        "TokenSpeed",
+        "Unsloth",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "unsloth/Inkling-2-Small-GGUF",
+        "other": [
+          {
+            "repo": "thinkingmachines/Inkling-2-Small-MXFP8",
+            "format": "MXFP8 (official)"
+          },
+          {
+            "repo": "bartowski/Inkling-2-Small-GGUF",
+            "format": "GGUF"
+          },
+          {
+            "repo": "mlx-community/Inkling-2-Small-4bit",
+            "format": "MLX 4-bit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "longcat-2.5",
+      "name": "LongCat-2.5",
+      "family": "LongCat",
+      "vendor": "Meituan",
+      "country": "CN",
+      "released": "2026-11-04",
+      "huggingface": "meituan-longcat/LongCat-2.5",
+      "architecture": "moe",
+      "paramsB": 1779.8,
+      "activeParamsB": 48,
+      "nativePrecision": "bf16",
+      "contextWindow": 524288,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "vision-documents",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Native multimodal mixture-of-experts model for long-horizon agentic work (card: 1.6 trillion parameters, about 48B active per token): agentic coding on large codebases, full-project builds, creative design and 3D tasks, with image understanding through discrete visual tokens. Thinking mode can be switched off for token efficiency. The card documents deployment only on NPU platforms (SGLang-FluentLLM).",
+        "de": "Nativ multimodales Mixture-of-Experts-Modell für langfristige agentische Aufgaben (laut Karte 1,6 Billionen Parameter, rund 48 Mrd. aktiv pro Token): agentisches Programmieren in großen Codebasen, komplette Projektbauten, kreatives Design und 3D-Aufgaben, mit Bildverständnis über diskrete visuelle Tokens. Der Denkmodus lässt sich für mehr Token-Effizienz abschalten. Die Modellkarte beschreibt den Betrieb nur auf NPU-Plattformen (SGLang-FluentLLM)."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and sell the model for any purpose, including commercially, as long as the copyright and license notice is kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, weitergegeben und verkauft werden, solange Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: \"LongCat-2.5 can be deployed on NPU platforms\"; the only deployment guide is for NPUs with SGLang-FluentLLM. The W4A4 repository applies INT4 quantization to expert weights and activations, aimed at NPU accelerators.",
+        "de": "Laut Modellkarte lässt sich LongCat-2.5 auf NPU-Plattformen betreiben; die einzige Betriebsanleitung gilt NPUs mit SGLang-FluentLLM. Das W4A4-Repository quantisiert Experten-Gewichte und Aktivierungen auf INT4 und zielt auf NPU-Beschleuniger."
+      },
+      "serving": [
+        "SGLang-FluentLLM (NPU)"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": [
+          {
+            "repo": "meituan-longcat/LongCat-2.5-W4A4",
+            "format": "W4A4 (INT4 experts)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rakutenai-3.0.1",
+      "name": "RakutenAI-3.0.1",
+      "family": "RakutenAI",
+      "vendor": "Rakuten Group",
+      "country": "JP",
+      "released": "2026-11-04",
+      "huggingface": "Rakuten/RakutenAI-3.0.1",
+      "architecture": "moe",
+      "paramsB": 684.5,
+      "activeParamsB": 37,
+      "nativePrecision": "fp8",
+      "contextWindow": 131072,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "unknown",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 2,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "multilingual",
+        "general"
+      ],
+      "strengths": {
+        "en": "Post-trained version of RakutenAI-3.0, a Japanese-optimized mixture-of-experts model (card: 671B parameters, 37B active, 128K context) built by continued pre-training of DeepSeek-V3-0324. Japanese and English; the card reports a harmless-response rate of 93.2% against 80.0% for RakutenAI-3.0. The card states the model is not made available to users in the EU or EEA.",
+        "de": "Nachtrainierte Fassung von RakutenAI-3.0, einem auf Japanisch optimierten Mixture-of-Experts-Modell (laut Karte 671 Mrd. Parameter, 37 Mrd. aktiv, 128K Kontext), entstanden durch fortgesetztes Vortraining von DeepSeek-V3-0324. Japanisch und Englisch; die Modellkarte nennt eine Quote unbedenklicher Antworten von 93,2 % gegenüber 80,0 % bei RakutenAI-3.0. Laut Karte wird das Modell Nutzern in der EU und im EWR nicht bereitgestellt."
+      },
+      "license": {
+        "name": "Apache 2.0 (model card excludes the EU/EEA)",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Rakuten/RakutenAI-3.0.1/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "conditions",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "The model card states that the model is NOT intended for, and NOT made available to, users or entities residing in the European Union or the European Economic Area (the card metadata also sets extra_gated_eu_disallowed); the Apache-2.0 license text itself contains no territorial restriction.",
+            "Apache-2.0 duties on redistribution: give recipients a copy of the license, mark modified files, keep copyright, patent, trademark and attribution notices and the NOTICE file.",
+            "The LICENSE file also reproduces the MIT license of the DeepSeek-V3-0324 base model, whose copyright and permission notice must be kept."
+          ],
+          "de": [
+            "Laut Modellkarte ist das Modell NICHT für Nutzer oder Einrichtungen mit Sitz in der Europäischen Union oder im Europäischen Wirtschaftsraum bestimmt und wird ihnen NICHT bereitgestellt (die Karten-Metadaten setzen zudem extra_gated_eu_disallowed); der Apache-2.0-Lizenztext selbst enthält keine räumliche Beschränkung.",
+            "Weitergabepflichten wie bei Apache 2.0: Empfängern eine Kopie der Lizenz mitgeben, geänderte Dateien kennzeichnen, Urheberrechts-, Patent-, Marken- und Zuschreibungshinweise sowie die NOTICE-Datei erhalten.",
+            "Die LICENSE-Datei enthält zusätzlich die MIT-Lizenz des Basismodells DeepSeek-V3-0324, deren Urheberrechts- und Erlaubnishinweis erhalten bleiben muss."
+          ]
+        },
+        "summary": {
+          "en": "Apache 2.0 text with the usual freedoms, but the model card says the model is not offered to users in the EU or EEA, which matters for German-speaking deployments; the license file also carries the MIT notice of DeepSeek-V3-0324.",
+          "de": "Apache-2.0-Text mit den üblichen Freiheiten, aber die Modellkarte erklärt, dass das Modell Nutzern in der EU und im EWR nicht angeboten wird, was für Einsätze im deutschsprachigen Raum wichtig ist; die Lizenzdatei trägt außerdem den MIT-Hinweis von DeepSeek-V3-0324."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the SGLang example uses tensor parallel 8 (SGLang v0.5.13 image).",
+        "de": "Laut Modellkarte nutzt das SGLang-Beispiel Tensor-Parallelität 8 (Image SGLang v0.5.13)."
+      },
+      "serving": [
+        "SGLang"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": []
+      }
+    },
+    {
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
       "family": "Kimi K3",
@@ -333,12 +1782,380 @@
       }
     },
     {
+      "id": "mistral-large-4-1t-a52b",
+      "name": "Mistral Large 4",
+      "family": "Mistral Large 4",
+      "vendor": "Mistral AI",
+      "country": "FR",
+      "released": "2026-10-29",
+      "huggingface": "mistralai/Mistral-Large-4-1T-A52B",
+      "architecture": "moe",
+      "paramsB": 1000,
+      "activeParamsB": 52,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": 160,
+        "german": "yes"
+      },
+      "bestFor": [
+        "general",
+        "coding",
+        "agents",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Generalist multimodal model for instruction following, reasoning, coding and agentic workflows with a 1M-token context; the card highlights cybersecurity, finance, law and visual grounding.",
+        "de": "Multimodales Allzweckmodell für Anweisungen, Schlussfolgern, Programmieren und agentische Abläufe mit einem Kontextfenster von 1 Mio. Token; die Modellkarte hebt Cybersicherheit, Finanzen, Recht und visuelle Verortung hervor."
+      },
+      "license": {
+        "name": "Mistral Ecosystem Open-Weight License",
+        "spdx": null,
+        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "If you or any of your affiliates operate a Model-as-a-Service business, you need a separate commercial license from Mistral before using the model or its derivatives for any commercial purpose",
+            "Model as a Service = giving third parties access to the model or derivatives for inference or post-training (e.g. API or hosted endpoints) with meaningful control over inputs, parameters or training data",
+            "Not counted as Model as a Service: end-user products with model capabilities solely embedded in specific features or harnesses, and mere relaying of requests to models hosted by others",
+            "Internal use (not making the model or derivatives available to third parties) is exempt from this requirement, as is use through Mistral's official products",
+            "Keep the copyright notice and the permission notice in all copies or substantial portions of the model"
+          ],
+          "de": [
+            "Wer selbst oder über ein verbundenes Unternehmen ein Model-as-a-Service-Geschäft betreibt, benötigt eine gesonderte kommerzielle Lizenz von Mistral, bevor das Modell oder Ableitungen davon für kommerzielle Zwecke genutzt werden",
+            "Model as a Service = Dritten Zugang zum Modell oder zu Ableitungen für Inferenz oder Nachtraining geben (z. B. per API oder gehosteten Endpunkten), mit wesentlicher Kontrolle über Eingaben, Parameter oder Trainingsdaten",
+            "Nicht als Model as a Service gelten: Endnutzerprodukte, in denen die Modellfähigkeiten ausschließlich in bestimmte Funktionen oder Harnesses eingebettet sind, sowie das bloße Weiterleiten von Anfragen an von anderen gehostete Modelle",
+            "Die interne Nutzung (ohne Bereitstellung des Modells oder von Ableitungen an Dritte) ist von dieser Pflicht ausgenommen, ebenso die Nutzung über offizielle Mistral-Produkte",
+            "Der Urhebervermerk und der Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen des Modells enthalten bleiben"
+          ]
+        },
+        "summary": {
+          "en": "MIT-style rights for commercial and non-commercial use, modification and distribution; only operators of a Model-as-a-Service business need a separate commercial license from Mistral for commercial use beyond internal use.",
+          "de": "MIT-ähnliche Rechte für kommerzielle und nicht kommerzielle Nutzung, Veränderung und Weitergabe; nur Betreiber eines Model-as-a-Service-Geschäfts benötigen für die kommerzielle Nutzung über den internen Einsatz hinaus eine gesonderte kommerzielle Lizenz von Mistral."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "The card gives no memory figures; its vLLM, SGLang and Transformers examples use 8 GPUs (tensor-parallel size 8). The official NVFP4 checkpoint has a smaller memory footprint and targets Blackwell GPUs.",
+        "de": "Die Modellkarte nennt keinen Speicherbedarf; die Beispiele für vLLM, SGLang und Transformers nutzen 8 GPUs (Tensor-Parallelität 8). Der offizielle NVFP4-Checkpoint benötigt weniger Speicher und ist für Blackwell-GPUs ausgelegt."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "unsloth/Mistral-Large-4-1T-A52B-GGUF",
+        "other": [
+          {
+            "repo": "mistralai/Mistral-Large-4-1T-A52B-NVFP4",
+            "format": "NVFP4 (official)"
+          },
+          {
+            "repo": "ggml-org/Mistral-Large-4-1T-A52B-GGUF",
+            "format": "GGUF (linked from the card)"
+          },
+          {
+            "repo": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4",
+            "format": "MXFP4"
+          },
+          {
+            "repo": "mlx-community/Mistral-Large-4-1T-A52B-Text-4bit",
+            "format": "MLX 4-bit (text only)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ling-3.1-flash-1019",
+      "name": "Ling-3.1-flash-1019",
+      "family": "Ling",
+      "vendor": "inclusionAI (Ant Group)",
+      "country": "CN",
+      "released": "2026-10-27",
+      "huggingface": "inclusionAI/Ling-3.1-flash-1019",
+      "architecture": "moe",
+      "paramsB": 572.1,
+      "activeParamsB": 25,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "reasoning",
+        "math-science",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Upgraded post-training of Ling-3.1-flash: a hybrid-linear mixture-of-experts model (card: 560B parameters, 25B active) with a 1-million-token context. The card reports gains in scientific and real-world agentic tasks (AA-Briefcase 1397 to 1524, AutomationBench-AA 62% to 68%, CritPt 18% to 26%, SciCode 54% to 57%) and an Artificial Analysis Intelligence Index of 44; thinking is enabled per request.",
+        "de": "Überarbeitetes Nachtraining von Ling-3.1-flash: ein hybrid-lineares Mixture-of-Experts-Modell (laut Karte 560 Mrd. Parameter, 25 Mrd. aktiv) mit 1 Mio. Token Kontext. Die Modellkarte nennt Fortschritte bei wissenschaftlichen und realen agentischen Aufgaben (AA-Briefcase 1397 auf 1524, AutomationBench-AA 62 % auf 68 %, CritPt 18 % auf 26 %, SciCode 54 % auf 57 %) und einen Artificial-Analysis-Intelligence-Index von 44; das Denken wird pro Anfrage aktiviert."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and sell the model for any purpose, including commercially, as long as the copyright and license notice is kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, weitergegeben und verkauft werden, solange Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the SGLang example runs on 8 H200 GPUs (tensor parallel 8, expert parallel 8) or on 4 GB300 GPUs; the vLLM example uses tensor parallel 8.",
+        "de": "Laut Modellkarte läuft das SGLang-Beispiel auf 8 H200-GPUs (Tensor- und Experten-Parallelität 8) oder auf 4 GB300-GPUs; das vLLM-Beispiel nutzt Tensor-Parallelität 8."
+      },
+      "serving": [
+        "SGLang",
+        "vLLM"
+      ],
+      "quantized": {
+        "gguf": "bartowski/Ling-3.1-flash-1019-GGUF",
+        "other": []
+      }
+    },
+    {
+      "id": "lfm3-vl-2b",
+      "name": "LFM3-VL 2B",
+      "family": "LFM3",
+      "vendor": "Liquid AI",
+      "country": "US",
+      "released": "2026-10-27",
+      "huggingface": "LiquidAI/LFM3-VL-2B",
+      "architecture": "dense",
+      "paramsB": 1.92,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 128000,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 16,
+        "german": "yes"
+      },
+      "bestFor": [
+        "on-device",
+        "vision-documents"
+      ],
+      "strengths": {
+        "en": "On-device vision-language model (1.73B language model, 164M vision encoder) taking text, images and video; reasons step by step before answering and is aimed at video questions, reading documents, charts and app screens, object finding and spatial reasoning for robots. The card does not recommend it for coding, multi-turn conversation or complex reasoning.",
+        "de": "On-Device-Bild-Sprach-Modell (1,73 Mrd. Sprachmodell, 164 Mio. Vision-Encoder) mit Text-, Bild- und Videoeingabe; denkt vor der Antwort Schritt für Schritt und zielt auf Videofragen, Lesen von Dokumenten, Diagrammen und App-Bildschirmen, Objektfindung und räumliches Schließen für Roboter. Für Programmieren, Mehrfach-Dialoge oder komplexes Schlussfolgern wird es laut Karte nicht empfohlen."
+      },
+      "license": {
+        "name": "LFM Open License v1.0",
+        "spdx": null,
+        "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "conditions",
+        "offerAsService": "conditions",
+        "modifications": "conditions",
+        "conditions": {
+          "en": [
+            "Commercial use is licensed only while your legal entity (including all entities under common control) has annual revenue below USD 10 million; the threshold is defined as \"annual revenue of 10 million United States dollars ($10,000,000) or more\".",
+            "Commercial use by an entity at or above that threshold is not covered by this license.",
+            "Commercial use is defined broadly as any use for direct or indirect commercial advantage or monetary compensation, so internal business use counts as well.",
+            "The threshold does not apply to qualified non-profit organizations using the model for non-commercial or research purposes.",
+            "When redistributing the model or derivatives: include the license, mark modified files and keep copyright, patent, trademark and attribution notices.",
+            "The license ends automatically on any breach; you must then stop all use and delete all copies."
+          ],
+          "de": [
+            "Kommerzielle Nutzung ist nur lizenziert, solange Ihre juristische Einheit (einschließlich aller verbundenen Unternehmen unter gemeinsamer Kontrolle) weniger als 10 Mio. US-Dollar Jahresumsatz erzielt; die Schwelle ist definiert als „annual revenue of 10 million United States dollars ($10,000,000) or more“.",
+            "Kommerzielle Nutzung durch Unternehmen ab dieser Schwelle ist von dieser Lizenz nicht abgedeckt.",
+            "Kommerzielle Nutzung ist weit gefasst: jede Nutzung zum direkten oder indirekten geschäftlichen Vorteil oder gegen Entgelt, also auch der interne Unternehmenseinsatz.",
+            "Die Schwelle gilt nicht für anerkannte gemeinnützige Organisationen, die das Modell für nichtkommerzielle Zwecke oder Forschung einsetzen.",
+            "Bei Weitergabe des Modells oder abgeleiteter Werke: Lizenztext beilegen, geänderte Dateien kennzeichnen und Urheberrechts-, Patent-, Marken- und Namensnennungshinweise beibehalten.",
+            "Die Lizenz endet automatisch bei jedem Verstoß; dann ist die Nutzung einzustellen und sind alle Kopien zu löschen."
+          ]
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model freely for non-commercial purposes, and commercially only if your organization's annual revenue is below USD 10 million.",
+          "de": "Das Modell darf für nichtkommerzielle Zwecke frei genutzt, verändert, betrieben und weitergegeben werden, kommerziell jedoch nur von Organisationen mit weniger als 10 Mio. US-Dollar Jahresumsatz."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "Transformers",
+        "vLLM",
+        "SGLang",
+        "llama.cpp",
+        "OpenVINO"
+      ],
+      "quantized": {
+        "gguf": "LiquidAI/LFM3-VL-2B-GGUF",
+        "other": [
+          {
+            "repo": "LiquidAI/LFM3-VL-2B-FP8",
+            "format": "FP8"
+          },
+          {
+            "repo": "LiquidAI/LFM3-VL-2B-NVFP4",
+            "format": "NVFP4"
+          },
+          {
+            "repo": "LiquidAI/LFM3-VL-2B-MLX-4bit",
+            "format": "MLX 4-bit"
+          },
+          {
+            "repo": "LiquidAI/LFM3-VL-2B-ONNX",
+            "format": "ONNX"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfm3-omni-2b",
+      "name": "LFM3-Omni 2B",
+      "family": "LFM3",
+      "vendor": "Liquid AI",
+      "country": "US",
+      "released": "2026-10-27",
+      "huggingface": "LiquidAI/LFM3-Omni-2B",
+      "architecture": "dense",
+      "paramsB": 2.17,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 32768,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputModalities": [
+        "text",
+        "audio"
+      ],
+      "reasoning": "none",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 16,
+        "german": "yes"
+      },
+      "bestFor": [
+        "on-device",
+        "speech",
+        "vision-documents"
+      ],
+      "strengths": {
+        "en": "Liquid AI's first omni-modal model (2.17B): understands text, images, video (with soundtrack) and 16 kHz audio and answers in text or 24 kHz speech, so one on-device model can replace separate ASR, vision-language, LLM and TTS models. Non-reasoning; tool calling also works from spoken requests.",
+        "de": "Erstes Omni-Modell von Liquid AI (2,17 Mrd.): versteht Text, Bilder, Video (mit Tonspur) und 16-kHz-Audio und antwortet in Text oder 24-kHz-Sprache, sodass ein On-Device-Modell getrennte ASR-, Bild-Sprach-, LLM- und TTS-Modelle ersetzen kann. Ohne Reasoning-Modus; Tool Calling funktioniert auch bei gesprochenen Anfragen."
+      },
+      "license": {
+        "name": "LFM Open License v1.0",
+        "spdx": null,
+        "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "conditions",
+        "offerAsService": "conditions",
+        "modifications": "conditions",
+        "conditions": {
+          "en": [
+            "Commercial use is licensed only while your legal entity (including all entities under common control) has annual revenue below USD 10 million; the threshold is defined as \"annual revenue of 10 million United States dollars ($10,000,000) or more\".",
+            "Commercial use by an entity at or above that threshold is not covered by this license.",
+            "Commercial use is defined broadly as any use for direct or indirect commercial advantage or monetary compensation, so internal business use counts as well.",
+            "The threshold does not apply to qualified non-profit organizations using the model for non-commercial or research purposes.",
+            "When redistributing the model or derivatives: include the license, mark modified files and keep copyright, patent, trademark and attribution notices.",
+            "The license ends automatically on any breach; you must then stop all use and delete all copies."
+          ],
+          "de": [
+            "Kommerzielle Nutzung ist nur lizenziert, solange Ihre juristische Einheit (einschließlich aller verbundenen Unternehmen unter gemeinsamer Kontrolle) weniger als 10 Mio. US-Dollar Jahresumsatz erzielt; die Schwelle ist definiert als „annual revenue of 10 million United States dollars ($10,000,000) or more“.",
+            "Kommerzielle Nutzung durch Unternehmen ab dieser Schwelle ist von dieser Lizenz nicht abgedeckt.",
+            "Kommerzielle Nutzung ist weit gefasst: jede Nutzung zum direkten oder indirekten geschäftlichen Vorteil oder gegen Entgelt, also auch der interne Unternehmenseinsatz.",
+            "Die Schwelle gilt nicht für anerkannte gemeinnützige Organisationen, die das Modell für nichtkommerzielle Zwecke oder Forschung einsetzen.",
+            "Bei Weitergabe des Modells oder abgeleiteter Werke: Lizenztext beilegen, geänderte Dateien kennzeichnen und Urheberrechts-, Patent-, Marken- und Namensnennungshinweise beibehalten.",
+            "Die Lizenz endet automatisch bei jedem Verstoß; dann ist die Nutzung einzustellen und sind alle Kopien zu löschen."
+          ]
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model freely for non-commercial purposes, and commercially only if your organization's annual revenue is below USD 10 million.",
+          "de": "Das Modell darf für nichtkommerzielle Zwecke frei genutzt, verändert, betrieben und weitergegeben werden, kommerziell jedoch nur von Organisationen mit weniger als 10 Mio. US-Dollar Jahresumsatz."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "Transformers",
+        "SGLang",
+        "llama.cpp",
+        "OpenVINO"
+      ],
+      "quantized": {
+        "gguf": "LiquidAI/LFM3-Omni-2B-GGUF",
+        "other": [
+          {
+            "repo": "LiquidAI/LFM3-Omni-2B-MLX-4bit",
+            "format": "MLX 4-bit"
+          },
+          {
+            "repo": "LiquidAI/LFM3-Omni-2B-MLX-8bit",
+            "format": "MLX 8-bit"
+          },
+          {
+            "repo": "LiquidAI/LFM3-Omni-2B-ONNX",
+            "format": "ONNX"
+          }
+        ]
+      }
+    },
+    {
       "id": "lfm3-1.7b",
       "name": "LFM3 1.7B",
       "family": "LFM3",
       "vendor": "Liquid AI",
       "country": "US",
-      "released": "2026-10-23",
+      "released": "2026-10-27",
       "huggingface": "LiquidAI/LFM3-1.7B",
       "architecture": "dense",
       "paramsB": 1.73,
@@ -608,6 +2425,107 @@
       }
     },
     {
+      "id": "muse-spark-open-816b-a42b",
+      "name": "Muse Spark Open",
+      "family": "Muse Spark",
+      "vendor": "Meta",
+      "country": "US",
+      "released": "2026-10-15",
+      "huggingface": "meta-models/Muse-Spark-Open-816B-A42B",
+      "architecture": "moe",
+      "paramsB": 816,
+      "activeParamsB": 42,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "general",
+        "reasoning",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Meta's open-weight version of Muse Spark: 816B total, 42B active MoE with text, image, video and audio input, a 1M-token context, reasoning effort low to xhigh (default xhigh) and strong agentic results on the card (MCP-Atlas 89.2). Trained on data from more than 100 languages; German is not named.",
+        "de": "Metas Open-Weight-Version von Muse Spark: MoE mit 816 Mrd. gesamt und 42 Mrd. aktiven Parametern, Eingabe von Text, Bild, Video und Audio, 1 Mio. Token Kontext, Denkaufwand von low bis xhigh (Standard xhigh) und starke agentische Ergebnisse laut Karte (MCP-Atlas 89,2). Mit Daten aus mehr als 100 Sprachen trainiert; Deutsch wird nicht genannt."
+      },
+      "license": {
+        "name": "Muse Model License (Muse Spark Open)",
+        "spdx": null,
+        "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "Keep the copyright notice, the license and the Usage Policy in all copies and in Derivatives; use must comply with the Usage Policy (Exhibit A).",
+            "Prominently display \"Built with Muse Spark Open\" in the user interface of each product or service using the model or Derivatives, or in its documentation, website or settings menu.",
+            "Derivatives are any AI model created, trained, modified, fine-tuned, distilled or otherwise improved using the model or its outputs.",
+            "Model as a Service (giving third parties API-style access to AI models whose outputs they receive): if you and your affiliates have aggregate gross revenue above USD 20 million in any 12 months, you must notify Meta and sign a separate written agreement before offering the model or Derivatives that way.",
+            "The Model-as-a-Service duty does not apply to internal use, research, commercial activity that is not Model as a Service, or using the model as a component powering features of your own product.",
+            "The Usage Policy bans uses such as illegal activity, military, warfare and nuclear applications, weapons development and deceptive uses, and says the model is not intended for people under 18.",
+            "The download is gated: Hugging Face requires accepting the license and submitting name, date of birth, country, affiliation and job title."
+          ],
+          "de": [
+            "Urheberrechtsvermerk, Lizenz und Usage Policy müssen in allen Kopien und in Derivaten enthalten bleiben; die Nutzung muss der Usage Policy (Anhang A) entsprechen.",
+            "In der Benutzeroberfläche jedes Produkts oder Dienstes, das das Modell oder Derivate nutzt, oder in dessen Dokumentation, Website oder Einstellungsmenü muss gut sichtbar „Built with Muse Spark Open“ angezeigt werden.",
+            "Derivate sind alle KI-Modelle, die unter Verwendung des Modells oder seiner Ausgaben erstellt, trainiert, verändert, feinabgestimmt, destilliert oder anderweitig verbessert wurden.",
+            "Model as a Service (Dritten API-ähnlichen Zugriff auf KI-Modelle geben, deren Ausgaben sie erhalten): Liegt der aggregierte Bruttoumsatz von Ihnen und Ihren verbundenen Unternehmen in einem Zeitraum von 12 Monaten über 20 Mio. US-Dollar, müssen Sie Meta informieren und eine gesonderte schriftliche Vereinbarung schließen, bevor Sie das Modell oder Derivate so anbieten.",
+            "Die Model-as-a-Service-Pflicht gilt nicht für interne Nutzung, Forschung, kommerzielle Tätigkeit außerhalb von Model as a Service oder den Einsatz des Modells als Komponente für Funktionen des eigenen Produkts.",
+            "Die Usage Policy verbietet u. a. rechtswidrige Handlungen, militärische, kriegerische und nukleare Anwendungen, Waffenentwicklung sowie täuschende Nutzung und besagt, dass das Modell nicht für Personen unter 18 Jahren gedacht ist.",
+            "Der Download ist zugangsbeschränkt: Hugging Face verlangt die Annahme der Lizenz und Angaben zu Name, Geburtsdatum, Land, Organisation und Berufsbezeichnung."
+          ]
+        },
+        "summary": {
+          "en": "MIT-style rights to use, modify, distill and distribute, with a \"Built with Muse Spark Open\" notice and a usage policy; only operators of a Model-as-a-Service business with more than USD 20 million revenue need a separate agreement with Meta.",
+          "de": "MIT-ähnliche Rechte zum Nutzen, Verändern, Destillieren und Weitergeben, mit dem Hinweis „Built with Muse Spark Open“ und einer Usage Policy; nur Betreiber eines Model-as-a-Service-Geschäfts mit mehr als 20 Mio. US-Dollar Umsatz brauchen eine gesonderte Vereinbarung mit Meta."
+        },
+        "gated": true
+      },
+      "vendorHardware": {
+        "en": "Card: NVFP4 version needs at least 700 GB of VRAM, BF16 about 2 TB; also optimized for two Mac Studios with M5 Ultra using MLX.",
+        "de": "Laut Karte benötigt die NVFP4-Version mindestens 700 GB VRAM, BF16 etwa 2 TB; zudem für zwei Mac Studios mit M5 Ultra über MLX optimiert."
+      },
+      "serving": [
+        "Transformers",
+        "MLX"
+      ],
+      "quantized": {
+        "gguf": "unsloth/Muse-Spark-Open-816B-A42B-GGUF",
+        "other": [
+          {
+            "repo": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+            "format": "NVFP4 (official)"
+          },
+          {
+            "repo": "ggml-org/Muse-Spark-Open-816B-A42B-GGUF",
+            "format": "GGUF"
+          },
+          {
+            "repo": "mlx-community/Muse-Spark-Open-816B-A42B-4bit",
+            "format": "MLX 4-bit"
+          }
+        ]
+      }
+    },
+    {
       "id": "lfm2.5-24b-a2b",
       "name": "LFM2.5 24B-A2B",
       "family": "LFM2.5",
@@ -866,107 +2784,6 @@
       }
     },
     {
-      "id": "mistral-large-4-1t-a52b",
-      "name": "Mistral Large 4",
-      "family": "Mistral Large 4",
-      "vendor": "Mistral AI",
-      "country": "FR",
-      "released": "2026-09-30",
-      "huggingface": "mistralai/Mistral-Large-4-1T-A52B",
-      "architecture": "moe",
-      "paramsB": 1000,
-      "activeParamsB": 52,
-      "nativePrecision": "fp8",
-      "contextWindow": 1048576,
-      "maxOutputTokens": null,
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": "always",
-      "toolCalling": "yes",
-      "structuredOutput": "yes",
-      "languages": {
-        "count": 160,
-        "german": "yes"
-      },
-      "bestFor": [
-        "general",
-        "coding",
-        "agents",
-        "long-context"
-      ],
-      "strengths": {
-        "en": "Generalist multimodal model for instruction following, reasoning, coding and agentic workflows with a 1M-token context; the card highlights cybersecurity, finance, law and visual grounding.",
-        "de": "Multimodales Allzweckmodell für Anweisungen, Schlussfolgern, Programmieren und agentische Abläufe mit einem Kontextfenster von 1 Mio. Token; die Modellkarte hebt Cybersicherheit, Finanzen, Recht und visuelle Verortung hervor."
-      },
-      "license": {
-        "name": "Mistral Ecosystem Open-Weight License",
-        "spdx": null,
-        "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE",
-        "category": "conditional",
-        "commercialUse": "conditions",
-        "selfHosting": "yes",
-        "offerAsService": "conditions",
-        "modifications": "yes",
-        "conditions": {
-          "en": [
-            "If you or any of your affiliates operate a Model-as-a-Service business, you need a separate commercial license from Mistral before using the model or its derivatives for any commercial purpose",
-            "Model as a Service = giving third parties access to the model or derivatives for inference or post-training (e.g. API or hosted endpoints) with meaningful control over inputs, parameters or training data",
-            "Not counted as Model as a Service: end-user products with model capabilities solely embedded in specific features or harnesses, and mere relaying of requests to models hosted by others",
-            "Internal use (not making the model or derivatives available to third parties) is exempt from this requirement, as is use through Mistral's official products",
-            "Keep the copyright notice and the permission notice in all copies or substantial portions of the model"
-          ],
-          "de": [
-            "Wer selbst oder über ein verbundenes Unternehmen ein Model-as-a-Service-Geschäft betreibt, benötigt eine gesonderte kommerzielle Lizenz von Mistral, bevor das Modell oder Ableitungen davon für kommerzielle Zwecke genutzt werden",
-            "Model as a Service = Dritten Zugang zum Modell oder zu Ableitungen für Inferenz oder Nachtraining geben (z. B. per API oder gehosteten Endpunkten), mit wesentlicher Kontrolle über Eingaben, Parameter oder Trainingsdaten",
-            "Nicht als Model as a Service gelten: Endnutzerprodukte, in denen die Modellfähigkeiten ausschließlich in bestimmte Funktionen oder Harnesses eingebettet sind, sowie das bloße Weiterleiten von Anfragen an von anderen gehostete Modelle",
-            "Die interne Nutzung (ohne Bereitstellung des Modells oder von Ableitungen an Dritte) ist von dieser Pflicht ausgenommen, ebenso die Nutzung über offizielle Mistral-Produkte",
-            "Der Urhebervermerk und der Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen des Modells enthalten bleiben"
-          ]
-        },
-        "summary": {
-          "en": "MIT-style rights for commercial and non-commercial use, modification and distribution; only operators of a Model-as-a-Service business need a separate commercial license from Mistral for commercial use beyond internal use.",
-          "de": "MIT-ähnliche Rechte für kommerzielle und nicht kommerzielle Nutzung, Veränderung und Weitergabe; nur Betreiber eines Model-as-a-Service-Geschäfts benötigen für die kommerzielle Nutzung über den internen Einsatz hinaus eine gesonderte kommerzielle Lizenz von Mistral."
-        },
-        "gated": false
-      },
-      "vendorHardware": {
-        "en": "The card gives no memory figures; its vLLM, SGLang and Transformers examples use 8 GPUs (tensor-parallel size 8). The official NVFP4 checkpoint has a smaller memory footprint and targets Blackwell GPUs.",
-        "de": "Die Modellkarte nennt keinen Speicherbedarf; die Beispiele für vLLM, SGLang und Transformers nutzen 8 GPUs (Tensor-Parallelität 8). Der offizielle NVFP4-Checkpoint benötigt weniger Speicher und ist für Blackwell-GPUs ausgelegt."
-      },
-      "serving": [
-        "vLLM",
-        "SGLang",
-        "Transformers",
-        "llama.cpp"
-      ],
-      "quantized": {
-        "gguf": "unsloth/Mistral-Large-4-1T-A52B-GGUF",
-        "other": [
-          {
-            "repo": "mistralai/Mistral-Large-4-1T-A52B-NVFP4",
-            "format": "NVFP4 (official)"
-          },
-          {
-            "repo": "ggml-org/Mistral-Large-4-1T-A52B-GGUF",
-            "format": "GGUF (linked from the card)"
-          },
-          {
-            "repo": "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4",
-            "format": "MXFP4"
-          },
-          {
-            "repo": "mlx-community/Mistral-Large-4-1T-A52B-Text-4bit",
-            "format": "MLX 4-bit (text only)"
-          }
-        ]
-      }
-    },
-    {
       "id": "glm-5.3-flash",
       "name": "GLM-5.3-Flash",
       "family": "GLM-5",
@@ -1203,7 +3020,7 @@
           "en": "You may use, modify, fine-tune, distribute and commercially deploy the model free of charge, but providers of model APIs/hosted inference or of AI coding/office assistants need a separate license from Qwen for any commercial use beyond internal use.",
           "de": "Das Modell darf kostenlos genutzt, verändert, feinabgestimmt, weitergegeben und kommerziell eingesetzt werden; Anbieter von Modell-APIs bzw. gehosteter Inferenz oder von KI-Assistenten für Programmierung und Büroarbeit benötigen für jede kommerzielle Nutzung über den internen Gebrauch hinaus jedoch eine gesonderte Lizenz von Qwen."
         },
-        "gated": false
+        "gated": true
       },
       "vendorHardware": null,
       "serving": [
@@ -1297,6 +3114,90 @@
           {
             "repo": "nvidia/DeepSeek-V4-Pro-0813-NVFP4",
             "format": "NVFP4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "muse-glimmer-30b",
+      "name": "Muse Glimmer 30B",
+      "family": "Muse Glimmer",
+      "vendor": "Meta",
+      "country": "US",
+      "released": "2026-08-09",
+      "huggingface": "meta-models/Muse-Glimmer-30B",
+      "architecture": "dense",
+      "paramsB": 29.8,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 131072,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "on-device",
+        "reasoning",
+        "coding"
+      ],
+      "strengths": {
+        "en": "30B dense model distilled from Muse Spark and built for autonomous agentic tasks on consumer hardware: multi-step reasoning with strength levels low to xhigh, reliable tool use, failure recovery and text-and-image input with a 131,072+ token context. Trained on data from more than 100 languages.",
+        "de": "Dichtes 30B-Modell, aus Muse Spark destilliert und für autonome agentische Aufgaben auf Consumer-Hardware gebaut: mehrstufiges Schlussfolgern mit Denkstärken von low bis xhigh, zuverlässige Tool-Nutzung, Fehlerbehebung und Text-und-Bild-Eingabe mit über 131.072 Token Kontext. Mit Daten aus mehr als 100 Sprachen trainiert."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model under Apache 2.0, including a patent grant, as long as license and notices are kept.",
+          "de": "Das Modell darf unter Apache 2.0 einschließlich Patentlizenz genutzt, verändert, weitergegeben und kommerziell betrieben werden, solange Lizenz und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: full precision targets 64 GB VRAM; the K-Quant-Dynamic build 32 GB and the K-Quant-17GB build 24 GB (language model under 20 GB at about 4-bit).",
+        "de": "Laut Karte zielt die volle Präzision auf 64 GB VRAM, die Variante K-Quant-Dynamic auf 32 GB und K-Quant-17GB auf 24 GB (Sprachmodell unter 20 GB bei etwa 4 Bit)."
+      },
+      "serving": [
+        "Transformers",
+        "llama.cpp",
+        "ExecuTorch"
+      ],
+      "quantized": {
+        "gguf": "meta-models/Muse-Glimmer-30B-GGUF",
+        "other": [
+          {
+            "repo": "meta-models/Muse-Glimmer-30B-ExecuTorch-PTE",
+            "format": "ExecuTorch PTE (official)"
+          },
+          {
+            "repo": "RedHatAI/Muse-Glimmer-30B-FP8-block",
+            "format": "FP8"
+          },
+          {
+            "repo": "mlx-community/Muse-Glimmer-30B-4bit",
+            "format": "MLX 4-bit"
           }
         ]
       }
@@ -2493,106 +4394,12 @@
       }
     },
     {
-      "id": "mistral-medium-3.5-128b",
-      "name": "Mistral Medium 3.5",
-      "family": "Mistral Medium 3.5",
-      "vendor": "Mistral AI",
-      "country": "FR",
-      "released": "2026-03-31",
-      "huggingface": "mistralai/Mistral-Medium-3.5-128B",
-      "architecture": "dense",
-      "paramsB": 127.7,
-      "activeParamsB": null,
-      "nativePrecision": "fp8",
-      "contextWindow": 262144,
-      "maxOutputTokens": null,
-      "inputModalities": [
-        "text",
-        "image"
-      ],
-      "outputModalities": [
-        "text"
-      ],
-      "reasoning": "toggle",
-      "toolCalling": "yes",
-      "structuredOutput": "yes",
-      "languages": {
-        "count": 24,
-        "german": "yes"
-      },
-      "bestFor": [
-        "general",
-        "coding",
-        "agents",
-        "reasoning"
-      ],
-      "strengths": {
-        "en": "Dense model that combines instruction following, reasoning and coding in one set of weights, with image input, per-request reasoning effort, native function calling and JSON output.",
-        "de": "Dichtes Modell, das Anweisungen, Schlussfolgern und Programmieren in einem Gewichtssatz vereint; mit Bildeingabe, pro Anfrage einstellbarem Reasoning, nativem Function Calling und JSON-Ausgabe."
-      },
-      "license": {
-        "name": "Mistral Modified MIT License",
-        "spdx": null,
-        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/main/LICENSE",
-        "category": "conditional",
-        "commercialUse": "conditions",
-        "selfHosting": "conditions",
-        "offerAsService": "conditions",
-        "modifications": "conditions",
-        "conditions": {
-          "en": [
-            "No rights at all (use, hosting, modification, distribution) if the global consolidated monthly revenue of your company or employer exceeds $20 million (or equivalent) for the preceding month; such companies need a commercial license from Mistral AI or must use Mistral AI's hosted services",
-            "The revenue limit also applies to derivatives, modifications and combined works, including those provided by third parties",
-            "Keep the attribution notice and the permission notice in all copies or substantial portions of the model"
-          ],
-          "de": [
-            "Keinerlei Rechte (Nutzung, Betrieb, Veränderung, Weitergabe), wenn der weltweite konsolidierte Monatsumsatz des eigenen Unternehmens oder Arbeitgebers im Vormonat 20 Mio. US-Dollar (oder Gegenwert) übersteigt; solche Unternehmen benötigen eine kommerzielle Lizenz von Mistral AI oder müssen die gehosteten Dienste von Mistral AI nutzen",
-            "Die Umsatzgrenze gilt auch für Ableitungen, Veränderungen und kombinierte Werke, auch wenn diese von Dritten stammen",
-            "Der Urhebervermerk und der Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen des Modells enthalten bleiben"
-          ]
-        },
-        "summary": {
-          "en": "MIT-style rights to use, modify, distribute and sell the model, but only for companies whose global consolidated monthly revenue does not exceed $20 million.",
-          "de": "MIT-ähnliche Rechte zur Nutzung, Veränderung, Weitergabe und zum Verkauf des Modells, jedoch nur für Unternehmen, deren weltweiter konsolidierter Monatsumsatz 20 Mio. US-Dollar nicht übersteigt."
-        },
-        "gated": false
-      },
-      "vendorHardware": {
-        "en": "The card gives no memory figures; its vLLM and SGLang examples use tensor-parallel size 8, and SGLang images are provided for H100/H200 and B200/B300 GPUs.",
-        "de": "Die Modellkarte nennt keinen Speicherbedarf; die Beispiele für vLLM und SGLang nutzen Tensor-Parallelität 8, SGLang-Images gibt es für H100/H200- und B200/B300-GPUs."
-      },
-      "serving": [
-        "vLLM",
-        "llama.cpp",
-        "Ollama",
-        "SGLang",
-        "Transformers"
-      ],
-      "quantized": {
-        "gguf": "unsloth/Mistral-Medium-3.5-128B-GGUF",
-        "other": [
-          {
-            "repo": "nvidia/Mistral-Medium-3.5-128B-NVFP4",
-            "format": "NVFP4"
-          },
-          {
-            "repo": "cyankiwi/Mistral-Medium-3.5-128B-AWQ-INT4",
-            "format": "AWQ INT4"
-          },
-          {
-            "repo": "mlx-community/Mistral-Medium-3.5-128B-4bit",
-            "format": "MLX 4-bit"
-          }
-        ]
-      }
-    },
-    {
       "id": "gemma-4-26b-a4b-it",
       "name": "Gemma 4 26B A4B",
       "family": "Gemma 4",
       "vendor": "Google DeepMind",
       "country": "US",
-      "released": "2026-03-11",
+      "released": "2026-04-02",
       "huggingface": "google/gemma-4-26B-A4B-it",
       "architecture": "moe",
       "paramsB": 25.8,
@@ -2680,7 +4487,7 @@
       "family": "Gemma 4",
       "vendor": "Google DeepMind",
       "country": "US",
-      "released": "2026-03-11",
+      "released": "2026-04-02",
       "huggingface": "google/gemma-4-31B-it",
       "architecture": "dense",
       "paramsB": 31.3,
@@ -2768,7 +4575,7 @@
       "family": "Gemma 4",
       "vendor": "Google DeepMind",
       "country": "US",
-      "released": "2026-03-02",
+      "released": "2026-04-02",
       "huggingface": "google/gemma-4-E2B-it",
       "architecture": "dense",
       "paramsB": 5.12,
@@ -2857,7 +4664,7 @@
       "family": "Gemma 4",
       "vendor": "Google DeepMind",
       "country": "US",
-      "released": "2026-03-02",
+      "released": "2026-04-02",
       "huggingface": "google/gemma-4-E4B-it",
       "architecture": "dense",
       "paramsB": 8.0,
@@ -2935,6 +4742,100 @@
           },
           {
             "repo": "lmstudio-community/gemma-4-E4B-it-MLX-4bit",
+            "format": "MLX 4-bit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mistral-medium-3.5-128b",
+      "name": "Mistral Medium 3.5",
+      "family": "Mistral Medium 3.5",
+      "vendor": "Mistral AI",
+      "country": "FR",
+      "released": "2026-03-31",
+      "huggingface": "mistralai/Mistral-Medium-3.5-128B",
+      "architecture": "dense",
+      "paramsB": 127.7,
+      "activeParamsB": null,
+      "nativePrecision": "fp8",
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": 24,
+        "german": "yes"
+      },
+      "bestFor": [
+        "general",
+        "coding",
+        "agents",
+        "reasoning"
+      ],
+      "strengths": {
+        "en": "Dense model that combines instruction following, reasoning and coding in one set of weights, with image input, per-request reasoning effort, native function calling and JSON output.",
+        "de": "Dichtes Modell, das Anweisungen, Schlussfolgern und Programmieren in einem Gewichtssatz vereint; mit Bildeingabe, pro Anfrage einstellbarem Reasoning, nativem Function Calling und JSON-Ausgabe."
+      },
+      "license": {
+        "name": "Mistral Modified MIT License",
+        "spdx": null,
+        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "conditions",
+        "offerAsService": "conditions",
+        "modifications": "conditions",
+        "conditions": {
+          "en": [
+            "No rights at all (use, hosting, modification, distribution) if the global consolidated monthly revenue of your company or employer exceeds $20 million (or equivalent) for the preceding month; such companies need a commercial license from Mistral AI or must use Mistral AI's hosted services",
+            "The revenue limit also applies to derivatives, modifications and combined works, including those provided by third parties",
+            "Keep the attribution notice and the permission notice in all copies or substantial portions of the model"
+          ],
+          "de": [
+            "Keinerlei Rechte (Nutzung, Betrieb, Veränderung, Weitergabe), wenn der weltweite konsolidierte Monatsumsatz des eigenen Unternehmens oder Arbeitgebers im Vormonat 20 Mio. US-Dollar (oder Gegenwert) übersteigt; solche Unternehmen benötigen eine kommerzielle Lizenz von Mistral AI oder müssen die gehosteten Dienste von Mistral AI nutzen",
+            "Die Umsatzgrenze gilt auch für Ableitungen, Veränderungen und kombinierte Werke, auch wenn diese von Dritten stammen",
+            "Der Urhebervermerk und der Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen des Modells enthalten bleiben"
+          ]
+        },
+        "summary": {
+          "en": "MIT-style rights to use, modify, distribute and sell the model, but only for companies whose global consolidated monthly revenue does not exceed $20 million.",
+          "de": "MIT-ähnliche Rechte zur Nutzung, Veränderung, Weitergabe und zum Verkauf des Modells, jedoch nur für Unternehmen, deren weltweiter konsolidierter Monatsumsatz 20 Mio. US-Dollar nicht übersteigt."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "The card gives no memory figures; its vLLM and SGLang examples use tensor-parallel size 8, and SGLang images are provided for H100/H200 and B200/B300 GPUs.",
+        "de": "Die Modellkarte nennt keinen Speicherbedarf; die Beispiele für vLLM und SGLang nutzen Tensor-Parallelität 8, SGLang-Images gibt es für H100/H200- und B200/B300-GPUs."
+      },
+      "serving": [
+        "vLLM",
+        "llama.cpp",
+        "Ollama",
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "unsloth/Mistral-Medium-3.5-128B-GGUF",
+        "other": [
+          {
+            "repo": "nvidia/Mistral-Medium-3.5-128B-NVFP4",
+            "format": "NVFP4"
+          },
+          {
+            "repo": "cyankiwi/Mistral-Medium-3.5-128B-AWQ-INT4",
+            "format": "AWQ INT4"
+          },
+          {
+            "repo": "mlx-community/Mistral-Medium-3.5-128B-4bit",
             "format": "MLX 4-bit"
           }
         ]
