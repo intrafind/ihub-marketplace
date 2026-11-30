@@ -1,0 +1,22 @@
+{
+  "id": "gpt-6.2-astra",
+  "modelId": "gpt-6.2-astra",
+  "name": {
+    "en": "GPT-6.2 Astra",
+    "de": "GPT-6.2 Astra"
+  },
+  "description": {
+    "en": "OpenAI's most capable model for hard, end-to-end projects: building and revising software, using a computer and working with documents. Reasoning model with a 1M token context window, via the Responses API.",
+    "de": "OpenAIs leistungsstärkstes Modell für anspruchsvolle Projekte von Anfang bis Ende: Software entwickeln und überarbeiten, einen Computer bedienen und mit Dokumenten arbeiten. Reasoning-Modell mit 1 Mio. Token Kontextfenster über die Responses API."
+  },
+  "url": "https://api.openai.com/v1/responses",
+  "provider": "openai-responses",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsTemperature": false,
+  "enabled": false,
+  "default": false
+}

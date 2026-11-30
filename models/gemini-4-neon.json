@@ -1,0 +1,33 @@
+{
+  "id": "gemini-4-neon",
+  "modelId": "gemini-4-neon",
+  "name": {
+    "en": "Gemini 4 Neon",
+    "de": "Gemini 4 Neon"
+  },
+  "description": {
+    "en": "Google's Gemini 4 frontier model for complex software engineering, knowledge work and science tasks, with a 1M token context window. Text, image, audio, video and PDF input. Paid tier only.",
+    "de": "Googles Gemini-4-Spitzenmodell für komplexes Software Engineering, Wissensarbeit und wissenschaftliche Aufgaben mit 1 Mio. Token Kontextfenster. Eingabe von Text, Bild, Audio, Video und PDF. Nur im kostenpflichtigen Tarif."
+  },
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:streamGenerateContent",
+  "provider": "google",
+  "contextWindow": 1048576,
+  "maxOutputTokens": 65536,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsAudio": true,
+  "supportsImageGeneration": false,
+  "contentMarking": {
+    "text": {
+      "by": "provider",
+      "scheme": "synthid",
+      "statementRef": "Google DeepMind, SynthID: https://deepmind.google/technologies/synthid/"
+    }
+  },
+  "enabled": false,
+  "default": false,
+  "thinking": {
+    "enabled": true,
+    "level": "medium"
+  }
+}

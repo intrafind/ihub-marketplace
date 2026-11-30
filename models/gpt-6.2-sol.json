@@ -1,0 +1,22 @@
+{
+  "id": "gpt-6.2-sol",
+  "modelId": "gpt-6.2-sol",
+  "name": {
+    "en": "GPT-6.2 Sol",
+    "de": "GPT-6.2 Sol"
+  },
+  "description": {
+    "en": "OpenAI's go-to model for everyday work, from coding to powering agents at scale. Reasoning model with a 1M token context window, via the Responses API.",
+    "de": "OpenAIs Standardmodell für die tägliche Arbeit, vom Coding bis zum Betrieb von Agenten im großen Maßstab. Reasoning-Modell mit 1 Mio. Token Kontextfenster über die Responses API."
+  },
+  "url": "https://api.openai.com/v1/responses",
+  "provider": "openai-responses",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsTemperature": false,
+  "enabled": false,
+  "default": false
+}

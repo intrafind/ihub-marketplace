@@ -6,8 +6,8 @@
     "de": "Nano Banana 2 (Gemini 3.1 Flash Image)"
   },
   "description": {
-    "en": "Fast, general-purpose image generation and editing. Text-to-image, image editing and multi-turn refinement at a much lower cost than Nano Banana Pro.",
-    "de": "Schnelle Allzweck-Bildgenerierung und -bearbeitung. Text-zu-Bild, Bildbearbeitung und mehrstufige Verfeinerung zu deutlich geringeren Kosten als Nano Banana Pro."
+    "en": "Fast, general-purpose image generation and editing. Text-to-image, image editing and multi-turn refinement at a much lower cost than Nano Banana Pro. Deprecated by Google (no shutdown date yet): use Nano Banana 2.1 for new setups.",
+    "de": "Schnelle Allzweck-Bildgenerierung und -bearbeitung. Text-zu-Bild, Bildbearbeitung und mehrstufige Verfeinerung zu deutlich geringeren Kosten als Nano Banana Pro. Von Google als veraltet markiert (noch kein Abschalttermin): Nutzen Sie für neue Einrichtungen Nano Banana 2.1."
   },
   "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:streamGenerateContent",
   "provider": "google",

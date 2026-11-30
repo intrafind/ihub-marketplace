@@ -178,35 +178,48 @@ Apps marked with *file upload* work best when users upload their own reference m
 | `personal-coach` | Personal Coach | Miscellaneous | utility | — |
 | `ai-use-case-finder` | AI Use Case Finder | Miscellaneous | utility | — |
 
-### Models (36)
+### Models (49)
 
 Model configurations mirror the defaults shipped with the current iHub Apps release. Gemini models start at Gemini 3; iHub no longer supports Gemini 2.x.
 
 | ID | Name | Provider |
 |----|------|----------|
-| `gpt-5` | GPT-5 | OpenAI (Responses API) |
-| `gpt-4.1` | GPT-4.1 | OpenAI |
+| `gpt-6.2-astra` | GPT-6.2 Astra | OpenAI (Responses API) |
+| `gpt-6.2-sol` | GPT-6.2 Sol | OpenAI (Responses API) |
+| `gpt-6.1-terra` | GPT-6.1 Terra | OpenAI (Responses API) |
+| `gpt-6-luna` | GPT-6 Luna | OpenAI (Responses API) |
+| `gpt-5` | GPT-5 (deprecated, shutdown December 11, 2026) | OpenAI (Responses API) |
+| `gpt-4.1` | GPT-4.1 (deprecated, shutdown January 14, 2027) | OpenAI |
+| `claude-fable-5-2` | Claude Fable 5.2 | Anthropic |
 | `claude-fable-5-1` | Claude Fable 5.1 | Anthropic |
+| `claude-opus-5-5` | Claude Opus 5.5 | Anthropic |
 | `claude-opus-5` | Claude Opus 5 | Anthropic |
+| `claude-sonnet-5-5` | Claude Sonnet 5.5 | Anthropic |
 | `claude-sonnet-5` | Claude Sonnet 5 | Anthropic |
+| `claude-haiku-5-5` | Claude Haiku 5.5 | Anthropic |
 | `claude-haiku-4-5` | Claude Haiku 4.5 | Anthropic |
 | `gemini-flash-latest` | Gemini Flash (latest) | Google |
 | `gemini-flash-lite-latest` | Gemini Flash Lite (latest) | Google |
 | `gemini-3.8-flash` | Gemini 3.8 Flash | Google |
 | `gemini-3.5-flash-lite` | Gemini 3.5 Flash Lite | Google |
+| `gemini-4-carbon` | Gemini 4 Carbon | Google |
+| `gemini-4-neon` | Gemini 4 Neon | Google |
+| `gemini-4-hydrogen` | Gemini 4 Hydrogen | Google |
+| `gemini-4-argon` | Gemini 4 Argon | Google |
 | `gemini-3.1-pro` | Gemini 3.1 Pro | Google |
 | `mistral-large` | Mistral Large | Mistral AI |
-| `mistral-medium` | Mistral Medium | Mistral AI |
+| `mistral-medium` | Mistral Medium (deprecated, retirement April 30, 2027) | Mistral AI |
 | `mistral-small` | Mistral Small | Mistral AI |
 | `gemini-3-pro-image` | Nano Banana Pro (Gemini 3 Pro Image) | Google |
-| `gemini-3.1-flash-image` | Nano Banana 2 (Gemini 3.1 Flash Image) | Google |
+| `gemini-nano-banana-2.1` | Nano Banana 2.1 | Google |
+| `gemini-3.1-flash-image` | Nano Banana 2 (Gemini 3.1 Flash Image, deprecated) | Google |
 | `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) | Google |
 | `gemini-3.5-transcribe` | Gemini 3.5 Transcribe | Google (transcription) |
 | `gemini-3.5-transcribe-live` | Gemini 3.5 Transcribe Live | Google (transcription) |
 | `gemini-3.8-flash-tts` | Gemini 3.8 Flash TTS (Read aloud) | Google (text-to-speech) |
 | `gemini-3.8-flash-lite-tts` | Gemini 3.8 Flash-Lite TTS (Read aloud) | Google (text-to-speech) |
-| `voxtral-mini-transcribe-realtime` | Voxtral Mini Transcribe Realtime (Mistral) | Mistral AI (transcription) |
-| `voxtral-mini-tts` | Voxtral TTS (Read aloud) | Mistral AI (text-to-speech) |
+| `voxtral-mini-transcribe-realtime` | Voxtral Mini Transcribe Realtime 3 (Mistral) | Mistral AI (transcription) |
+| `voxtral-mini-tts` | Voxtral TTS 3 (Read aloud) | Mistral AI (text-to-speech) |
 | `qwen3-vllm-reasoning` | Qwen3 (vLLM, reasoning) | Self-hosted (vLLM) |
 | `bedrock-claude-3-5-sonnet` | Claude 3.5 Sonnet (Bedrock) | AWS Bedrock |
 | `bedrock-claude-3-7-sonnet` | Claude 3.7 Sonnet (Bedrock) | AWS Bedrock |
