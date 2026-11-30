@@ -1,19 +1,19 @@
 {
   "id": "voxtral-mini-tts",
-  "modelId": "voxtral-mini-tts-latest",
+  "modelId": "voxtral-mini-tts-3-0",
   "name": {
-    "en": "Voxtral TTS (Read aloud)",
-    "de": "Voxtral TTS (Vorlesen)"
+    "en": "Voxtral TTS 3 (Read aloud)",
+    "de": "Voxtral TTS 3 (Vorlesen)"
   },
   "description": {
-    "en": "Mistral's Voxtral text-to-speech model. Reads chat messages aloud, streaming the audio as it is generated. Uses the Mistral API key.",
-    "de": "Mistrals Voxtral-Sprachausgabemodell. Liest Chat-Nachrichten vor und streamt das Audio, während es erzeugt wird. Verwendet den Mistral-API-Schlüssel."
+    "en": "Mistral's Voxtral TTS 3 text-to-speech model, the successor of Voxtral TTS 26.03 which Mistral deprecated (retirement April 30, 2027). Reads chat messages aloud, streaming the audio as it is generated. Uses the Mistral API key.",
+    "de": "Mistrals Sprachausgabemodell Voxtral TTS 3, Nachfolger von Voxtral TTS 26.03, das Mistral als veraltet markiert hat (Abschaltung 30. April 2027). Liest Chat-Nachrichten vor und streamt das Audio, während es erzeugt wird. Verwendet den Mistral-API-Schlüssel."
   },
   "url": "https://api.mistral.ai/v1/audio/speech",
   "provider": "mistral",
   "modelType": "tts",
   "tts": {
-    "voice": "en_paul_neutral"
+    "voice": "gb_jane_neutral"
   },
   "enabled": false,
   "default": false

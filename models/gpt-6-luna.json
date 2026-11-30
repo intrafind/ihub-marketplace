@@ -1,0 +1,22 @@
+{
+  "id": "gpt-6-luna",
+  "modelId": "gpt-6-luna",
+  "name": {
+    "en": "GPT-6 Luna",
+    "de": "GPT-6 Luna"
+  },
+  "description": {
+    "en": "OpenAI's most efficient model for focused, high-volume tasks, and the recommended replacement for GPT-4.1. Reasoning model with a 1M token context window, via the Responses API.",
+    "de": "OpenAIs effizientestes Modell für fokussierte Aufgaben mit hohem Volumen und der empfohlene Ersatz für GPT-4.1. Reasoning-Modell mit 1 Mio. Token Kontextfenster über die Responses API."
+  },
+  "url": "https://api.openai.com/v1/responses",
+  "provider": "openai-responses",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsTemperature": false,
+  "enabled": false,
+  "default": false
+}

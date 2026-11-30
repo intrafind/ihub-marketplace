@@ -6,8 +6,8 @@
     "de": "GPT-4.1"
   },
   "description": {
-    "en": "Advanced model with strong reasoning and knowledge capabilities",
-    "de": "Fortschrittliches Modell mit starken Argumentations- und Wissensfähigkeiten"
+    "en": "OpenAI's GPT-4.1 with a 1M token context window, via Chat Completions. Deprecated by OpenAI (shutdown January 14, 2027): use GPT-6 Luna for new setups.",
+    "de": "OpenAIs GPT-4.1 mit 1 Mio. Token Kontextfenster über Chat Completions. Von OpenAI als veraltet markiert (Abschaltung am 14. Januar 2027): Nutzen Sie für neue Einrichtungen GPT-6 Luna."
   },
   "url": "https://api.openai.com/v1/chat/completions",
   "provider": "openai",
