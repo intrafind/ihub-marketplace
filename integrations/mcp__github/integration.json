@@ -1,11 +1,22 @@
 {
   "$schema": "https://ihub.intrafind.com/schemas/integration/v1.json",
   "id": "mcp/github",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": {
-    "ihub": ">=5.6.0"
+    "ihub": ">=5.7.0"
   },
   "releases": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-07",
+      "summary": {
+        "en": "Per-user sign-in with each user's own GitHub account, next to the shared token; a server URL for GitHub Enterprise Cloud with data residency and GitHub Enterprise Server.",
+        "de": "Anmeldung jedes Benutzers mit dem eigenen GitHub-Konto, neben dem gemeinsamen Token; eine Server-URL für GitHub Enterprise Cloud mit Datenresidenz und GitHub Enterprise Server."
+      },
+      "notes": {
+        "features": "releases/1.1.0/features.md"
+      }
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-03",
@@ -20,8 +31,8 @@
     "de": "GitHub"
   },
   "description": {
-    "en": "Work with repositories, issues, pull requests, code search and Actions.\n\nUse https://api.githubcopilot.com/mcp/readonly for read-only tools. GitHub Enterprise Cloud with data residency uses https://copilot-api.<subdomain>.ghe.com/mcp; GitHub Enterprise Server is not supported.",
-    "de": "Mit Repositories, Issues, Pull Requests, Codesuche und Actions arbeiten.\n\nMit https://api.githubcopilot.com/mcp/readonly nur lesende Tools nutzen. GitHub Enterprise Cloud mit Datenresidenz nutzt https://copilot-api.<subdomain>.ghe.com/mcp; GitHub Enterprise Server wird nicht unterstützt."
+    "en": "Work with repositories, issues, pull requests, code search and Actions. Either every user signs in with their own GitHub account (an OAuth app you register), so issues and comments carry their name, or all users share one token.\n\nThe server URL is GitHub's hosted MCP server; use https://api.githubcopilot.com/mcp/readonly for read-only tools. GitHub Enterprise Cloud with data residency uses https://copilot-api.<subdomain>.ghe.com/mcp. For GitHub Enterprise Server, run GitHub's open-source github-mcp-server in HTTP mode with --gh-host and enter its URL.",
+    "de": "Mit Repositories, Issues, Pull Requests, Codesuche und Actions arbeiten. Entweder meldet sich jeder Benutzer mit dem eigenen GitHub-Konto an (über eine OAuth-App, die Sie registrieren), sodass Issues und Kommentare seinen Namen tragen, oder alle Benutzer teilen ein Token.\n\nDie Server-URL ist GitHubs gehosteter MCP-Server; mit https://api.githubcopilot.com/mcp/readonly nur lesende Tools nutzen. GitHub Enterprise Cloud mit Datenresidenz nutzt https://copilot-api.<subdomain>.ghe.com/mcp. Für GitHub Enterprise Server GitHubs Open-Source-Server github-mcp-server im HTTP-Modus mit --gh-host betreiben und dessen URL eintragen."
   },
   "publisher": {
     "name": "GitHub"
@@ -30,13 +41,12 @@
     "mcp",
     "development"
   ],
-  "docsUrl": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server",
+  "docsUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/integrations/mcp__github/README.md",
   "runs": "cloud",
   "protocol": {
     "type": "mcp",
     "transport": {
-      "type": "streamableHttp",
-      "url": "https://api.githubcopilot.com/mcp/"
+      "type": "streamableHttp"
     },
     "apps": {
       "enabled": true
@@ -44,8 +54,12 @@
   },
   "auth": {
     "modes": [
+      "oauth-user",
       "service-account"
     ],
+    "oauthUser": {
+      "field": "oauthClientSecret"
+    },
     "serviceAccount": {
       "kind": "bearer",
       "field": "apiKey"
@@ -53,15 +67,109 @@
   },
   "install": [
     {
+      "key": "url",
+      "type": "url",
+      "required": true,
+      "default": "https://api.githubcopilot.com/mcp/",
+      "keepTrailingSlash": true,
+      "title": {
+        "en": "Server URL",
+        "de": "Server-URL"
+      },
+      "description": {
+        "en": "GitHub's hosted MCP server for github.com (default; https://api.githubcopilot.com/mcp/readonly for read-only tools), https://copilot-api.<subdomain>.ghe.com/mcp for GitHub Enterprise Cloud with data residency, or the URL of your own github-mcp-server (HTTP mode, --gh-host https://<your GitHub Enterprise Server>). Changing it signs every user out.",
+        "de": "GitHubs gehosteter MCP-Server für github.com (Standard; https://api.githubcopilot.com/mcp/readonly für nur lesende Tools), https://copilot-api.<subdomain>.ghe.com/mcp für GitHub Enterprise Cloud mit Datenresidenz oder die URL Ihres eigenen github-mcp-server (HTTP-Modus, --gh-host https://<Ihr GitHub Enterprise Server>). Eine Änderung meldet alle Benutzer ab."
+      }
+    },
+    {
+      "key": "oauthClientId",
+      "type": "string",
+      "when": {
+        "authMode": [
+          "oauth-user"
+        ]
+      },
+      "title": {
+        "en": "OAuth client ID",
+        "de": "OAuth-Client-ID"
+      },
+      "description": {
+        "en": "The client ID of a GitHub OAuth app (GitHub → Settings → Developer settings → OAuth Apps; on GitHub Enterprise, the same page of your instance). Its callback URL is https://<your iHub>/api/mcp/oauth/callback/<installation id>. GitHub registers no clients on its own, so sign-in needs this.",
+        "de": "Die Client-ID einer GitHub-OAuth-App (GitHub → Settings → Developer settings → OAuth Apps; bei GitHub Enterprise dieselbe Seite Ihrer Instanz). Ihre Callback-URL ist https://<Ihr iHub>/api/mcp/oauth/callback/<Installations-ID>. GitHub registriert keine Clients selbst, daher braucht die Anmeldung diesen Wert."
+      }
+    },
+    {
+      "key": "oauthClientSecret",
+      "type": "secret",
+      "when": {
+        "authMode": [
+          "oauth-user"
+        ]
+      },
+      "title": {
+        "en": "OAuth client secret",
+        "de": "OAuth-Client-Secret"
+      },
+      "description": {
+        "en": "A client secret of the same OAuth app (Generate a new client secret).",
+        "de": "Ein Client-Secret derselben OAuth-App (Generate a new client secret)."
+      }
+    },
+    {
+      "key": "oauthScopes",
+      "type": "list",
+      "default": [
+        "repo",
+        "read:org"
+      ],
+      "when": {
+        "authMode": [
+          "oauth-user"
+        ]
+      },
+      "title": {
+        "en": "Scopes",
+        "de": "Scopes"
+      },
+      "description": {
+        "en": "The GitHub scopes every user grants, one per line. repo and read:org cover repositories, issues and pull requests; add more (for example project, gist, notifications, security_events) for the tools that need them. Changing them signs every user out.",
+        "de": "Die GitHub-Scopes, die jeder Benutzer gewährt, einer pro Zeile. repo und read:org decken Repositories, Issues und Pull Requests ab; weitere (z. B. project, gist, notifications, security_events) für die Tools ergänzen, die sie brauchen. Eine Änderung meldet alle Benutzer ab."
+      }
+    },
+    {
+      "key": "oauthAuthorizationServer",
+      "type": "url",
+      "keepTrailingSlash": true,
+      "advanced": true,
+      "when": {
+        "authMode": [
+          "oauth-user"
+        ]
+      },
+      "title": {
+        "en": "Authorization server",
+        "de": "Autorisierungsserver"
+      },
+      "description": {
+        "en": "Only when the MCP server does not name its authorization server: the OAuth issuer, e.g. https://github.example.com/login/oauth. Empty: read from the MCP server.",
+        "de": "Nur wenn der MCP-Server seinen Autorisierungsserver nicht nennt: der OAuth-Issuer, z. B. https://github.example.com/login/oauth. Leer: vom MCP-Server gelesen."
+      }
+    },
+    {
       "key": "apiKey",
       "type": "secret",
       "title": {
-        "en": "API key",
-        "de": "API-Schlüssel"
+        "en": "Personal access token",
+        "de": "Persönliches Zugriffstoken"
       },
       "description": {
-        "en": "Create a personal access token under GitHub Settings → Developer settings → Personal access tokens, with the scopes the tools need (for example repo, read:org).",
-        "de": "Persönliches Zugriffstoken unter GitHub Settings → Developer settings → Personal access tokens erstellen, mit den Scopes, die die Tools brauchen (z. B. repo, read:org)."
+        "en": "Every user acts as the owner of this token. Create a personal access token under GitHub Settings → Developer settings → Personal access tokens, with the scopes the tools need (for example repo, read:org).",
+        "de": "Alle Benutzer handeln als Inhaber dieses Tokens. Persönliches Zugriffstoken unter GitHub Settings → Developer settings → Personal access tokens erstellen, mit den Scopes, die die Tools brauchen (z. B. repo, read:org)."
+      },
+      "when": {
+        "authMode": [
+          "service-account"
+        ]
       }
     },
     {
@@ -87,7 +195,8 @@
       "git",
       "code",
       "issues",
-      "pull requests"
+      "pull requests",
+      "github enterprise"
     ]
   }
 }
