@@ -5148,12 +5148,21 @@
       "name": "mcp__github",
       "displayName": { "en": "GitHub", "de": "GitHub" },
       "description": {
-        "en": "Work with repositories, issues, pull requests, code search and Actions.\n\nUse https://api.githubcopilot.com/mcp/readonly for read-only tools. GitHub Enterprise Cloud with data residency uses https://copilot-api.<subdomain>.ghe.com/mcp; GitHub Enterprise Server is not supported.",
-        "de": "Mit Repositories, Issues, Pull Requests, Codesuche und Actions arbeiten.\n\nMit https://api.githubcopilot.com/mcp/readonly nur lesende Tools nutzen. GitHub Enterprise Cloud mit Datenresidenz nutzt https://copilot-api.<subdomain>.ghe.com/mcp; GitHub Enterprise Server wird nicht unterstützt."
+        "en": "Work with repositories, issues, pull requests, code search and Actions. Either every user signs in with their own GitHub account (an OAuth app you register), so issues and comments carry their name, or all users share one token.\n\nThe server URL is GitHub's hosted MCP server; use https://api.githubcopilot.com/mcp/readonly for read-only tools. GitHub Enterprise Cloud with data residency uses https://copilot-api.<subdomain>.ghe.com/mcp. For GitHub Enterprise Server, run GitHub's open-source github-mcp-server in HTTP mode with --gh-host and enter its URL.",
+        "de": "Mit Repositories, Issues, Pull Requests, Codesuche und Actions arbeiten. Entweder meldet sich jeder Benutzer mit dem eigenen GitHub-Konto an (über eine OAuth-App, die Sie registrieren), sodass Issues und Kommentare seinen Namen tragen, oder alle Benutzer teilen ein Token.\n\nDie Server-URL ist GitHubs gehosteter MCP-Server; mit https://api.githubcopilot.com/mcp/readonly nur lesende Tools nutzen. GitHub Enterprise Cloud mit Datenresidenz nutzt https://copilot-api.<subdomain>.ghe.com/mcp. Für GitHub Enterprise Server GitHubs Open-Source-Server github-mcp-server im HTTP-Modus mit --gh-host betreiben und dessen URL eintragen."
       },
-      "version": "1.0.0",
-      "compatibility": { "ihub": ">=5.6.0" },
+      "version": "1.1.0",
+      "compatibility": { "ihub": ">=5.7.0" },
       "releases": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-07",
+          "summary": {
+            "en": "Per-user sign-in with each user's own GitHub account, next to the shared token; a server URL for GitHub Enterprise Cloud with data residency and GitHub Enterprise Server.",
+            "de": "Anmeldung jedes Benutzers mit dem eigenen GitHub-Konto, neben dem gemeinsamen Token; eine Server-URL für GitHub Enterprise Cloud mit Datenresidenz und GitHub Enterprise Server."
+          },
+          "notes": { "features": "releases/1.1.0/features.md" }
+        },
         {
           "version": "1.0.0",
           "date": "2026-11-03",
@@ -5165,15 +5174,18 @@
       ],
       "author": "GitHub",
       "category": "coding",
-      "tags": ["mcp", "git", "code", "issues", "pull requests"],
+      "tags": ["mcp", "git", "code", "issues", "pull requests", "github enterprise"],
       "icon": "code",
       "license": "BSD-3-Clause-with-Mandatory-Attribution",
       "licenseUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/LICENSE",
       "source": {
         "type": "relative",
         "path": "integrations/mcp__github/integration.json",
-        "companions": [],
-        "integrity": {}
+        "companions": ["README.md", "releases/1.1.0/features.md"],
+        "integrity": {
+          "README.md": "sha256-1x8JzGyeHhAjsEc/lzdhAxoKtVKILGtyfoKntLbq/24=",
+          "releases/1.1.0/features.md": "sha256-6m7IV4MWqhW0YS4OQzK1ckj993K30uIJXP8NoK+vYBA="
+        }
       }
     },
     {
@@ -5816,6 +5828,20 @@
       "license": "BSD-3-Clause-with-Mandatory-Attribution",
       "licenseUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/LICENSE",
       "source": { "type": "relative", "path": "apps/open-data-assistant.json" }
+    },
+    {
+      "type": "app",
+      "name": "github-issue-from-email",
+      "displayName": { "en": "Email to GitHub Issue", "de": "E-Mail als GitHub-Issue" },
+      "description": { "en": "Turns the email open in Outlook into a GitHub issue: finds duplicates, drafts title and description, and creates it in the repository you name after you confirm", "de": "Macht aus der in Outlook geöffneten E-Mail ein GitHub-Issue: sucht Duplikate, entwirft Titel und Beschreibung und legt es nach deiner Bestätigung im genannten Repository an" },
+      "version": "1.0.0",
+      "author": "IntraFind Software AG",
+      "category": "productivity",
+      "tags": ["github", "issues", "outlook", "email", "office"],
+      "icon": "code",
+      "license": "BSD-3-Clause-with-Mandatory-Attribution",
+      "licenseUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/LICENSE",
+      "source": { "type": "relative", "path": "apps/github-issue-from-email.json" }
     },
     {
       "type": "app",

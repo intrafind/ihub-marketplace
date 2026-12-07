@@ -63,9 +63,9 @@ The full guide is in the iHub documentation: [Marketplace](https://github.com/in
 
 ## Content Inventory
 
-### Apps (100)
+### Apps (101)
 
-#### General (30)
+#### General (31)
 
 | ID | Name | Category |
 |----|------|----------|
@@ -98,6 +98,7 @@ The full guide is in the iHub documentation: [Marketplace](https://github.com/in
 | `faq-bot` | FAQ Bot (uses the `faq` project) | support |
 | `opensearch-analyser-assistant` | OpenSearch Analyser Assistant | analysis |
 | `people-search` | People Search (needs an Entra ID integration) | productivity |
+| `github-issue-from-email` | Email to GitHub Issue (needs the GitHub integration; for the Outlook add-in) | productivity |
 | `prompt-insight` | Prompt Insight | utility |
 
 #### Department Assistants (69)
@@ -494,7 +495,7 @@ The `mcp__*` definitions connect a hosted MCP server with one shared credential 
 | `mcp__cloudflare` | Cloudflare | mcp | Manage a Cloudflare account through the Cloudflare API: Workers, DNS, R2, KV and more. |
 | `mcp__cloudinary` | Cloudinary | mcp | Search, upload, tag and transform images and videos in Cloudinary. |
 | `mcp__fireflies` | Fireflies.ai | mcp | Search meeting transcripts, summaries and action items recorded by Fireflies. |
-| `mcp__github` | GitHub | mcp | Work with repositories, issues, pull requests, code search and Actions. |
+| `mcp__github` | GitHub | mcp | Work with repositories, issues, pull requests, code search and Actions; per-user sign-in or a shared token, github.com and GitHub Enterprise. |
 | `mcp__google-maps` | Google Maps | mcp | Ground answers in Google Maps data: places, addresses and routes (Maps Grounding Lite). |
 | `mcp__honeycomb` | Honeycomb | mcp | Query observability data, traces, boards, triggers and SLOs in Honeycomb. |
 | `mcp__hugging-face` | Hugging Face | mcp | Search models, datasets, Spaces and papers on the Hugging Face Hub. |
