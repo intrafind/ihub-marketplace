@@ -1,0 +1,21 @@
+{
+  "id": "gpt-6-luna",
+  "modelId": "gpt-6-luna",
+  "name": {
+    "en": "GPT-6 Luna",
+    "de": "GPT-6 Luna"
+  },
+  "description": {
+    "en": "OpenAI's most efficient model for focused, high-volume work. 1.05M token context, text and image input. Via the Responses API. Replaces GPT-4.1 and GPT-4o.",
+    "de": "OpenAIs effizientestes Modell für fokussierte Aufgaben mit hohem Volumen. 1,05 Mio. Token Kontext, Text- und Bildeingabe. Über die Responses API. Ersetzt GPT-4.1 und GPT-4o."
+  },
+  "url": "https://api.openai.com/v1/responses",
+  "provider": "openai-responses",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "enabled": false,
+  "default": false
+}
