@@ -168,7 +168,7 @@ describe('Anthropic models and their text watermark', () => {
 });
 
 // Capabilities follow what the providers document (Anthropic "Models overview",
-// Google AI Studio model pages, Mistral "Models overview"), checked in November 2026.
+// Google AI Studio model pages, OpenAI "Models", Mistral "Models overview"), checked in December 2026.
 describe('model capabilities', () => {
   const all = models();
   const byId = id => all.find(({ model }) => model.id === id)?.model;
@@ -189,7 +189,7 @@ describe('model capabilities', () => {
   });
 
   it('offers the current Gemini 4 and Nano Banana models', () => {
-    for (const id of ['gemini-4-carbon', 'gemini-4-argon']) {
+    for (const id of ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-4-argon']) {
       const model = byId(id);
       assert.ok(model, `${id} is missing`);
       assert.equal(model.contextWindow, 1048576, id);
@@ -216,11 +216,28 @@ describe('model capabilities', () => {
   });
 
   it('points Mistral Large and Small at the current generation, not at deprecated ones', () => {
-    assert.equal(byId('mistral-large').modelId, 'mistral-large-4');
+    assert.equal(byId('mistral-large').modelId, 'mistral-large-4-0');
     assert.equal(byId('mistral-large').contextWindow, 1000000);
     assert.equal(byId('mistral-small').modelId, 'mistral-small-2603');
     // Mistral deprecated Medium 3.5: it stays for installed copies but is not enabled for new ones.
     assert.equal(byId('mistral-medium').enabled, false);
+  });
+
+  it('offers the GPT-6 family with a 1.05M context, and keeps deprecated OpenAI models disabled', () => {
+    for (const id of ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna']) {
+      const model = byId(id);
+      assert.ok(model, `${id} is missing`);
+      assert.equal(model.modelId, id);
+      assert.equal(model.provider, 'openai-responses', id);
+      assert.equal(model.contextWindow, 1050000, id);
+      assert.equal(model.maxOutputTokens, 128000, id);
+    }
+    // OpenAI shuts GPT-4.1 down on January 14, 2027: it stays for installed copies, not for new ones.
+    assert.equal(byId('gpt-4.1').enabled, false);
+  });
+
+  it('points the Voxtral realtime model at Voxtral 3, not at the deprecated 26.02 version', () => {
+    assert.equal(byId('voxtral-mini-transcribe-realtime').modelId, 'voxtral-mini-transcribe-realtime-3-0');
   });
 
   it('names no model that its provider has retired', () => {
@@ -234,7 +251,11 @@ describe('model capabilities', () => {
       'gemini-3.1-flash-lite-preview',
       'mistral-large-2411',
       'mistral-large-2512',
-      'mistral-small-2506'
+      'mistral-small-2506',
+      'mistral-medium-2508',
+      'voxtral-mini-transcribe-realtime-2602',
+      'gpt-5',
+      'gpt-5-2025-08-07'
     ];
     for (const { file, model } of all.filter(entry => !entry.model.provider.startsWith('bedrock'))) {
       assert.ok(!retired.includes(model.modelId), `${file} points at ${model.modelId}`);

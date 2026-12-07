@@ -6,8 +6,8 @@
     "de": "Gemini 4 Argon"
   },
   "description": {
-    "en": "Google's efficient Gemini 4 reasoning model: faster responses and fewer tokens per turn than Gemini 4 Carbon on coding, agentic, math and science tasks. 1M token context window.",
-    "de": "Googles effizientes Gemini-4-Reasoning-Modell: schnellere Antworten und weniger Token pro Antwort als Gemini 4 Carbon bei Coding-, Agenten-, Mathematik- und Wissenschaftsaufgaben. 1 Mio. Token Kontextfenster."
+    "en": "Google's efficient Gemini 4 reasoning model: faster responses and fewer tokens per turn than Gemini 4 Carbon on coding, agentic, math and science tasks. 1M token context window. Deprecated by Google.",
+    "de": "Googles effizientes Gemini-4-Reasoning-Modell: schnellere Antworten und weniger Token pro Antwort als Gemini 4 Carbon bei Coding-, Agenten-, Mathematik- und Wissenschaftsaufgaben. 1 Mio. Token Kontextfenster. Von Google als veraltet markiert."
   },
   "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:streamGenerateContent",
   "provider": "google",
@@ -17,6 +17,13 @@
   "supportsVision": true,
   "supportsAudio": true,
   "supportsImageGeneration": false,
+  "hint": {
+    "message": {
+      "en": "Google deprecated Gemini 4 Argon: from December 15, 2026 it is no longer selectable in Google AI Studio and requests are routed to Gemini 4 Carbon. Use Gemini 4 Neon for fast responses.",
+      "de": "Google hat Gemini 4 Argon als veraltet markiert: Ab dem 15. Dezember 2026 ist es in Google AI Studio nicht mehr wählbar, Anfragen werden an Gemini 4 Carbon weitergeleitet. Für schnelle Antworten nutzen Sie Gemini 4 Neon."
+    },
+    "level": "warning"
+  },
   "contentMarking": {
     "text": {
       "by": "provider",
