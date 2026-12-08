@@ -22,7 +22,7 @@ into a GitHub issue.
    - Then **Generate a new client secret**.
 2. In iHub: **Admin → Integrations → Catalog → GitHub → Install**.
 3. Set the **Installation id** to the one in the callback URL.
-4. **Sign-in**: *Per-user OAuth*. Enter the **OAuth client ID** and the **OAuth client secret**.
+4. **Sign-in**: *Per-user OAuth*. Enter the **OAuth client ID** and the **OAuth client secret**. Both are required: GitHub refuses the sign-in without the secret.
 5. **Scopes**: keep `repo` and `read:org`, or add more for the tools you need (`project`, `gist`, `notifications`, `security_events`).
 6. **Test connection.** You sign in with your own GitHub account once. This also loads the tool list that every user sees.
 7. Each user connects their account once, from the **Connect** card in the chat or under **Settings → Integrations**.

@@ -5151,9 +5151,18 @@
         "en": "Work with repositories, issues, pull requests, code search and Actions. Either every user signs in with their own GitHub account (an OAuth app you register), so issues and comments carry their name, or all users share one token.\n\nThe server URL is GitHub's hosted MCP server; use https://api.githubcopilot.com/mcp/readonly for read-only tools. GitHub Enterprise Cloud with data residency uses https://copilot-api.<subdomain>.ghe.com/mcp. For GitHub Enterprise Server, run GitHub's open-source github-mcp-server in HTTP mode with --gh-host and enter its URL.",
         "de": "Mit Repositories, Issues, Pull Requests, Codesuche und Actions arbeiten. Entweder meldet sich jeder Benutzer mit dem eigenen GitHub-Konto an (über eine OAuth-App, die Sie registrieren), sodass Issues und Kommentare seinen Namen tragen, oder alle Benutzer teilen ein Token.\n\nDie Server-URL ist GitHubs gehosteter MCP-Server; mit https://api.githubcopilot.com/mcp/readonly nur lesende Tools nutzen. GitHub Enterprise Cloud mit Datenresidenz nutzt https://copilot-api.<subdomain>.ghe.com/mcp. Für GitHub Enterprise Server GitHubs Open-Source-Server github-mcp-server im HTTP-Modus mit --gh-host betreiben und dessen URL eintragen."
       },
-      "version": "1.1.0",
+      "version": "1.1.1",
       "compatibility": { "ihub": ">=5.7.0" },
       "releases": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-08",
+          "summary": {
+            "en": "Per-user sign-in requires the OAuth client secret: without it, every user's sign-in failed.",
+            "de": "Die Anmeldung pro Benutzer verlangt das OAuth-Client-Secret: ohne es schlug die Anmeldung jedes Benutzers fehl."
+          },
+          "notes": { "fixes": "releases/1.1.1/fixes.md" }
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-07",
@@ -5181,10 +5190,11 @@
       "source": {
         "type": "relative",
         "path": "integrations/mcp__github/integration.json",
-        "companions": ["README.md", "releases/1.1.0/features.md"],
+        "companions": ["README.md", "releases/1.1.0/features.md", "releases/1.1.1/fixes.md"],
         "integrity": {
-          "README.md": "sha256-1x8JzGyeHhAjsEc/lzdhAxoKtVKILGtyfoKntLbq/24=",
-          "releases/1.1.0/features.md": "sha256-6m7IV4MWqhW0YS4OQzK1ckj993K30uIJXP8NoK+vYBA="
+          "README.md": "sha256-pMzLs3srQ4KVs0rYK2gN6Dtv3Wdd3uL0iAhROu2KfEo=",
+          "releases/1.1.0/features.md": "sha256-6m7IV4MWqhW0YS4OQzK1ckj993K30uIJXP8NoK+vYBA=",
+          "releases/1.1.1/fixes.md": "sha256-lW0mNulgIq4oixW/M72pP2o6kgLnUWdSf3mlqvQB0mY="
         }
       }
     },

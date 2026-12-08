@@ -1,11 +1,22 @@
 {
   "$schema": "https://ihub.intrafind.com/schemas/integration/v1.json",
   "id": "mcp/github",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "compatibility": {
     "ihub": ">=5.7.0"
   },
   "releases": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-08",
+      "summary": {
+        "en": "Per-user sign-in requires the OAuth client secret: without it, every user's sign-in failed.",
+        "de": "Die Anmeldung pro Benutzer verlangt das OAuth-Client-Secret: ohne es schlug die Anmeldung jedes Benutzers fehl."
+      },
+      "notes": {
+        "fixes": "releases/1.1.1/fixes.md"
+      }
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-07",
@@ -58,7 +69,8 @@
       "service-account"
     ],
     "oauthUser": {
-      "field": "oauthClientSecret"
+      "field": "oauthClientSecret",
+      "required": true
     },
     "serviceAccount": {
       "kind": "bearer",
@@ -111,9 +123,10 @@
         "de": "OAuth-Client-Secret"
       },
       "description": {
-        "en": "A client secret of the same OAuth app (Generate a new client secret).",
-        "de": "Ein Client-Secret derselben OAuth-App (Generate a new client secret)."
-      }
+        "en": "A client secret of the same OAuth app (Generate a new client secret). Required: GitHub refuses the sign-in without it.",
+        "de": "Ein Client-Secret derselben OAuth-App (Generate a new client secret). Pflicht: GitHub lehnt die Anmeldung ohne es ab."
+      },
+      "required": true
     },
     {
       "key": "oauthScopes",
