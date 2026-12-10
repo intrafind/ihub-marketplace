@@ -13,6 +13,6 @@
     "check-served-bundle": "node scripts/check-served-bundle.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=26"
   }
 }

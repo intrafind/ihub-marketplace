@@ -34,7 +34,7 @@
 //
 // The downloads need outbound HTTPS to the hosts of the `url` sources (behind
 // a proxy: NODE_USE_ENV_PROXY=1 and HTTPS_PROXY, and NODE_EXTRA_CA_CERTS for a
-// private CA). Node.js 20+, no dependencies.
+// private CA). Node.js 26+, no dependencies.
 'use strict';
 
 const crypto = require('node:crypto');
