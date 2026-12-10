@@ -9,7 +9,7 @@
 // Usage: node scripts/check-served-bundle.js <address of the bundle> [--concurrency <n>]
 //   e.g. node scripts/check-served-bundle.js http://localhost:8080/
 //
-// Node.js 20+, no dependencies. Reaches the address directly or through the
+// Node.js 26+, no dependencies. Reaches the address directly or through the
 // proxy named in HTTPS_PROXY when NODE_USE_ENV_PROXY=1 is set.
 'use strict';
 

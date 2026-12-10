@@ -16,7 +16,7 @@
 # ---- Build the bundle ------------------------------------------------------
 # Always on the build machine's own architecture: the bundle is plain files, so
 # a multi-architecture image needs no emulation (the final stage only copies).
-FROM --platform=$BUILDPLATFORM node:22-alpine AS bundle
+FROM --platform=$BUILDPLATFORM node:26-alpine AS bundle
 
 # Behind a proxy that re-signs HTTPS, pass these to `docker build`:
 #   --build-arg HTTPS_PROXY=http://proxy:3128 --build-arg NODE_USE_ENV_PROXY=1

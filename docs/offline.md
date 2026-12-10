@@ -169,7 +169,7 @@ node scripts/check-served-bundle.js http://<host>:8080/
 
 ## Building it yourself
 
-You need Node.js 20+, bash, git and internet access, once. Clone the repository **with its tags**
+You need Node.js 26+, bash, git and internet access, once. Clone the repository **with its tags**
 (`git clone` and `git fetch --tags`): the released versions of the integrations are published from
 them.
 
