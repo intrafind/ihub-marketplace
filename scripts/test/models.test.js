@@ -215,6 +215,42 @@ describe('model capabilities', () => {
     assert.ok(['minimal', 'high'].includes(byId('gemini-3.1-flash-lite-image').thinking.level));
   });
 
+  it('offers the GPT-6 lineup on the Responses API with 1.05M context and 128K output', () => {
+    for (const id of ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna']) {
+      const model = byId(id);
+      assert.ok(model, `${id} is missing`);
+      assert.equal(model.modelId, id);
+      assert.equal(model.provider, 'openai-responses', id);
+      assert.equal(model.url, 'https://api.openai.com/v1/responses', id);
+      assert.equal(model.contextWindow, 1050000, id);
+      assert.equal(model.maxOutputTokens, 128000, id);
+      assert.equal(model.supportsVision, true, id);
+      assert.notEqual(model.supportsAudio, true, `${id}: OpenAI lists no audio input`);
+    }
+  });
+
+  it('says on the OpenAI models that OpenAI deprecated them', () => {
+    // gpt-5: shutdown 2026-12-11, gpt-4.1: shutdown 2027-01-14 (OpenAI "Deprecations").
+    assert.match(byId('gpt-5').description.en, /Deprecated by OpenAI/);
+    assert.match(byId('gpt-4.1').description.en, /Deprecated by OpenAI/);
+    assert.equal(byId('gpt-5').enabled, false);
+  });
+
+  it('offers the Gemini 4 Hydrogen and Neon models', () => {
+    for (const id of ['gemini-4-hydrogen', 'gemini-4-neon']) {
+      const model = byId(id);
+      assert.ok(model, `${id} is missing`);
+      assert.equal(model.contextWindow, 1048576, id);
+      assert.equal(model.maxOutputTokens, 65536, id);
+      assert.ok(['low', 'medium', 'high'].includes(model.thinking.level), id);
+    }
+  });
+
+  it('points the Voxtral models at Voxtral 3, not at the deprecated 26.02 and 26.03 versions', () => {
+    assert.equal(byId('voxtral-mini-tts').modelId, 'voxtral-mini-tts-3-0');
+    assert.equal(byId('voxtral-mini-transcribe-realtime').modelId, 'voxtral-mini-transcribe-realtime-3-0');
+  });
+
   it('points Mistral Large and Small at the current generation, not at deprecated ones', () => {
     assert.equal(byId('mistral-large').modelId, 'mistral-large-4');
     assert.equal(byId('mistral-large').contextWindow, 1000000);
