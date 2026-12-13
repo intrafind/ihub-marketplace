@@ -1,0 +1,21 @@
+{
+  "id": "gpt-6.2-sol",
+  "modelId": "gpt-6.2-sol",
+  "name": {
+    "en": "GPT-6.2 Sol",
+    "de": "GPT-6.2 Sol"
+  },
+  "description": {
+    "en": "OpenAI's model for everyday work, including coding and running agents at scale, with a balance of price and performance. 1.05M token context, text and image input, always reasons. Via the Responses API. Replaces GPT-5.",
+    "de": "OpenAIs Modell für die tägliche Arbeit, auch für Coding und den Betrieb von Agenten im großen Maßstab, mit ausgewogenem Verhältnis von Preis und Leistung. 1,05 Mio. Token Kontext, Text- und Bildeingabe, denkt immer mit. Über die Responses API. Ersetzt GPT-5."
+  },
+  "url": "https://api.openai.com/v1/responses",
+  "provider": "openai-responses",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "enabled": false,
+  "default": false
+}

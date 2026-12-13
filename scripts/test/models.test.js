@@ -168,7 +168,7 @@ describe('Anthropic models and their text watermark', () => {
 });
 
 // Capabilities follow what the providers document (Anthropic "Models overview",
-// Google AI Studio model pages, Mistral "Models overview"), checked in November 2026.
+// Google AI Studio model pages, OpenAI "Models", Mistral "Models overview"), checked in December 2026.
 describe('model capabilities', () => {
   const all = models();
   const byId = id => all.find(({ model }) => model.id === id)?.model;
@@ -189,7 +189,7 @@ describe('model capabilities', () => {
   });
 
   it('offers the current Gemini 4 and Nano Banana models', () => {
-    for (const id of ['gemini-4-carbon', 'gemini-4-argon']) {
+    for (const id of ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-4-argon']) {
       const model = byId(id);
       assert.ok(model, `${id} is missing`);
       assert.equal(model.contextWindow, 1048576, id);
@@ -216,7 +216,7 @@ describe('model capabilities', () => {
   });
 
   it('offers the GPT-6 family via the Responses API with a 1M context and 128K output', () => {
-    for (const id of ['gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-6-astra']) {
+    for (const id of ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-6-astra']) {
       const model = byId(id);
       assert.ok(model, `${id} is missing`);
       assert.equal(model.modelId, id);
@@ -228,13 +228,6 @@ describe('model capabilities', () => {
       assert.equal(model.enabled, false, id);
       assert.equal(model.default, false, id);
     }
-  });
-
-  it('keeps GPT-5 for installed copies but says that OpenAI shuts it down', () => {
-    const model = byId('gpt-5');
-    assert.equal(model.enabled, false);
-    assert.match(model.description.en, /December 11, 2026/);
-    assert.match(model.description.en, /GPT-6\.1 Sol/);
   });
 
   it('offers Gemini 4 Hydrogen next to Carbon and Argon', () => {
@@ -267,11 +260,16 @@ describe('model capabilities', () => {
   });
 
   it('points Mistral Large and Small at the current generation, not at deprecated ones', () => {
-    assert.equal(byId('mistral-large').modelId, 'mistral-large-4');
+    assert.equal(byId('mistral-large').modelId, 'mistral-large-4-0');
     assert.equal(byId('mistral-large').contextWindow, 1000000);
     assert.equal(byId('mistral-small').modelId, 'mistral-small-2603');
     // Mistral deprecated Medium 3.5: it stays for installed copies but is not enabled for new ones.
     assert.equal(byId('mistral-medium').enabled, false);
+  });
+
+  it('keeps deprecated OpenAI models for installed copies but not for new ones', () => {
+    // OpenAI shuts GPT-4.1 down on January 14, 2027: it stays for installed copies, not for new ones.
+    assert.equal(byId('gpt-4.1').enabled, false);
   });
 
   it('names no model that its provider has retired', () => {
@@ -285,7 +283,11 @@ describe('model capabilities', () => {
       'gemini-3.1-flash-lite-preview',
       'mistral-large-2411',
       'mistral-large-2512',
-      'mistral-small-2506'
+      'mistral-small-2506',
+      'mistral-medium-2508',
+      'voxtral-mini-transcribe-realtime-2602',
+      'gpt-5',
+      'gpt-5-2025-08-07'
     ];
     for (const { file, model } of all.filter(entry => !entry.model.provider.startsWith('bedrock'))) {
       assert.ok(!retired.includes(model.modelId), `${file} points at ${model.modelId}`);
