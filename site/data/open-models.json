@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-12-07",
   "quantizations": [
     {
       "id": "q8",
@@ -245,6 +245,314 @@
     }
   ],
   "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B",
+      "family": "Qwen4",
+      "vendor": "Alibaba Cloud (Qwen)",
+      "country": "CN",
+      "released": "2026-12-04",
+      "huggingface": "Qwen/Qwen4-35B-A3B",
+      "architecture": "moe",
+      "paramsB": 35,
+      "activeParamsB": 3,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "long-context",
+        "vision-documents",
+        "general"
+      ],
+      "strengths": {
+        "en": "First open model of the Qwen4 series: a hybrid linear/sparse-attention MoE with 3B active parameters and a native 1-million-token context, with vision input. Built for long-horizon agentic work and coding; thinking effort is adjustable (xhigh, high, low, off).",
+        "de": "Erstes offenes Modell der Qwen4-Serie: ein MoE mit hybrider linearer und spärlicher Attention, 3 Mrd. aktiven Parametern und nativem Kontext von 1 Mio. Token, mit Bildeingabe. Ausgelegt für langlaufende agentische Aufgaben und Programmieren; der Denkaufwand ist einstellbar (xhigh, high, low, off)."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "Transformers",
+        "vLLM",
+        "SGLang",
+        "TokenSpeed",
+        "llama.cpp",
+        "Ollama"
+      ],
+      "quantized": {
+        "gguf": "unsloth/Qwen4-35B-A3B-GGUF",
+        "other": [
+          {
+            "repo": "Qwen/Qwen4-35B-A3B-FP8",
+            "format": "FP8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "amazon-ergo",
+      "name": "Amazon Ergo",
+      "family": "Amazon Ergo",
+      "vendor": "Amazon",
+      "country": "US",
+      "released": "2026-12-01",
+      "huggingface": "Amazon-FMR/Ergo-bf16",
+      "architecture": "moe",
+      "paramsB": 1100,
+      "activeParamsB": 55,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 131072,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "coding",
+        "agents",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Amazon's first open-weight model: a 1.1-trillion-parameter mixture-of-experts model for software engineering and long-running agentic work with a 1-million-token context. Text only and always reasoning; the card says general-knowledge and science scores are lower than its coding focus.",
+        "de": "Amazons erstes Modell mit offenen Gewichten: ein MoE-Modell mit 1,1 Billionen Parametern für Softwareentwicklung und langlaufende agentische Aufgaben mit 1 Mio. Token Kontext. Nur Text und immer mit Reasoning; laut Modellkarte liegen die Werte bei Allgemeinwissen und Wissenschaft wegen des Coding-Schwerpunkts niedriger."
+      },
+      "license": {
+        "name": "Amazon Ergo Open-Weights License",
+        "spdx": null,
+        "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+        "category": "conditional",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "Include the license in all copies or substantial portions of the model.",
+            "Use must comply with applicable laws and with the Acceptable Use Policy (Exhibit A): no illegal or fraudulent use, disinformation, violations of privacy or security, circumventing the model's safety measures, and similar.",
+            "If you or an affiliate operate a \"Model as a Service\" business (third parties get API or hosted access to the model for inference or fine-tuning and control the inputs) and the group's gross revenue exceeds 20 million US dollars in any 12 consecutive months, a separate written agreement with Amazon is required before you offer the model or customized versions.",
+            "That duty does not apply to internal use, research, other commercial activity, or using the model as a component that powers features of your own product.",
+            "Do not use the model to reverse engineer or reconstruct its training data.",
+            "Not intended or validated for high-risk uses under Article 6 of the EU AI Act or for prohibited practices; for consequential decisions you must add human oversight, testing and safeguards."
+          ],
+          "de": [
+            "Die Lizenz muss in allen Kopien oder wesentlichen Teilen des Modells enthalten sein.",
+            "Die Nutzung muss geltendem Recht und der Acceptable Use Policy (Anhang A) entsprechen: keine rechtswidrige oder betrügerische Nutzung, keine Desinformation, keine Verletzung von Privatsphäre oder Sicherheit, kein Umgehen der Sicherheitsmaßnahmen des Modells und Ähnliches.",
+            "Wer selbst oder über verbundene Unternehmen ein „Model as a Service“-Geschäft betreibt (Dritte erhalten API- oder gehosteten Zugriff auf das Modell für Inferenz oder Fine-Tuning und steuern die Eingaben) und als Gruppe in zwölf aufeinanderfolgenden Monaten mehr als 20 Millionen US-Dollar Bruttoumsatz erzielt, braucht eine gesonderte schriftliche Vereinbarung mit Amazon, bevor das Modell oder angepasste Versionen angeboten werden.",
+            "Diese Pflicht gilt nicht für die interne Nutzung, Forschung, sonstige kommerzielle Tätigkeit oder den Einsatz des Modells als Baustein für Funktionen des eigenen Produkts.",
+            "Das Modell darf nicht genutzt werden, um seine Trainingsdaten per Reverse Engineering zu rekonstruieren.",
+            "Nicht vorgesehen und nicht validiert für Hochrisiko-Anwendungen nach Artikel 6 der EU-KI-Verordnung oder für verbotene Praktiken; bei folgenreichen Entscheidungen sind menschliche Aufsicht, Tests und Schutzmaßnahmen nötig."
+          ]
+        },
+        "summary": {
+          "en": "MIT-style terms allow use, modification, redistribution and commercial deployment; model-as-a-service operators above 20 million US dollars group revenue per 12 months need a separate agreement with Amazon, and an acceptable use policy applies.",
+          "de": "MIT-ähnliche Bedingungen erlauben Nutzung, Änderung, Weitergabe und kommerziellen Einsatz; Anbieter von Model-as-a-Service mit mehr als 20 Mio. US-Dollar Konzernumsatz je zwölf Monate brauchen eine gesonderte Vereinbarung mit Amazon, außerdem gilt eine Acceptable Use Policy."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Amazon Bedrock"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": [
+          {
+            "repo": "Amazon-FMR/Ergo-mxfp8",
+            "format": "MXFP8"
+          },
+          {
+            "repo": "Amazon-FMR/Ergo",
+            "format": "MXFP4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ling-3.2-air",
+      "name": "Ling-3.2-air",
+      "family": "Ling",
+      "vendor": "inclusionAI (Ant Group)",
+      "country": "CN",
+      "released": "2026-11-23",
+      "huggingface": "inclusionAI/Ling-3.2-air",
+      "architecture": "moe",
+      "paramsB": 124,
+      "activeParamsB": 5.5,
+      "nativePrecision": "fp8",
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "vision-documents",
+        "general"
+      ],
+      "strengths": {
+        "en": "Natively multimodal hybrid-linear MoE with 124B parameters and 5.5B active. The card stresses workflow automation and reasoning over professional documents, including quantitative analysis and legal work; thinking is switched on per request.",
+        "de": "Nativ multimodales hybrid-lineares MoE mit 124 Mrd. Parametern und 5,5 Mrd. aktiven. Die Modellkarte hebt Workflow-Automatisierung und das Schlussfolgern über professionelle Dokumente hervor, darunter quantitative Analysen und juristische Arbeit; das Denken wird pro Anfrage eingeschaltet."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "The card's recipe serves the 262,144-token context on 4 GPUs with 141 GB each (H200-class) or on 4-GPU Blackwell nodes; on 80 GB cards (H100) use 8 GPUs.",
+        "de": "Das Rezept der Karte bedient den Kontext von 262.144 Token auf 4 GPUs mit je 141 GB (H200-Klasse) oder auf Blackwell-Knoten mit 4 GPUs; bei 80-GB-Karten (H100) sind 8 GPUs nötig."
+      },
+      "serving": [
+        "SGLang",
+        "vLLM"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": []
+      }
+    },
+    {
+      "id": "longcat-2.5",
+      "name": "LongCat-2.5",
+      "family": "LongCat",
+      "vendor": "Meituan",
+      "country": "CN",
+      "released": "2026-11-04",
+      "huggingface": "meituan-longcat/LongCat-2.5",
+      "architecture": "moe",
+      "paramsB": 1779.8,
+      "activeParamsB": 48,
+      "nativePrecision": "bf16",
+      "contextWindow": null,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "vision-documents"
+      ],
+      "strengths": {
+        "en": "Natively multimodal MoE model with 1.6 trillion parameters (about 48 billion active) for long-horizon agentic tasks: codebase development, full-project builds, creative design and 3D. Thinking can be switched on or off.",
+        "de": "Nativ multimodales MoE-Modell mit 1,6 Billionen Parametern (etwa 48 Mrd. aktiv) für langlaufende agentische Aufgaben: Entwicklung in Codebasen, Komplettprojekte, kreatives Design und 3D. Das Denken lässt sich ein- und ausschalten."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/meituan-longcat/LongCat-2.5/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "SGLang-FluentLLM (NPU)"
+      ],
+      "quantized": {
+        "gguf": null,
+        "other": [
+          {
+            "repo": "meituan-longcat/LongCat-2.5-W4A4",
+            "format": "W4A4"
+          }
+        ]
+      }
+    },
     {
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
