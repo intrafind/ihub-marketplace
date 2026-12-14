@@ -182,11 +182,13 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="om-license" data-i18n="om.field.license">License</label>
+                  <label for="om-license" data-i18n="om.field.license">License allows</label>
                   <select id="om-license" class="input">
                     <option value="" data-i18n="om.license.any">Any license</option>
-                    <option value="permissive" data-i18n="om.license.permissiveOnly">Permissive only (Apache, MIT)</option>
-                    <option value="commercial" data-i18n="om.license.commercial">Commercial use allowed</option>
+                    <option value="commercial" data-i18n="om.license.commercial">Use it inside my company</option>
+                    <option value="service" data-i18n="om.license.service">Offer it to customers as a service</option>
+                    <option value="modify" data-i18n="om.license.modify">Fine-tune it and use the result commercially</option>
+                    <option value="permissive" data-i18n="om.license.permissiveOnly">No conditions to meet (Apache, MIT and similar)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -246,8 +248,8 @@
                   <th scope="col" data-sort-col="context" aria-sort="none"><button type="button" class="th-sort" data-sort="context" data-i18n="om.col.context">Context</button></th>
                   <th scope="col" data-i18n="om.col.capabilities">Capabilities</th>
                   <th scope="col" data-sort-col="license" aria-sort="none"><button type="button" class="th-sort" data-sort="license" data-i18n="om.col.license">License</button></th>
-                  <th scope="col" data-sort-col="memory" aria-sort="none"><button type="button" class="th-sort" data-sort="memory" data-i18n="om.col.memory">Memory</button></th>
-                  <th scope="col" data-sort-col="speed" aria-sort="none"><button type="button" class="th-sort" data-sort="speed" data-i18n="om.col.speed">Speed</button></th>
+                  <th scope="col" data-sort-col="memory" aria-sort="none"><button type="button" class="th-sort" data-sort="memory" data-i18n="om.col.memory">Memory</button><span class="om-src" data-i18n="om.col.estimate">estimate</span></th>
+                  <th scope="col" data-sort-col="speed" aria-sort="none"><button type="button" class="th-sort" data-sort="speed" data-i18n="om.col.speed">Speed</button><span class="om-src" data-i18n="om.col.estimate">estimate</span></th>
                 </tr>
               </thead>
               <tbody id="om-rows"></tbody>

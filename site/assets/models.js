@@ -43,6 +43,19 @@
   };
   const EUROPE = ['EU', 'AT', 'BE', 'CH', 'CZ', 'DE', 'DK', 'ES', 'FI', 'FR', 'GB', 'IE', 'IT', 'NL', 'NO', 'PL', 'PT', 'SE'];
   const RIGHTS = ['commercialUse', 'selfHosting', 'offerAsService', 'modifications'];
+  /**
+   * The license filter asks what the visitor wants to do with the model. Each
+   * intended use needs these rights; the weakest of them is the verdict shown
+   * in the row. `permissive` is the license category instead of a use.
+   */
+  const LICENSE_USES = {
+    commercial: ['commercialUse', 'selfHosting'],
+    service: ['commercialUse', 'offerAsService'],
+    modify: ['commercialUse', 'modifications']
+  };
+  const LICENSE_FILTERS = ['permissive', ...Object.keys(LICENSE_USES)];
+  /** Weakest first: a use is as free as its most restricted right. */
+  const GRANT_ORDER = ['no', 'unknown', 'conditions', 'yes'];
 
   const DEFAULTS = {
     hw: '',
@@ -203,7 +216,7 @@
     state.caps = (params.get('caps') || '').split(',').filter(cap => CAPABILITIES.includes(cap));
     state.use = params.get('use') || '';
     state.ctx = number('ctx', 0);
-    state.license = ['permissive', 'commercial'].includes(params.get('license')) ? params.get('license') : '';
+    state.license = LICENSE_FILTERS.includes(params.get('license')) ? params.get('license') : '';
     state.origin = ['eu', 'us', 'cn', 'other'].includes(params.get('origin')) ? params.get('origin') : '';
     state.q = params.get('q') || '';
     const sort = params.get('sort');
@@ -286,6 +299,17 @@
     return caps;
   }
 
+  /** For an intended use chosen in the license filter: yes, conditions, unknown or no. Null when no use is chosen. */
+  function licenseVerdict(model) {
+    const rights = LICENSE_USES[state.license];
+    if (!rights) return null;
+    const rank = right => {
+      const index = GRANT_ORDER.indexOf(model.license[right]);
+      return index === -1 ? GRANT_ORDER.indexOf('unknown') : index;
+    };
+    return GRANT_ORDER[Math.min(...rights.map(rank))];
+  }
+
   function originOf(model) {
     if (EUROPE.includes(model.country)) return 'eu';
     if (model.country === 'US') return 'us';
@@ -299,7 +323,8 @@
     if (state.use && !model.bestFor.includes(state.use)) return false;
     if (state.ctx && !(model.contextWindow >= state.ctx)) return false;
     if (state.license === 'permissive' && model.license.category !== 'permissive') return false;
-    if (state.license === 'commercial' && model.license.commercialUse === 'no') return false;
+    const verdict = licenseVerdict(model);
+    if (verdict && verdict !== 'yes' && verdict !== 'conditions') return false;
     if (state.origin && originOf(model) !== state.origin) return false;
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     if (terms.length) {
@@ -446,6 +471,13 @@
     return `<span class="badge badge-license-${escapeHtml(category)}" title="${escapeHtml(t(`om.license.cat.${category}`))}">${escapeHtml(model.license.name)}</span>`;
   }
 
+  /** The license cell: the badge, and with an intended use chosen, whether the license allows it. */
+  function licenseHtml(model) {
+    const verdict = licenseVerdict(model);
+    if (!verdict) return licenseBadge(model);
+    return `${licenseBadge(model)}<span class="om-sub">${escapeHtml(t(`om.license.verdict.${verdict === 'yes' ? 'yes' : 'conditions'}`))}</span>`;
+  }
+
   function capabilityTags(model) {
     return capabilitiesOf(model)
       .filter(cap => cap !== 'german')
@@ -491,9 +523,9 @@
         <td class="om-c-size" data-label="${escapeHtml(t('om.col.size'))}">${sizeHtml(model)}</td>
         <td class="om-c-context" data-label="${escapeHtml(t('om.col.context'))}"><span class="om-num">${escapeHtml(formatContext(model.contextWindow) || '–')}</span></td>
         <td class="om-c-caps" data-label="${escapeHtml(t('om.col.capabilities'))}"><span class="tags">${capabilityTags(model) || '–'}</span></td>
-        <td class="om-c-license" data-label="${escapeHtml(t('om.col.license'))}">${licenseBadge(model)}</td>
-        <td class="om-c-memory" data-label="${escapeHtml(t('om.col.memory'))}">${memoryHtml(run, hardware)}</td>
-        <td class="om-c-speed" data-label="${escapeHtml(t('om.col.speed'))}">${speedHtml(run, hardware)}</td>
+        <td class="om-c-license" data-label="${escapeHtml(t('om.col.license'))}">${licenseHtml(model)}</td>
+        <td class="om-c-memory" data-label="${escapeHtml(`${t('om.col.memory')} · ${t('om.col.estimate')}`)}">${memoryHtml(run, hardware)}</td>
+        <td class="om-c-speed" data-label="${escapeHtml(`${t('om.col.speed')} · ${t('om.col.estimate')}`)}">${speedHtml(run, hardware)}</td>
       </tr>`;
   }
 
@@ -626,10 +658,10 @@
       ...RIGHTS.map(right => [t(`om.right.${right}`), model => valueMark(model.license[right])]),
       [t('om.detail.conditions'), model => conditionsHtml(model) || '–'],
       [
-        hardware ? `${t('om.col.memory')} (${hardwareLabel(hardware, count)})` : t('om.col.memory'),
+        `${hardware ? `${t('om.col.memory')} (${hardwareLabel(hardware, count)})` : t('om.col.memory')} · ${t('om.col.estimate')}`,
         (model, index) => memoryHtml(runs[index], hardware)
       ],
-      ...(hardware ? [[t('om.col.speed'), (model, index) => speedHtml(runs[index], hardware)]] : [])
+      ...(hardware ? [[`${t('om.col.speed')} · ${t('om.col.estimate')}`, (model, index) => speedHtml(runs[index], hardware)]] : [])
     ];
     const head = models
       .map(
