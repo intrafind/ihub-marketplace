@@ -179,12 +179,13 @@ Apps marked with *file upload* work best when users upload their own reference m
 | `personal-coach` | Personal Coach | Miscellaneous | utility | — |
 | `ai-use-case-finder` | AI Use Case Finder | Miscellaneous | utility | — |
 
-### Models (49)
+### Models (53)
 
 Model configurations mirror the defaults shipped with the current iHub Apps release. Gemini models start at Gemini 3; iHub no longer supports Gemini 2.x.
 
 | ID | Name | Provider |
 |----|------|----------|
+| `gpt-6.3-astra` | GPT-6.3 Astra | OpenAI (Responses API) |
 | `gpt-6.2-astra` | GPT-6.2 Astra | OpenAI (Responses API) |
 | `gpt-6.2-sol` | GPT-6.2 Sol | OpenAI (Responses API) |
 | `gpt-6.1-sol` | GPT-6.1 Sol | OpenAI (Responses API) |
@@ -212,11 +213,14 @@ Model configurations mirror the defaults shipped with the current iHub Apps rele
 | `mistral-large` | Mistral Large | Mistral AI |
 | `mistral-medium` | Mistral Medium | Mistral AI |
 | `mistral-small` | Mistral Small | Mistral AI |
+| `gemini-nano-banana-3` | Nano Banana 3 (Gemini image) | Google |
 | `gemini-nano-banana-2.1` | Nano Banana 2.1 (Gemini image) | Google |
 | `gemini-3-pro-image` | Nano Banana Pro (Gemini 3 Pro Image) | Google |
 | `gemini-3.1-flash-image` | Nano Banana 2 (Gemini 3.1 Flash Image) | Google |
 | `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) | Google |
+| `gemini-transcribe-1` | Gemini Transcribe 1 | Google (transcription) |
 | `gemini-3.5-transcribe` | Gemini 3.5 Transcribe | Google (transcription) |
+| `gemini-transcribe-live-1` | Gemini Transcribe Live 1 | Google (transcription) |
 | `gemini-3.5-transcribe-live` | Gemini 3.5 Transcribe Live | Google (transcription) |
 | `bedrock-claude-3-5-sonnet` | Claude 3.5 Sonnet (Bedrock) | AWS Bedrock |
 | `bedrock-claude-3-7-sonnet` | Claude 3.7 Sonnet (Bedrock) | AWS Bedrock |

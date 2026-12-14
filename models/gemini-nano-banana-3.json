@@ -1,0 +1,43 @@
+{
+  "id": "gemini-nano-banana-3",
+  "modelId": "gemini-nano-banana-3",
+  "name": {
+    "en": "Nano Banana 3 (Gemini image)",
+    "de": "Nano Banana 3 (Gemini Bild)"
+  },
+  "description": {
+    "en": "Google's newest Nano Banana image model (stable, paid tier only): text-to-image, image editing and multi-turn refinement at 1K, 2K, 4K and 8K, with thinking and Grounding with Google Search.",
+    "de": "Googles neuestes Nano-Banana-Bildmodell (stabil, nur im kostenpflichtigen Tarif): Text-zu-Bild, Bildbearbeitung und mehrstufige Verfeinerung in 1K, 2K, 4K und 8K, mit Denken und Grounding mit Google Search."
+  },
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:streamGenerateContent",
+  "provider": "google",
+  "contextWindow": 131072,
+  "maxOutputTokens": 65536,
+  "connectTimeoutMs": 60000,
+  "supportsTools": "none",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsImageGeneration": true,
+  "imageGeneration": {
+    "aspectRatio": "1:1",
+    "quality": "Low"
+  },
+  "thinking": {
+    "enabled": true,
+    "level": "medium"
+  },
+  "contentMarking": {
+    "text": {
+      "by": "provider",
+      "scheme": "synthid",
+      "statementRef": "Google DeepMind, SynthID: https://deepmind.google/technologies/synthid/"
+    },
+    "image": {
+      "by": "provider",
+      "scheme": "synthid",
+      "statementRef": "Google DeepMind, SynthID: https://deepmind.google/technologies/synthid/"
+    }
+  },
+  "enabled": false,
+  "default": false
+}

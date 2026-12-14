@@ -198,6 +198,9 @@ describe('model capabilities', () => {
     }
     const banana = byId('gemini-nano-banana-2.1');
     assert.equal(banana?.supportsImageGeneration, true);
+    const banana3 = byId('gemini-nano-banana-3');
+    assert.equal(banana3?.supportsImageGeneration, true);
+    assert.equal(banana3.maxOutputTokens, 65536);
   });
 
   it('does not offer tools or audio input to Gemini image models: Google lists neither', () => {
@@ -212,11 +215,12 @@ describe('model capabilities', () => {
   it('uses the thinking levels a Gemini image model supports', () => {
     // Nano Banana 2.1: minimal, medium, high. Gemini 3.1 Flash-Lite Image: minimal, high.
     assert.ok(['minimal', 'medium', 'high'].includes(byId('gemini-nano-banana-2.1').thinking.level));
+    assert.ok(['minimal', 'medium', 'high'].includes(byId('gemini-nano-banana-3').thinking.level));
     assert.ok(['minimal', 'high'].includes(byId('gemini-3.1-flash-lite-image').thinking.level));
   });
 
   it('offers the GPT-6 family via the Responses API with a 1M context and 128K output', () => {
-    for (const id of ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-6-astra']) {
+    for (const id of ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-6-astra']) {
       const model = byId(id);
       assert.ok(model, `${id} is missing`);
       assert.equal(model.modelId, id);
@@ -246,6 +250,13 @@ describe('model capabilities', () => {
 
   it('points the Voxtral realtime model at Voxtral 3, not at the deprecated 2602 version', () => {
     assert.equal(byId('voxtral-mini-transcribe-realtime').modelId, 'voxtral-mini-transcribe-realtime-3-0');
+  });
+
+  it('offers Gemini Transcribe 1 next to the 3.5 models it upgrades', () => {
+    assert.equal(byId('gemini-transcribe-1').modelId, 'gemini-transcribe-1');
+    assert.equal(byId('gemini-transcribe-1').provider, 'google-transcribe');
+    assert.equal(byId('gemini-transcribe-live-1').modelId, 'gemini-transcribe-live-1');
+    assert.equal(byId('gemini-transcribe-live-1').provider, 'google-live');
   });
 
   it('says on the Bedrock models that AWS moved them to Legacy', () => {
