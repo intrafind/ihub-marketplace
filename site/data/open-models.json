@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "quantizations": [
     {
       "id": "q8",
@@ -245,6 +245,159 @@
     }
   ],
   "models": [
+    {
+      "id": "zaya1.5-8b-diffusion",
+      "name": "ZAYA1.5 8B Diffusion",
+      "family": "ZAYA1.5",
+      "vendor": "Zyphra",
+      "country": "US",
+      "released": "2026-12-09",
+      "huggingface": "Zyphra/ZAYA1.5-8B-Diffusion",
+      "architecture": "moe",
+      "paramsB": 9.51,
+      "activeParamsB": 1.3,
+      "nativePrecision": "bf16",
+      "contextWindow": 131072,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 1,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "reasoning",
+        "general"
+      ],
+      "strengths": {
+        "en": "Self-speculative diffusion language model with 8.8B total and 1.3B active parameters: one set of weights drafts a block of tokens and verifies it in the same pass, giving the same output as normal decoding at about 2.1x the speed for a single request (1.4x at 128 concurrent). Trained for agent work (61.1 % on SWE-bench Verified). The speedup needs the vLLM zaya images; Transformers decodes normally. Text only; the card lists English.",
+        "de": "Selbst-spekulatives Diffusions-Sprachmodell mit 8,8 Mrd. Gesamt- und 1,3 Mrd. aktiven Parametern: Ein Gewichtssatz entwirft einen Tokenblock und prüft ihn im selben Durchlauf, das Ergebnis entspricht dem normalen Dekodieren, bei etwa 2,1-facher Geschwindigkeit für eine einzelne Anfrage (1,4-fach bei 128 parallelen). Für Agentenarbeit trainiert (61,1 % auf SWE-bench Verified). Der Geschwindigkeitsvorteil erfordert die vLLM-zaya-Images; Transformers dekodiert normal. Nur Text; die Karte nennt Englisch."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: about 1,200 decode tokens per second for one request on a single NVIDIA B200 (FP8); the diffusion decoding is supported by vLLM on Blackwell, H200, DGX Spark and AMD MI355X.",
+        "de": "Laut Karte rund 1.200 Token pro Sekunde beim Dekodieren einer einzelnen Anfrage auf einer NVIDIA B200 (FP8); das Diffusions-Dekodieren unterstützt vLLM auf Blackwell, H200, DGX Spark und AMD MI355X."
+      },
+      "serving": [
+        "vLLM",
+        "Transformers",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "Zyphra/ZAYA1.5-8B-Diffusion-GGUF",
+        "other": []
+      }
+    },
+    {
+      "id": "nanbeige4.3-3b",
+      "name": "Nanbeige4.3 3B",
+      "family": "Nanbeige4.3",
+      "vendor": "Nanbeige (Kanzhun)",
+      "country": "CN",
+      "released": "2026-12-08",
+      "huggingface": "Nanbeige/Nanbeige4.3-3B",
+      "architecture": "dense",
+      "paramsB": 4.17,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 524288,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 2,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "on-device",
+        "agents",
+        "coding",
+        "reasoning"
+      ],
+      "strengths": {
+        "en": "Compact agentic model (looped transformer, 3B non-embedding parameters) distilled from Nanbeige4.3 33B, with a 512K-token context. Aimed at coding, tool use, office work and deep research on local hardware; non-thinking mode answers faster. The card lists English and Chinese.",
+        "de": "Kompaktes agentisches Modell (Looped Transformer, 3 Mrd. Parameter ohne Embeddings), destilliert aus Nanbeige4.3 33B, mit 512K-Token-Kontext. Gedacht für Coding, Tool-Nutzung, Büroarbeit und Deep Research auf lokaler Hardware; der Modus ohne Denken antwortet schneller. Die Karte nennt Englisch und Chinesisch."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "Transformers",
+        "vLLM",
+        "SGLang",
+        "llama.cpp",
+        "Ollama",
+        "LM Studio"
+      ],
+      "quantized": {
+        "gguf": "Nanbeige/Nanbeige4.3-3B-GGUF",
+        "other": [
+          {
+            "repo": "Nanbeige/Nanbeige4.3-3B-FP8",
+            "format": "FP8"
+          },
+          {
+            "repo": "Nanbeige/Nanbeige4.3-3B-INT8",
+            "format": "INT8"
+          },
+          {
+            "repo": "Nanbeige/Nanbeige4.3-3B-INT4",
+            "format": "INT4"
+          }
+        ]
+      }
+    },
     {
       "id": "qwen4-35b-a3b",
       "name": "Qwen4 35B-A3B",
@@ -1464,6 +1617,89 @@
       }
     },
     {
+      "id": "minicpm5-15b-a2.5b",
+      "name": "MiniCPM5 15B-A2.5B",
+      "family": "MiniCPM5",
+      "vendor": "OpenBMB",
+      "country": "CN",
+      "released": "2026-11-18",
+      "huggingface": "openbmb/MiniCPM5-15B-A2.5B",
+      "architecture": "moe",
+      "paramsB": 15.0,
+      "activeParamsB": 2.5,
+      "nativePrecision": "bf16",
+      "contextWindow": 524288,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 2,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "on-device",
+        "agents",
+        "coding",
+        "long-context",
+        "general"
+      ],
+      "strengths": {
+        "en": "Sparse MoE with 2.5B active parameters, designed for agents that run entirely on a phone or PC: planning, tool calls and long-context work with a 512K-token window and hybrid thinking. Ships with GGUF, MLX, GPTQ and LiteRT builds and a speculative-decoding draft model. The card lists English and Chinese.",
+        "de": "Sparsames MoE mit 2,5 Mrd. aktiven Parametern, ausgelegt für Agenten, die komplett auf Smartphone oder PC laufen: Planen, Tool-Aufrufe und Arbeit mit langem Kontext (512K Token) sowie hybrides Denken. Erscheint mit GGUF-, MLX-, GPTQ- und LiteRT-Varianten und einem Draft-Modell für spekulatives Dekodieren. Die Karte nennt Englisch und Chinesisch."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "llama.cpp",
+        "Ollama",
+        "LM Studio"
+      ],
+      "quantized": {
+        "gguf": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+        "other": [
+          {
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-GPTQ",
+            "format": "GPTQ"
+          },
+          {
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-MLX",
+            "format": "MLX"
+          },
+          {
+            "repo": "openbmb/MiniCPM5-15B-A2.5B-LiteRT",
+            "format": "LiteRT"
+          }
+        ]
+      }
+    },
+    {
       "id": "hy4-flash",
       "name": "Hy4 flash",
       "family": "Hy4 (Tencent Hunyuan)",
@@ -2560,6 +2796,87 @@
           {
             "repo": "LiquidAI/LFM3-Omni-2B-ONNX",
             "format": "ONNX"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nanbeige4.3-33b",
+      "name": "Nanbeige4.3 33B",
+      "family": "Nanbeige4.3",
+      "vendor": "Nanbeige (Kanzhun)",
+      "country": "CN",
+      "released": "2026-10-24",
+      "huggingface": "Nanbeige/Nanbeige4.3-33B",
+      "architecture": "dense",
+      "paramsB": 33.1,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 524288,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 2,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "reasoning",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Agentic model of the Nanbeige4.3 series with a 512K-token context, trained for coding, tool use, office work and deep research; thinking can be switched off for faster answers. It is also the teacher from which the 3B model was distilled. The card lists English and Chinese.",
+        "de": "Agentisches Modell der Nanbeige4.3-Serie mit 512K-Token-Kontext, trainiert für Coding, Tool-Nutzung, Büroarbeit und Deep Research; das Denken lässt sich für schnellere Antworten abschalten. Es ist zugleich das Lehrermodell, aus dem das 3B-Modell destilliert wurde. Die Karte nennt Englisch und Chinesisch."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model, including as a hosted service, as long as the license and notices are retained.",
+          "de": "Das Modell darf genutzt, verändert, weitergegeben und kommerziell eingesetzt werden, auch als gehosteter Dienst, sofern Lizenztext und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "Transformers",
+        "vLLM",
+        "SGLang",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "mradermacher/Nanbeige4.3-33B-GGUF",
+        "other": [
+          {
+            "repo": "Nanbeige/Nanbeige4.3-33B-FP8",
+            "format": "FP8"
+          },
+          {
+            "repo": "Nanbeige/Nanbeige4.3-33B-INT8",
+            "format": "INT8"
+          },
+          {
+            "repo": "Nanbeige/Nanbeige4.3-33B-INT4",
+            "format": "INT4"
           }
         ]
       }

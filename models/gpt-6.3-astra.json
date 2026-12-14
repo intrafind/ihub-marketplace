@@ -1,0 +1,21 @@
+{
+  "id": "gpt-6.3-astra",
+  "modelId": "gpt-6.3-astra",
+  "name": {
+    "en": "GPT-6.3 Astra",
+    "de": "GPT-6.3 Astra"
+  },
+  "description": {
+    "en": "OpenAI's flagship model for complex reasoning and coding. 1.05M token context, text and image input, adjustable reasoning effort. Via the Responses API. Same price as GPT-6.2 Astra.",
+    "de": "OpenAIs Flaggschiff-Modell für komplexes Reasoning und Coding. 1,05 Mio. Token Kontext, Text- und Bildeingabe, einstellbarer Reasoning-Aufwand. Über die Responses API. Gleicher Preis wie GPT-6.2 Astra."
+  },
+  "url": "https://api.openai.com/v1/responses",
+  "provider": "openai-responses",
+  "contextWindow": 1050000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "enabled": false,
+  "default": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "gemini-transcribe-1",
+  "modelId": "gemini-transcribe-1",
+  "name": {
+    "en": "Gemini Transcribe 1",
+    "de": "Gemini Transcribe 1"
+  },
+  "description": {
+    "en": "Google's hosted speech-to-text for complete recordings, up to eight hours of audio and 93 languages with automatic language detection. Upgrade of Gemini 3.5 Transcribe with the same request format. Transcribes in a single request instead of streaming, so the transcript arrives at the end. The audio is uploaded to Google's Files API first and deleted again afterwards.",
+    "de": "Googles gehostete Spracherkennung für vollständige Aufnahmen mit bis zu acht Stunden Audio und 93 Sprachen mit automatischer Spracherkennung. Nachfolger von Gemini 3.5 Transcribe mit demselben Anfrageformat. Transkribiert in einer einzigen Anfrage statt im Stream, das Transkript erscheint daher am Ende. Das Audio wird zuvor in Googles Files API geladen und danach wieder gelöscht."
+  },
+  "url": "https://generativelanguage.googleapis.com",
+  "provider": "google-transcribe",
+  "modelType": "transcription",
+  "config": {
+    "mode": "smart",
+    "languageCodes": [],
+    "customVocabulary": []
+  },
+  "enabled": false,
+  "default": false
+}

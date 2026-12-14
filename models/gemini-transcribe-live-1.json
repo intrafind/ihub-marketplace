@@ -1,0 +1,20 @@
+{
+  "id": "gemini-transcribe-live-1",
+  "modelId": "gemini-transcribe-live-1",
+  "name": {
+    "en": "Gemini Transcribe Live 1",
+    "de": "Gemini Transcribe Live 1"
+  },
+  "description": {
+    "en": "Google's hosted realtime speech-to-text over the Gemini Live API. Upgrade of Gemini 3.5 Transcribe Live with the same Live API schema, lower turn-taking latency and better accuracy on 8 kHz telephone audio and noisy recordings. Streams a transcript while the audio is still arriving and auto-detects 88 languages with code-switching. A Live session lasts up to 10 minutes; iHub continues in a fresh session, so long recordings work.",
+    "de": "Googles gehostete Echtzeit-Spracherkennung über die Gemini Live API. Nachfolger von Gemini 3.5 Transcribe Live mit demselben Live-API-Schema, geringerer Latenz beim Sprecherwechsel und besserer Genauigkeit bei 8-kHz-Telefonaudio und verrauschten Aufnahmen. Liefert das Transkript, während das Audio noch eintrifft, und erkennt 88 Sprachen automatisch, auch bei Sprachwechsel. Eine Live-Sitzung dauert bis zu 10 Minuten; iHub setzt in einer neuen Sitzung fort, sodass auch lange Aufnahmen funktionieren."
+  },
+  "url": "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent",
+  "provider": "google-live",
+  "modelType": "transcription",
+  "config": {
+    "languageCodes": []
+  },
+  "enabled": false,
+  "default": false
+}
