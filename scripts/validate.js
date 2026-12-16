@@ -144,6 +144,106 @@ for (const item of items) {
 }
 
 // ---------------------------------------------------------------------------
+// workflows: the iHub version gate and the file format
+//
+// iHub runs two workflow formats. A file without `schemaVersion` uses nodes and
+// edges and runs on the old engine, which a later iHub release removes; a file
+// with `schemaVersion: 2` uses steps. Every workflow item names the iHub
+// versions it runs on in `compatibility.ihub`, so iHub refuses one it cannot
+// run; an item on the old node types needs an upper bound there.
+
+/** The step kinds of a version 2 workflow, as iHub's step schema accepts them. */
+const WORKFLOW_STEP_KINDS = new Set([
+  'start',
+  'agent-step',
+  'find-documents',
+  'extract',
+  'for-each',
+  'check',
+  'ask-person',
+  'branch',
+  'action',
+  'write-result'
+]);
+
+/** Whether every alternative of a semver range has an upper bound (`<`, `<=`, `^`, `~`, `x`, a hyphen or an exact version). */
+function hasUpperBound(range) {
+  return range
+    .split('||')
+    .map(part => part.trim())
+    .every(part => {
+      if (part === '' || part === '*') return false;
+      if (HYPHEN.test(part)) return true;
+      return part.split(/\s+/).some(token => {
+        const match = COMPARATOR.exec(token);
+        if (!match) return false;
+        const operator = match[1] || '';
+        if (operator === '<' || operator === '<=' || operator === '^' || operator === '~') return true;
+        // An exact or partial version (`5.7.0`, `5.x`) has one; `x` or `*` alone has none.
+        if (operator === '' || operator === '=') return /^=?v?\d/.test(token);
+        return false;
+      });
+    });
+}
+
+/** The problems of one workflow file: its format and, for the old format, the upper bound. */
+function workflowProblems(workflow, range) {
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!isObject(workflow)) return ['the file does not hold a workflow object'];
+  const version = workflow.schemaVersion;
+  if (version === undefined) {
+    if (workflow.steps !== undefined) return ['a workflow without schemaVersion uses nodes and edges, not steps'];
+    if (!Array.isArray(workflow.nodes) || workflow.nodes.length === 0) return ['a workflow without schemaVersion needs nodes'];
+    if (typeof range === 'string' && isValidRange(range) && !hasUpperBound(range)) {
+      return [
+        `uses the old node types, so compatibility.ihub "${range}" needs an upper bound ` +
+          '(iHub removes the old workflow engine in a later release)'
+      ];
+    }
+    return [];
+  }
+  if (version !== 2) return [`schemaVersion ${JSON.stringify(version)} is not a workflow format iHub knows (2)`];
+  const problems = [];
+  if (workflow.nodes !== undefined || workflow.edges !== undefined) {
+    problems.push('a schemaVersion 2 workflow uses steps; it cannot also have nodes or edges');
+  }
+  const steps = Array.isArray(workflow.steps) ? workflow.steps : null;
+  if (!steps || steps.length === 0) return [...problems, 'a schemaVersion 2 workflow needs steps'];
+  const ids = new Set();
+  steps.forEach((step, index) => {
+    const where = `steps[${index}]`;
+    if (!isObject(step)) return problems.push(`${where} is not an object`);
+    if (typeof step.id !== 'string' || !step.id) problems.push(`${where} has no id`);
+    else if (ids.has(step.id)) problems.push(`${where}: step id "${step.id}" is used twice`);
+    else ids.add(step.id);
+    if (!WORKFLOW_STEP_KINDS.has(step.kind)) problems.push(`${where}: unknown step kind ${JSON.stringify(step.kind ?? null)}`);
+    return undefined;
+  });
+  const starts = steps.filter(step => isObject(step) && step.kind === 'start').length;
+  if (starts !== 1) problems.push(`a schemaVersion 2 workflow needs exactly one start step, it has ${starts}`);
+  return problems;
+}
+
+for (const item of items.filter(entry => entry.type === 'workflow')) {
+  const label = `workflow/${item.name}`;
+  const range = item.compatibility?.ihub;
+  if (range === undefined) {
+    fail(`${label}: compatibility.ihub is missing; every workflow names the iHub versions it runs on`);
+  }
+  if (item.source?.type !== 'relative') continue;
+  const file = path.join(ROOT, item.source.path);
+  if (!fs.existsSync(file)) continue;
+  let workflow;
+  try {
+    workflow = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    fail(`${label}: ${item.source.path} is not valid JSON: ${error.message}`);
+    continue;
+  }
+  for (const problem of workflowProblems(workflow, range)) fail(`${label}: ${problem}`);
+}
+
+// ---------------------------------------------------------------------------
 // definition migrations (declarative steps, and `module` steps from trusted registries)
 
 /** An install field key or an action name, as iHub's definition schema accepts it. */

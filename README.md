@@ -254,6 +254,8 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 | `knowledge-qa` | Knowledge Base Q&A | RAG-powered question answering |
 | `document-analysis` | Document Analysis | Upload and analyze documents |
 
+All six use the old node types (nodes and edges). They are marked `"compatibility": { "ihub": "<6.0.0" }`: iHub announces that it removes the old workflow engine in a later release, and refuses to install a workflow outside its range. Rebuilt versions that use steps (`"schemaVersion": 2`) will be added as separate items.
+
 ### Prompts (5)
 
 | ID | Name | Description |
@@ -776,7 +778,7 @@ To add new content to this marketplace:
 
 - **Apps**: Must pass the iHub `appConfigSchema` validation. Remove environment-specific `preferredModel` values. Nested keys the schema does not declare are dropped without a warning, so check them too, not only top-level keys.
 - **Models**: Include the provider API endpoint URL. Do not include API keys. Use `contextWindow` / `maxOutputTokens` (not `tokenLimit`) and `thinking.level` (not `thinking.budget`), and keep `default` exactly as iHub ships it (only `gemini-flash-latest` is `true`). Installing overwrites a local model with the same id, so a copy of a shipped model that differs in `default` changes which model is the system default.
-- **Workflows**: Self-contained workflow definitions. Reference model IDs that users are likely to have.
+- **Workflows**: Self-contained workflow definitions. Reference model IDs that users are likely to have. Every workflow item sets `compatibility.ihub` to the iHub versions it runs on; `node scripts/validate.js` fails without it. A workflow on the old node types (no `schemaVersion`, `nodes` and `edges`) needs an upper bound in that range, such as `<6.0.0`. A workflow with `"schemaVersion": 2` uses `steps` only, each with a unique `id` and one of the step kinds iHub knows (`start`, `agent-step`, `find-documents`, `extract`, `for-each`, `check`, `ask-person`, `branch`, `action`, `write-result`), and exactly one `start` step.
 - **Prompts**: Simple, reusable prompt templates.
 - **Integrations**: a definition folder that passes iHub's `integrationDefinitionSchema`, with `compatibility.ihub` set to the iHub versions it was tested on and a `releases` entry with notes for every version. Change the folder only together with a version bump, and ship a migration with every release that renames or removes an install field, an enum choice or an action, or adds a required install field without a default.
 - **Skills**: SKILL.md files with YAML frontmatter containing `name` (lowercase letters, digits, and hyphens, matching the folder name, at most 64 characters) and `description` (at most 1024 characters, saying what the skill does and when to use it). iHub does not run scripts, so a skill must work through instructions, reference files, and the tools an app provides. Third-party skills are listed only when their license allows redistribution, with `author`, `license`, and `licenseUrl` set to the original.
