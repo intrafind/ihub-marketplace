@@ -243,7 +243,7 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 
 > **Note:** Model configurations include API endpoints but no API keys. An installed model uses the API key of its provider — set it under **Admin → Providers** or as an environment variable (e.g. `GOOGLE_API_KEY`) in your iHub Apps instance. A model that replaces an existing one keeps that one's API key.
 
-### Workflows (6)
+### Workflows (12)
 
 | ID | Name | Description |
 |----|------|-------------|
@@ -254,7 +254,20 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 | `knowledge-qa` | Knowledge Base Q&A | RAG-powered question answering |
 | `document-analysis` | Document Analysis | Upload and analyze documents |
 
-All six use the old node types (nodes and edges). They are marked `"compatibility": { "ihub": "<6.0.0" }`: iHub announces that it removes the old workflow engine in a later release, and refuses to install a workflow outside its range. Rebuilt versions that use steps (`"schemaVersion": 2`) will be added as separate items.
+These six use the old node types (nodes and edges). They are marked `"compatibility": { "ihub": "<6.0.0" }`: iHub announces that it removes the old workflow engine in a later release, and refuses to install a workflow outside its range.
+
+Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate item. iHub 6.0.0 and later ship them as default workflows too; installing one from here replaces the shipped copy after you confirm it.
+
+| ID | Name | Replaces |
+|----|------|----------|
+| `approval-example` | Approval example: research, review, summarize | `approval-workflow` |
+| `iterative-research` | Research with review: one topic at a time | `iterative-research-human` |
+| `autonomous-research` | Autonomous research: research until the picture is complete | `iterative-research-auto` |
+| `research-assistant-steps` | Research assistant: plan, search, answer | `research-assistant` |
+| `knowledge-qa-steps` | Knowledge Q&A: answer from the documentation | `knowledge-qa` |
+| `document-analysis-steps` | Document analysis: findings, risks and next steps | `document-analysis` |
+
+They are marked `"compatibility": { "ihub": ">=6.0.0" }`, the first release that ships the step engine.
 
 ### Prompts (5)
 
