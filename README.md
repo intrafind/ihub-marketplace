@@ -256,7 +256,7 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 
 These six use the old node types (nodes and edges). They are marked `"compatibility": { "ihub": "<6.0.0" }`: iHub announces that it removes the old workflow engine in a later release, and refuses to install a workflow outside its range.
 
-Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate item. iHub 5.8.0 and later ship them as default workflows too; installing one from here replaces the shipped copy after you confirm it.
+Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate item. iHub 6.0.0 and later ship them as default workflows too; installing one from here replaces the shipped copy after you confirm it.
 
 | ID | Name | Replaces |
 |----|------|----------|
@@ -267,7 +267,7 @@ Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate
 | `knowledge-qa-steps` | Knowledge Q&A: answer from the documentation | `knowledge-qa` |
 | `document-analysis-steps` | Document analysis: findings, risks and next steps | `document-analysis` |
 
-They are marked `"compatibility": { "ihub": ">=5.8.0" }`, the first release with the step engine.
+They are marked `"compatibility": { "ihub": ">=6.0.0" }`, the first release that ships the step engine.
 
 ### Prompts (5)
 
