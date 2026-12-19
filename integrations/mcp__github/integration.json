@@ -1,11 +1,22 @@
 {
   "$schema": "https://ihub.intrafind.com/schemas/integration/v1.json",
   "id": "mcp/github",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "compatibility": {
     "ihub": ">=5.7.0"
   },
   "releases": [
+    {
+      "version": "1.1.2",
+      "date": "2026-12-19",
+      "summary": {
+        "en": "Interactive views are off: creating or changing an issue or a pull request runs directly after the approval in the chat, instead of a form and a second approval.",
+        "de": "Interaktive Ansichten sind aus: Ein Issue oder Pull Request wird nach der Freigabe im Chat direkt angelegt oder geändert, statt über ein Formular und eine zweite Freigabe."
+      },
+      "notes": {
+        "fixes": "releases/1.1.2/fixes.md"
+      }
+    },
     {
       "version": "1.1.1",
       "date": "2026-12-08",
@@ -60,7 +71,7 @@
       "type": "streamableHttp"
     },
     "apps": {
-      "enabled": true
+      "enabled": false
     }
   },
   "auth": {
