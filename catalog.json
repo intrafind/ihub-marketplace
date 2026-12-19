@@ -5387,9 +5387,18 @@
         "en": "Work with repositories, issues, pull requests, code search and Actions. Either every user signs in with their own GitHub account (an OAuth app you register), so issues and comments carry their name, or all users share one token.\n\nThe server URL is GitHub's hosted MCP server; use https://api.githubcopilot.com/mcp/readonly for read-only tools. GitHub Enterprise Cloud with data residency uses https://copilot-api.<subdomain>.ghe.com/mcp. For GitHub Enterprise Server, run GitHub's open-source github-mcp-server in HTTP mode with --gh-host and enter its URL.",
         "de": "Mit Repositories, Issues, Pull Requests, Codesuche und Actions arbeiten. Entweder meldet sich jeder Benutzer mit dem eigenen GitHub-Konto an (über eine OAuth-App, die Sie registrieren), sodass Issues und Kommentare seinen Namen tragen, oder alle Benutzer teilen ein Token.\n\nDie Server-URL ist GitHubs gehosteter MCP-Server; mit https://api.githubcopilot.com/mcp/readonly nur lesende Tools nutzen. GitHub Enterprise Cloud mit Datenresidenz nutzt https://copilot-api.<subdomain>.ghe.com/mcp. Für GitHub Enterprise Server GitHubs Open-Source-Server github-mcp-server im HTTP-Modus mit --gh-host betreiben und dessen URL eintragen."
       },
-      "version": "1.1.1",
+      "version": "1.1.2",
       "compatibility": { "ihub": ">=5.7.0" },
       "releases": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-19",
+          "summary": {
+            "en": "Interactive views are off: creating or changing an issue or a pull request runs directly after the approval in the chat, instead of a form and a second approval.",
+            "de": "Interaktive Ansichten sind aus: Ein Issue oder Pull Request wird nach der Freigabe im Chat direkt angelegt oder geändert, statt über ein Formular und eine zweite Freigabe."
+          },
+          "notes": { "fixes": "releases/1.1.2/fixes.md" }
+        },
         {
           "version": "1.1.1",
           "date": "2026-12-08",
@@ -5426,11 +5435,12 @@
       "source": {
         "type": "relative",
         "path": "integrations/mcp__github/integration.json",
-        "companions": ["README.md", "releases/1.1.0/features.md", "releases/1.1.1/fixes.md"],
+        "companions": ["README.md", "releases/1.1.0/features.md", "releases/1.1.1/fixes.md", "releases/1.1.2/fixes.md"],
         "integrity": {
-          "README.md": "sha256-pMzLs3srQ4KVs0rYK2gN6Dtv3Wdd3uL0iAhROu2KfEo=",
+          "README.md": "sha256-FnhNXpYyVaTHW9ZmaI0EyiNjjjlAUaxpMwvNHdC5Ehs=",
           "releases/1.1.0/features.md": "sha256-6m7IV4MWqhW0YS4OQzK1ckj993K30uIJXP8NoK+vYBA=",
-          "releases/1.1.1/fixes.md": "sha256-lW0mNulgIq4oixW/M72pP2o6kgLnUWdSf3mlqvQB0mY="
+          "releases/1.1.1/fixes.md": "sha256-lW0mNulgIq4oixW/M72pP2o6kgLnUWdSf3mlqvQB0mY=",
+          "releases/1.1.2/fixes.md": "sha256-jmN7goGTZpgIXFil+GCU+z2LDyg5NIsHLBVFiUOolV0="
         }
       }
     },

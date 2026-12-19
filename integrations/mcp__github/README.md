@@ -63,4 +63,5 @@ each user's own token after per-user sign-in.
 ## Notes
 
 - Creating or changing an issue, a comment or a pull request always asks the user to confirm first: iHub does not trust a remote server's own claim that a tool only reads.
+- GitHub's interactive views (its own forms for issues and pull requests) are off. The assistant drafts in the chat, the user confirms the call, and the tool runs directly. Where the iHub version offers it, the user can change the values on the approval card first (**Edit**).
 - Restrict the tools under **Actions** on the installation page, or with the header `X-MCP-Toolsets: repos,issues,pull_requests` (advanced, **Additional headers**) on the hosted server.
