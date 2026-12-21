@@ -1,0 +1,24 @@
+{
+  "id": "mistral-5-nano",
+  "modelId": "mistral-5-nano",
+  "name": {
+    "en": "Mistral 5 Nano (Preview)",
+    "de": "Mistral 5 Nano (Preview)"
+  },
+  "description": {
+    "en": "Mistral 5 Nano, Mistral's small and cost-efficient model for high-volume reasoning and agentic work, in public preview. Open weights (95B mixture-of-experts, 6.7B active), 1M token context window, text and image input. Preview: behavior and pricing may still change.",
+    "de": "Mistral 5 Nano, Mistrals kleines, kosteneffizientes Modell für Reasoning und agentische Aufgaben mit hohem Volumen, als öffentliche Vorschau. Offene Gewichte (95B Mixture-of-Experts, 6,7B aktiv), 1 Mio. Token Kontextfenster, Text- und Bildeingabe. Vorschau: Verhalten und Preis können sich noch ändern."
+  },
+  "url": "https://api.mistral.ai/v1/chat/completions",
+  "provider": "mistral",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 256000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsStructuredOutput": true,
+  "concurrency": 1,
+  "requestDelayMs": 1000,
+  "enabled": false,
+  "default": false
+}

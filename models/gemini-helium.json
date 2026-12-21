@@ -1,0 +1,33 @@
+{
+  "id": "gemini-helium",
+  "modelId": "gemini-helium",
+  "name": {
+    "en": "Gemini Helium",
+    "de": "Gemini Helium"
+  },
+  "description": {
+    "en": "Google's fast Gemini model for high-volume workloads, everyday coding and parallel sub-agents. Successor of Gemini 4 Hydrogen at the same price. 1M token context window. Text, image, audio, video and PDF input.",
+    "de": "Googles schnelles Gemini-Modell für hohe Anfragevolumen, alltägliches Coding und parallele Sub-Agenten. Nachfolger von Gemini 4 Hydrogen zum selben Preis. 1 Mio. Token Kontextfenster. Eingabe von Text, Bild, Audio, Video und PDF."
+  },
+  "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:streamGenerateContent",
+  "provider": "google",
+  "contextWindow": 1048576,
+  "maxOutputTokens": 65536,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsAudio": true,
+  "supportsImageGeneration": false,
+  "contentMarking": {
+    "text": {
+      "by": "provider",
+      "scheme": "synthid",
+      "statementRef": "Google DeepMind, SynthID: https://deepmind.google/technologies/synthid/"
+    }
+  },
+  "enabled": false,
+  "default": false,
+  "thinking": {
+    "enabled": true,
+    "level": "medium"
+  }
+}

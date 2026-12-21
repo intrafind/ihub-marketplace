@@ -19,8 +19,8 @@
   "supportsImageGeneration": false,
   "hint": {
     "message": {
-      "en": "Google deprecated Gemini 4 Argon: from December 15, 2026 it is no longer selectable in Google AI Studio and requests are routed to Gemini 4 Carbon. Use Gemini 4 Neon for fast responses.",
-      "de": "Google hat Gemini 4 Argon als veraltet markiert: Ab dem 15. Dezember 2026 ist es in Google AI Studio nicht mehr wählbar, Anfragen werden an Gemini 4 Carbon weitergeleitet. Für schnelle Antworten nutzen Sie Gemini 4 Neon."
+      "en": "Google deprecated Gemini 4 Argon: since December 15, 2026 it is no longer selectable in Google AI Studio, new projects cannot call it, and requests are routed to Gemini 4 Carbon. Use Gemini 4 Neon for fast responses.",
+      "de": "Google hat Gemini 4 Argon als veraltet markiert: Seit dem 15. Dezember 2026 ist es in Google AI Studio nicht mehr wählbar, neue Projekte können es nicht mehr aufrufen und Anfragen werden an Gemini 4 Carbon weitergeleitet. Für schnelle Antworten nutzen Sie Gemini 4 Neon."
     },
     "level": "warning"
   },
