@@ -1,0 +1,24 @@
+{
+  "id": "mistral-5-flash",
+  "modelId": "mistral-5-flash",
+  "name": {
+    "en": "Mistral 5 Flash (Preview)",
+    "de": "Mistral 5 Flash (Preview)"
+  },
+  "description": {
+    "en": "Mistral 5 Flash, Mistral's agentic and coding model, in public preview. Open weights (422B mixture-of-experts, 24B active), 1M token context window, text and image input. Preview: behavior and pricing may still change.",
+    "de": "Mistral 5 Flash, Mistrals Modell für agentische Aufgaben und Coding, als öffentliche Vorschau. Offene Gewichte (422B Mixture-of-Experts, 24B aktiv), 1 Mio. Token Kontextfenster, Text- und Bildeingabe. Vorschau: Verhalten und Preis können sich noch ändern."
+  },
+  "url": "https://api.mistral.ai/v1/chat/completions",
+  "provider": "mistral",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 256000,
+  "supportsTools": "required",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsStructuredOutput": true,
+  "concurrency": 1,
+  "requestDelayMs": 1000,
+  "enabled": false,
+  "default": false
+}

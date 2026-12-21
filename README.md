@@ -179,7 +179,7 @@ Apps marked with *file upload* work best when users upload their own reference m
 | `personal-coach` | Personal Coach | Miscellaneous | utility | — |
 | `ai-use-case-finder` | AI Use Case Finder | Miscellaneous | utility | — |
 
-### Models (53)
+### Models (56)
 
 Model configurations mirror the defaults shipped with the current iHub Apps release. Gemini models start at Gemini 3; iHub no longer supports Gemini 2.x.
 
@@ -201,6 +201,7 @@ Model configurations mirror the defaults shipped with the current iHub Apps rele
 | `claude-opus-5` | Claude Opus 5 | Anthropic |
 | `claude-sonnet-5` | Claude Sonnet 5 | Anthropic |
 | `claude-haiku-4-5` | Claude Haiku 4.5 | Anthropic |
+| `gemini-helium` | Gemini Helium | Google |
 | `gemini-4-carbon` | Gemini 4 Carbon | Google |
 | `gemini-4-neon` | Gemini 4 Neon | Google |
 | `gemini-4-hydrogen` | Gemini 4 Hydrogen | Google |
@@ -210,6 +211,8 @@ Model configurations mirror the defaults shipped with the current iHub Apps rele
 | `gemini-3.8-flash` | Gemini 3.8 Flash | Google |
 | `gemini-3.5-flash-lite` | Gemini 3.5 Flash Lite | Google |
 | `gemini-3.1-pro` | Gemini 3.1 Pro | Google |
+| `mistral-5-flash` | Mistral 5 Flash (Preview) | Mistral AI |
+| `mistral-5-nano` | Mistral 5 Nano (Preview) | Mistral AI |
 | `mistral-large` | Mistral Large | Mistral AI |
 | `mistral-medium` | Mistral Medium | Mistral AI |
 | `mistral-small` | Mistral Small | Mistral AI |

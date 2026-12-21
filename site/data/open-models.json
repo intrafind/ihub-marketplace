@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "quantizations": [
     {
       "id": "q8",
@@ -245,6 +245,410 @@
     }
   ],
   "models": [
+    {
+      "id": "muse-glimmer-1.5-30b",
+      "name": "Muse Glimmer 1.5 30B",
+      "family": "Muse Glimmer",
+      "vendor": "Meta",
+      "country": "US",
+      "released": "2026-12-18",
+      "huggingface": "meta-models/Muse-Glimmer-1.5-30B",
+      "architecture": "dense",
+      "paramsB": 29.8,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "on-device",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Successor of Muse Glimmer 30B on the same 30B dense architecture: much stronger agentic and coding performance, shorter reasoning traces, fewer tool calls and 1M+ tokens of context. Text, image and video input, reasoning effort from low to xhigh, multi-turn function calling. Official INT4 and NVFP4 builds target 24/32 GB consumer hardware.",
+        "de": "Nachfolger von Muse Glimmer 30B auf derselben dichten 30B-Architektur: deutlich stärker bei agentischen Aufgaben und Programmierung, kürzere Reasoning-Ketten, weniger Tool-Aufrufe und über 1 Mio. Token Kontext. Text-, Bild- und Videoeingabe, Denkstärke von low bis xhigh, mehrstufiger Funktionsaufruf. Offizielle INT4- und NVFP4-Varianten zielen auf Consumer-Hardware mit 24/32 GB."
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and commercially deploy the model under Apache 2.0, including a patent grant, as long as license and notices are kept.",
+          "de": "Das Modell darf unter Apache 2.0 einschließlich Patentlizenz genutzt, verändert, weitergegeben und kommerziell betrieben werden, solange Lizenz und Hinweise erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: no VRAM figure for the BF16 weights; the two 4-bit builds (INT4, NVFP4) target 24/32 GB consumer hardware. Meta's blog: about 22 GiB for weights plus a 1M-token KV cache at 4 bits (excluding 2.5-3.5 GiB of runtime buffers); a 24 GiB GPU fits 512K tokens of context.",
+        "de": "Laut Karte keine VRAM-Angabe für die BF16-Gewichte; die beiden 4-Bit-Varianten (INT4, NVFP4) zielen auf Consumer-Hardware mit 24/32 GB. Laut Meta-Blog etwa 22 GiB für Gewichte plus 1-Mio.-Token-KV-Cache bei 4 Bit (ohne 2,5-3,5 GiB Laufzeitpuffer); eine 24-GiB-GPU schafft 512K Token Kontext."
+      },
+      "serving": [
+        "Transformers",
+        "vLLM",
+        "SGLang",
+        "llama.cpp",
+        "ExecuTorch"
+      ],
+      "quantized": {
+        "gguf": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+        "other": [
+          {
+            "repo": "meta-models/Muse-Glimmer-1.5-30B-ExecuTorch",
+            "format": "ExecuTorch (official)"
+          },
+          {
+            "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+            "format": "GGUF"
+          },
+          {
+            "repo": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+            "format": "GGUF"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nvidia-nemotron-labs-cascade-3-30b-a3b",
+      "name": "Nemotron-Labs Cascade-3 30B-A3B",
+      "family": "Nemotron Cascade",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "released": "2026-12-18",
+      "huggingface": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "architecture": "moe",
+      "paramsB": 31.6,
+      "activeParamsB": 3,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "reasoning"
+      ],
+      "strengths": {
+        "en": "Post-trained from Nemotron 3 Nano 30B-A3B Base with Cascade RL and on-policy distillation on nearly 1M environments (software engineering, terminal use, front-end coding, cybersecurity, 3D). NVIDIA positions it as best-in-class for agentic coding at 3B active parameters; thinking mode by default plus an instruct mode, tool calling, configured context up to 1,048,576 tokens.",
+        "de": "Aus Nemotron 3 Nano 30B-A3B Base mit Cascade RL und On-Policy-Destillation auf fast 1 Mio. Umgebungen nachtrainiert (Softwareentwicklung, Terminalnutzung, Frontend-Programmierung, Cybersicherheit, 3D). NVIDIA sieht es mit 3B aktiven Parametern als Klassenbestes für agentisches Programmieren; standardmäßig Denkmodus plus Instruct-Modus, Tool-Aufrufe, konfigurierter Kontext bis 1.048.576 Token."
+      },
+      "license": {
+        "name": "OpenMDW 1.1",
+        "spdx": null,
+        "url": "https://openmdw.ai/license/1-1/",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model and all related materials without restriction, including commercially, as long as the license and notices travel with any distribution.",
+          "de": "Das Modell und alle zugehörigen Materialien dürfen ohne Einschränkung, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise bei einer Weitergabe beiliegen."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: tested on NVIDIA Hopper (1-8x H100 or H200) and Blackwell (GB200); the quick start serves it on one GPU with vLLM 0.25.1 or newer.",
+        "de": "Laut Karte getestet auf NVIDIA Hopper (1-8x H100 oder H200) und Blackwell (GB200); die Kurzanleitung betreibt es mit vLLM ab 0.25.1 auf einer GPU."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers",
+        "Docker Model Runner"
+      ],
+      "quantized": {
+        "gguf": "mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+        "other": []
+      }
+    },
+    {
+      "id": "mistral-5-flash-422b-a24b",
+      "name": "Mistral 5 Flash (Preview)",
+      "family": "Mistral 5",
+      "vendor": "Mistral AI",
+      "country": "FR",
+      "released": "2026-12-17",
+      "huggingface": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "architecture": "moe",
+      "paramsB": 422.1,
+      "activeParamsB": 24.1,
+      "nativePrecision": "fp4",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": 49,
+        "german": "yes"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "long-context",
+        "general"
+      ],
+      "strengths": {
+        "en": "Public preview of Mistral's open-weight agentic and coding model, pretrained jointly with NVIDIA (Nemotron Coalition): a 422B mixture-of-experts model with 1M tokens of context, text and image input and reasoning effort low, high (default) or max. Also served by Mistral's API as mistral-5-flash. Weights and behavior may still change.",
+        "de": "Öffentliche Vorschau von Mistrals Open-Weight-Modell für agentische Aufgaben und Programmierung, gemeinsam mit NVIDIA vortrainiert (Nemotron Coalition): ein 422B-Mixture-of-Experts-Modell mit 1 Mio. Token Kontext, Text- und Bildeingabe und Denkstärke low, high (Standard) oder max. Auch über Mistrals API als mistral-5-flash nutzbar. Gewichte und Verhalten können sich noch ändern."
+      },
+      "license": {
+        "name": "Mistral 5 Ecosystem Open-Weight License",
+        "spdx": null,
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "conditions",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "If you or any of your affiliates operate a Model-as-a-Service business, you need a separate commercial license from Mistral before using the model or its derivatives for any purpose",
+            "The same applies if the combined revenue of you and your affiliates exceeds 1 billion US dollars (or the equivalent) in total over any 12 consecutive months, including for purely internal self-hosting",
+            "Model as a Service = giving third parties access to the model or derivatives for inference or post-training (e.g. API or hosted endpoints) with meaningful control over inputs, parameters or training data; end-user products with the capability only embedded in specific features, and mere relaying of requests to models hosted by others, do not count",
+            "Exempt from the requirement: temporary internal use solely to test, evaluate or benchmark the model (without making it available to third parties), and use through Mistral's official products",
+            "Keep the copyright notice and the permission notice in all copies or substantial portions of the model"
+          ],
+          "de": [
+            "Wer selbst oder über ein verbundenes Unternehmen ein Model-as-a-Service-Geschäft betreibt, benötigt eine gesonderte kommerzielle Lizenz von Mistral, bevor das Modell oder Ableitungen davon für irgendeinen Zweck genutzt werden",
+            "Dasselbe gilt, wenn der gemeinsame Umsatz von Ihnen und Ihren verbundenen Unternehmen in zwölf aufeinanderfolgenden Monaten insgesamt 1 Mrd. US-Dollar (oder den Gegenwert) übersteigt, auch bei rein internem Selbstbetrieb",
+            "Model as a Service = Dritten Zugang zum Modell oder zu Ableitungen für Inferenz oder Nachtraining geben (z. B. per API oder gehosteten Endpunkten), mit wesentlicher Kontrolle über Eingaben, Parameter oder Trainingsdaten; Endnutzerprodukte, in denen die Fähigkeit nur in einzelne Funktionen eingebettet ist, und das bloße Weiterleiten von Anfragen an von anderen gehostete Modelle zählen nicht dazu",
+            "Von der Pflicht ausgenommen sind die vorübergehende interne Nutzung ausschließlich zum Testen, Bewerten oder Benchmarken des Modells (ohne es Dritten zugänglich zu machen) sowie die Nutzung über offizielle Mistral-Produkte",
+            "Der Urhebervermerk und der Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen des Modells enthalten bleiben"
+          ]
+        },
+        "summary": {
+          "en": "MIT-style rights to use, modify and distribute the model, but companies with more than 1 billion US dollars of annual revenue (with their affiliates) and Model-as-a-Service operators need a separate commercial license from Mistral for any use beyond temporary testing.",
+          "de": "MIT-ähnliche Rechte zur Nutzung, Veränderung und Weitergabe, aber Unternehmen mit mehr als 1 Mrd. US-Dollar Jahresumsatz (samt verbundenen Unternehmen) und Betreiber von Model-as-a-Service benötigen für jede Nutzung über temporäre Tests hinaus eine gesonderte kommerzielle Lizenz von Mistral."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: 8x H100, 4x H200, 2x B200 or 2x B300. Mistral's vLLM fork is the recommended way to serve it, with 3-token MTP speculative decoding.",
+        "de": "Laut Karte 8x H100, 4x H200, 2x B200 oder 2x B300. Empfohlen wird Mistrals vLLM-Fork, mit spekulativer MTP-Dekodierung über 3 Token."
+      },
+      "serving": [
+        "vLLM",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF",
+        "other": [
+          {
+            "repo": "antirez/mistral-5-flash-gguf",
+            "format": "GGUF"
+          },
+          {
+            "repo": "mlx-community/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp",
+            "format": "MLX 4-bit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mistral-5-nano-95b-a7b",
+      "name": "Mistral 5 Nano (Preview)",
+      "family": "Mistral 5",
+      "vendor": "Mistral AI",
+      "country": "FR",
+      "released": "2026-12-17",
+      "huggingface": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "architecture": "moe",
+      "paramsB": 95.2,
+      "activeParamsB": 6.7,
+      "nativePrecision": "fp4",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": 49,
+        "german": "yes"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "long-context",
+        "general"
+      ],
+      "strengths": {
+        "en": "Public preview of the small Mistral 5 model, pretrained jointly with NVIDIA: 95B mixture-of-experts with 6.7B active parameters, small enough for a single H100 or H200. 1M tokens of context, text and image input, reasoning effort low, high (default) or max. Also served by Mistral's API as mistral-5-nano. Weights and behavior may still change.",
+        "de": "Öffentliche Vorschau des kleinen Mistral-5-Modells, gemeinsam mit NVIDIA vortrainiert: 95B-Mixture-of-Experts mit 6,7B aktiven Parametern, klein genug für eine einzelne H100 oder H200. 1 Mio. Token Kontext, Text- und Bildeingabe, Denkstärke low, high (Standard) oder max. Auch über Mistrals API als mistral-5-nano nutzbar. Gewichte und Verhalten können sich noch ändern."
+      },
+      "license": {
+        "name": "Mistral 5 Ecosystem Open-Weight License",
+        "spdx": null,
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "conditions",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "If you or any of your affiliates operate a Model-as-a-Service business, you need a separate commercial license from Mistral before using the model or its derivatives for any purpose",
+            "The same applies if the combined revenue of you and your affiliates exceeds 1 billion US dollars (or the equivalent) in total over any 12 consecutive months, including for purely internal self-hosting",
+            "Model as a Service = giving third parties access to the model or derivatives for inference or post-training (e.g. API or hosted endpoints) with meaningful control over inputs, parameters or training data; end-user products with the capability only embedded in specific features, and mere relaying of requests to models hosted by others, do not count",
+            "Exempt from the requirement: temporary internal use solely to test, evaluate or benchmark the model (without making it available to third parties), and use through Mistral's official products",
+            "Keep the copyright notice and the permission notice in all copies or substantial portions of the model"
+          ],
+          "de": [
+            "Wer selbst oder über ein verbundenes Unternehmen ein Model-as-a-Service-Geschäft betreibt, benötigt eine gesonderte kommerzielle Lizenz von Mistral, bevor das Modell oder Ableitungen davon für irgendeinen Zweck genutzt werden",
+            "Dasselbe gilt, wenn der gemeinsame Umsatz von Ihnen und Ihren verbundenen Unternehmen in zwölf aufeinanderfolgenden Monaten insgesamt 1 Mrd. US-Dollar (oder den Gegenwert) übersteigt, auch bei rein internem Selbstbetrieb",
+            "Model as a Service = Dritten Zugang zum Modell oder zu Ableitungen für Inferenz oder Nachtraining geben (z. B. per API oder gehosteten Endpunkten), mit wesentlicher Kontrolle über Eingaben, Parameter oder Trainingsdaten; Endnutzerprodukte, in denen die Fähigkeit nur in einzelne Funktionen eingebettet ist, und das bloße Weiterleiten von Anfragen an von anderen gehostete Modelle zählen nicht dazu",
+            "Von der Pflicht ausgenommen sind die vorübergehende interne Nutzung ausschließlich zum Testen, Bewerten oder Benchmarken des Modells (ohne es Dritten zugänglich zu machen) sowie die Nutzung über offizielle Mistral-Produkte",
+            "Der Urhebervermerk und der Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen des Modells enthalten bleiben"
+          ]
+        },
+        "summary": {
+          "en": "MIT-style rights to use, modify and distribute the model, but companies with more than 1 billion US dollars of annual revenue (with their affiliates) and Model-as-a-Service operators need a separate commercial license from Mistral for any use beyond temporary testing.",
+          "de": "MIT-ähnliche Rechte zur Nutzung, Veränderung und Weitergabe, aber Unternehmen mit mehr als 1 Mrd. US-Dollar Jahresumsatz (samt verbundenen Unternehmen) und Betreiber von Model-as-a-Service benötigen für jede Nutzung über temporäre Tests hinaus eine gesonderte kommerzielle Lizenz von Mistral."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: one H100 or one H200 (FP8); the released weights are MXFP4. Mistral's vLLM fork is the recommended way to serve it.",
+        "de": "Laut Karte eine H100 oder eine H200 (FP8); die veröffentlichten Gewichte liegen in MXFP4 vor. Empfohlen wird Mistrals vLLM-Fork."
+      },
+      "serving": [
+        "vLLM",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+        "other": [
+          {
+            "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+            "format": "GGUF"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "family": "DeepSeek-V4.1",
+      "vendor": "DeepSeek",
+      "country": "CN",
+      "released": "2026-12-14",
+      "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "architecture": "moe",
+      "paramsB": 763.2,
+      "activeParamsB": 16,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "reasoning",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Update of DeepSeek-V4.1-Flash-1017 focused on agent work: long-horizon computer and terminal use in agent harnesses and parallel tool calling, which cuts tool-call round trips, at comparable output length. Multimodal (image and text) MoE with a recommended 1M-token context; DeepSeek says it still trails the leading proprietary models. Replaces the 1017 build behind the API name deepseek-flash.",
+        "de": "Update von DeepSeek-V4.1-Flash-1017 mit Schwerpunkt auf Agentenarbeit: langwierige Computer- und Terminalnutzung in Agenten-Umgebungen und paralleler Tool-Aufruf, der Wartezeiten und Tool-Runden verkürzt, bei vergleichbarer Ausgabelänge. Multimodales MoE (Bild und Text) mit empfohlenem Kontext von 1 Mio. Token; laut DeepSeek weiterhin hinter den führenden proprietären Modellen. Ersetzt den 1017-Stand hinter dem API-Namen deepseek-flash."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute, sublicense and sell the model and its weights without usage limits, as long as the copyright and permission notice are retained.",
+          "de": "Modell und Gewichte dürfen ohne Nutzungsbeschränkung verwendet, verändert, weitergegeben, unterlizenziert und verkauft werden, sofern Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers",
+        "Docker Model Runner"
+      ],
+      "quantized": {
+        "gguf": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+        "other": []
+      }
+    },
     {
       "id": "zaya1.5-8b-diffusion",
       "name": "ZAYA1.5 8B Diffusion",

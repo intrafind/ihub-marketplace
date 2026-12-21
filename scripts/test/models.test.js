@@ -234,6 +234,32 @@ describe('model capabilities', () => {
     }
   });
 
+  it('offers Gemini Helium, the successor of Gemini 4 Hydrogen', () => {
+    const model = byId('gemini-helium');
+    assert.ok(model, 'gemini-helium is missing');
+    assert.equal(model.modelId, 'gemini-helium');
+    assert.equal(model.provider, 'google');
+    assert.equal(model.contextWindow, 1048576);
+    assert.equal(model.maxOutputTokens, 65536);
+    assert.equal(model.enabled, false);
+    assert.equal(model.default, false);
+    assert.ok(['minimal', 'low', 'medium', 'high', 'xhigh'].includes(model.thinking.level));
+  });
+
+  it('offers the Mistral 5 previews disabled, with the API names Mistral lists', () => {
+    for (const id of ['mistral-5-flash', 'mistral-5-nano']) {
+      const model = byId(id);
+      assert.ok(model, `${id} is missing`);
+      assert.equal(model.modelId, id);
+      assert.equal(model.provider, 'mistral', id);
+      assert.equal(model.contextWindow, 1000000, id);
+      assert.equal(model.supportsVision, true, id);
+      assert.equal(model.enabled, false, id);
+      assert.equal(model.default, false, id);
+      assert.match(model.name.en, /Preview/, id);
+    }
+  });
+
   it('offers Gemini 4 Hydrogen next to Carbon and Argon', () => {
     const model = byId('gemini-4-hydrogen');
     assert.ok(model, 'gemini-4-hydrogen is missing');
