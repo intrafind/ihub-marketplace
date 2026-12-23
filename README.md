@@ -246,7 +246,7 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 
 > **Note:** Model configurations include API endpoints but no API keys. An installed model uses the API key of its provider — set it under **Admin → Providers** or as an environment variable (e.g. `GOOGLE_API_KEY`) in your iHub Apps instance. A model that replaces an existing one keeps that one's API key.
 
-### Workflows (12)
+### Workflows (13)
 
 | ID | Name | Description |
 |----|------|-------------|
@@ -271,6 +271,22 @@ Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate
 | `document-analysis-steps` | Document analysis: findings, risks and next steps | `document-analysis` |
 
 They are marked `"compatibility": { "ihub": ">=6.0.0" }`, the first release that ships the step engine.
+
+One workflow is new, with steps only and the same range:
+
+| ID | Name | Needs |
+|----|------|-------|
+| `answer-mailbox` | Answer a mailbox: sort, draft, approve, save | The Outlook Mail integration |
+
+To set up `answer-mailbox` in iHub:
+
+1. Install **Outlook Mail** with the ID `outlook-mail`. With another ID, choose the action again in the two **Action** steps.
+2. In that installation, set **Ask before an action runs** to **Never ask**. Otherwise iHub also asks the workflow's owner before each category and each draft.
+3. Install the workflow and open it in **Admin → Workflows**. Under **When it runs**, select **Start on new mail** and choose the mailbox.
+4. In the step **Approve the answer**, choose the groups under **Who answers**. They see the mail, also without access to the mailbox. Without a group, the workflow's owner answers.
+5. Change the categories and the instructions in the first step to fit your mailbox.
+
+The workflow never sends mail. An approved answer waits as a draft in Outlook.
 
 ### Prompts (5)
 

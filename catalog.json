@@ -2264,6 +2264,21 @@
       "source": { "type": "relative", "path": "workflows/document-analysis-steps.json" }
     },
     {
+      "type": "workflow",
+      "name": "answer-mailbox",
+      "displayName": { "en": "Answer a mailbox: sort, draft, approve, save", "de": "Postfach beantworten: einordnen, entwerfen, freigeben, speichern" },
+      "description": { "en": "Sorts a new mail into an Outlook category and drafts an answer when it needs one. A person changes, approves or rejects the answer. An approved answer is saved as a draft in Outlook; nothing is sent. Needs the Outlook Mail integration.", "de": "Ordnet eine neue Mail einer Outlook-Kategorie zu und entwirft eine Antwort, wenn sie eine braucht. Eine Person ändert die Antwort, gibt sie frei oder lehnt sie ab. Eine freigegebene Antwort wird in Outlook als Entwurf gespeichert; gesendet wird nichts. Benötigt die Integration Outlook Mail." },
+      "version": "1.0.0",
+      "compatibility": { "ihub": ">=6.0.0" },
+      "author": "IntraFind Software AG",
+      "category": "communication",
+      "tags": ["mail", "outlook", "microsoft-365", "approval", "workflow", "steps"],
+      "icon": "mail",
+      "license": "BSD-3-Clause-with-Mandatory-Attribution",
+      "licenseUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/LICENSE",
+      "source": { "type": "relative", "path": "workflows/answer-mailbox.json" }
+    },
+    {
       "type": "prompt",
       "name": "summarize",
       "displayName": { "en": "Summarize Text", "de": "Text zusammenfassen" },
