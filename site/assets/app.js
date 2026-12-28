@@ -18,7 +18,7 @@
   const REGISTRY_NAME = 'iHub Official Marketplace';
   // The offline bundle (scripts/build-offline.js) sets offline: true in assets/config.js
   const OFFLINE = Boolean(window.MARKETPLACE_CONFIG && window.MARKETPLACE_CONFIG.offline);
-  const TYPES = ['all', 'app', 'model', 'prompt', 'skill', 'workflow', 'integration'];
+  const TYPES = ['all', 'app', 'model', 'prompt', 'skill', 'workflow', 'agent', 'integration'];
   const PAGE_SIZE = 24;
   const STORAGE = {
     theme: 'ihub-marketplace-theme',

@@ -19,7 +19,7 @@ window.MARKETPLACE_I18N = {
     'hero.eyebrow': 'Official iHub Marketplace',
     'hero.title': 'Ready-made AI content for iHub Apps',
     'hero.lead':
-      'Browse the apps, model configurations, prompts, skills, and workflows of the official IntraFind registry, then install them from your iHub admin panel with one click.',
+      'Browse the apps, model configurations, prompts, skills, workflows, and agents of the official IntraFind registry, then install them from your iHub admin panel with one click.',
     'hero.browse': 'Browse the catalog',
     'hero.start': 'Getting started',
     'hero.registryLabel': 'Registry URL',
@@ -63,6 +63,8 @@ window.MARKETPLACE_I18N = {
     'types.skills': 'Skills',
     'types.workflow': 'Workflow',
     'types.workflows': 'Workflows',
+    'types.agent': 'Agent',
+    'types.agents': 'Agents',
     'types.integration': 'Integration',
     'types.integrations': 'Integrations',
 
@@ -175,7 +177,7 @@ window.MARKETPLACE_I18N = {
     'hero.eyebrow': 'Offizieller iHub-Marktplatz',
     'hero.title': 'Fertige KI-Inhalte für iHub Apps',
     'hero.lead':
-      'Entdecken Sie Apps, Modellkonfigurationen, Prompts, Skills und Workflows aus der offiziellen IntraFind-Registry und installieren Sie sie mit einem Klick in Ihrer iHub-Administration.',
+      'Entdecken Sie Apps, Modellkonfigurationen, Prompts, Skills, Workflows und Agenten aus der offiziellen IntraFind-Registry und installieren Sie sie mit einem Klick in Ihrer iHub-Administration.',
     'hero.browse': 'Katalog durchsuchen',
     'hero.start': 'Erste Schritte',
     'hero.registryLabel': 'Registry-URL',
@@ -221,6 +223,8 @@ window.MARKETPLACE_I18N = {
     'types.skills': 'Skills',
     'types.workflow': 'Workflow',
     'types.workflows': 'Workflows',
+    'types.agent': 'Agent',
+    'types.agents': 'Agenten',
     'types.integration': 'Integration',
     'types.integrations': 'Integrationen',
 

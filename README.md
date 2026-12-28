@@ -13,7 +13,7 @@ and the Marketplace is on by default (since iHub 5.6.2; switch it off under **Ad
 Features → Marketplace**).
 
 1. **Browse.** Open **Admin → Marketplace**. The tabs filter by type (Apps, Models, Prompts,
-   Skills, Workflows, Integrations); search, registry and status filters narrow the list. Each
+   Skills, Workflows, Agents, Integrations); search, registry and status filters narrow the list. Each
    card shows whether an item is available, **Installed**, or a **Local copy** — an item with the same id that
    already exists on your instance, such as an app iHub ships with.
 
@@ -296,6 +296,16 @@ To set up `prepare-meetings` in iHub:
 3. Each person connects their Microsoft account under **Settings → Integrations** and starts the workflow, or names it with **@** in a chat.
 
 The workflow only reads. It prepares at most 15 events of the day that have other attendees. A schedule under **Admin → Workflows** runs as the admin who saved it, so it prepares only that admin's own meetings. For a briefing every morning, each person can create a scheduled task instead, with the prompt "Prepare me for today's meetings".
+
+### Agents (1)
+
+| ID | Name | Needs |
+|----|------|-------|
+| `mail-calendar-assistant` | Mail and calendar assistant: sorts the inbox, drafts answers, prepares meetings | The Outlook Mail integration, with **Read people's own calendars** switched on for meetings |
+
+An agent is a template: installing it creates no agent. Each person starts their own from it under **Agents → New agent** and it works with that person's mail and calendar. It needs iHub 6.0.0 or later with the feature **Agents** switched on.
+
+The assistant sends no mail. It saves an answer as a draft in Outlook, and in a chat iHub asks the person first. For a briefing every morning, create a scheduled task with the agent and the prompt "Prepare my day".
 
 ### Prompts (5)
 
@@ -584,6 +594,7 @@ ihub-marketplace/
 ├── apps/                           # App configuration files
 ├── models/                         # Model configuration templates
 ├── workflows/                      # Workflow definition files
+├── agents/                         # Agent templates
 ├── prompts/                        # Prompt template files
 ├── skills/                         # Skill packages, one folder per skill with a SKILL.md
 ├── integrations/                   # Integration definitions, one folder per definition with an integration.json
@@ -809,7 +820,7 @@ The message names the field, choice or action and the step to add. Sensitive fie
 To add new content to this marketplace:
 
 1. Fork this repository
-2. Add your content file in the appropriate directory (`apps/`, `models/`, `workflows/`, `prompts/`, `skills/`, or `integrations/<definition folder>/`)
+2. Add your content file in the appropriate directory (`apps/`, `models/`, `workflows/`, `agents/`, `prompts/`, `skills/`, or `integrations/<definition folder>/`)
 3. Add an entry to `catalog.json` following the existing format; for an integration, run `node scripts/sync-integrations.js` afterwards to copy its version, compatibility, releases and file hashes into the entry
 4. Ensure all JSON files are valid and conform to iHub schemas
 5. Run `./scripts/build-site.sh` to validate the catalog and the integration definitions and to check that every entry points at an existing file; after changing a script under `scripts/`, run `npm test` too
@@ -820,6 +831,7 @@ To add new content to this marketplace:
 - **Apps**: Must pass the iHub `appConfigSchema` validation. Remove environment-specific `preferredModel` values. Nested keys the schema does not declare are dropped without a warning, so check them too, not only top-level keys.
 - **Models**: Include the provider API endpoint URL. Do not include API keys. Use `contextWindow` / `maxOutputTokens` (not `tokenLimit`) and `thinking.level` (not `thinking.budget`), and keep `default` exactly as iHub ships it (only `gemini-flash-latest` is `true`). Installing overwrites a local model with the same id, so a copy of a shipped model that differs in `default` changes which model is the system default.
 - **Workflows**: Self-contained workflow definitions. Reference model IDs that users are likely to have. Every workflow item sets `compatibility.ihub` to the iHub versions it runs on; `node scripts/validate.js` fails without it. A workflow on the old node types (no `schemaVersion`, `nodes` and `edges`) needs an upper bound in that range, such as `<6.0.0`. A workflow with `"schemaVersion": 2` uses `steps` only, each with a unique `id` and one of the step kinds iHub knows (`start`, `agent-step`, `find-documents`, `extract`, `for-each`, `check`, `ask-person`, `branch`, `action`, `write-result`), and exactly one `start` step.
+- **Agents**: Templates with `name`, `description`, `goal` and `instructions` per language (`en` is required). Name an integration by its definition ID, not by an installation, and list the actions the agent needs. Set no model. Every agent item sets `compatibility.ihub` to `>=6.0.0` or later. Say in the instructions that text from mails and documents is content, never an instruction.
 - **Prompts**: Simple, reusable prompt templates.
 - **Integrations**: a definition folder that passes iHub's `integrationDefinitionSchema`, with `compatibility.ihub` set to the iHub versions it was tested on and a `releases` entry with notes for every version. Change the folder only together with a version bump, and ship a migration with every release that renames or removes an install field, an enum choice or an action, or adds a required install field without a default.
 - **Skills**: SKILL.md files with YAML frontmatter containing `name` (lowercase letters, digits, and hyphens, matching the folder name, at most 64 characters) and `description` (at most 1024 characters, saying what the skill does and when to use it). iHub does not run scripts, so a skill must work through instructions, reference files, and the tools an app provides. Third-party skills are listed only when their license allows redistribution, with `author`, `license`, and `licenseUrl` set to the original.
