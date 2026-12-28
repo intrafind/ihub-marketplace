@@ -246,7 +246,7 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 
 > **Note:** Model configurations include API endpoints but no API keys. An installed model uses the API key of its provider — set it under **Admin → Providers** or as an environment variable (e.g. `GOOGLE_API_KEY`) in your iHub Apps instance. A model that replaces an existing one keeps that one's API key.
 
-### Workflows (13)
+### Workflows (14)
 
 | ID | Name | Description |
 |----|------|-------------|
@@ -272,11 +272,12 @@ Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate
 
 They are marked `"compatibility": { "ihub": ">=6.0.0" }`, the first release that ships the step engine.
 
-One workflow is new, with steps only and the same range:
+Two workflows are new, with steps only and the same range:
 
 | ID | Name | Needs |
 |----|------|-------|
 | `answer-mailbox` | Answer a mailbox: sort, draft, approve, save | The Outlook Mail integration |
+| `prepare-meetings` | Prepare my meetings: the day's calendar with a briefing for each meeting | The Outlook Mail integration with **Read people's own calendars** switched on |
 
 To set up `answer-mailbox` in iHub:
 
@@ -287,6 +288,14 @@ To set up `answer-mailbox` in iHub:
 5. Change the categories and the instructions in the first step to fit your mailbox.
 
 The workflow never sends mail. An approved answer waits as a draft in Outlook.
+
+To set up `prepare-meetings` in iHub:
+
+1. Install **Outlook Mail** with the ID `outlook-mail` and switch on **Read people's own calendars**. With another ID, choose the action again in **Read the calendar** and the tools again in **Prepare the meeting**.
+2. Install the workflow. In the step **Which day**, change the default of **Time zone** if your people are not in `Europe/Berlin`.
+3. Each person connects their Microsoft account under **Settings → Integrations** and starts the workflow, or names it with **@** in a chat.
+
+The workflow only reads. It prepares at most 15 events of the day that have other attendees. A schedule under **Admin → Workflows** runs as the admin who saved it, so it prepares only that admin's own meetings. For a briefing every morning, each person can create a scheduled task instead, with the prompt "Prepare me for today's meetings".
 
 ### Prompts (5)
 
