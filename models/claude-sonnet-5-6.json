@@ -1,0 +1,36 @@
+{
+  "id": "claude-sonnet-5-6",
+  "modelId": "claude-sonnet-5-6",
+  "name": {
+    "en": "Claude Sonnet 5.6",
+    "de": "Claude Sonnet 5.6"
+  },
+  "description": {
+    "en": "Anthropic's best combination of speed and intelligence for well-scoped coding, agent and enterprise workloads, with a 1M token context window. Successor of Claude Sonnet 5.5 at the same price. Adaptive thinking is always on.",
+    "de": "Anthropics beste Kombination aus Geschwindigkeit und Intelligenz für klar umrissene Coding-, Agenten- und Unternehmensaufgaben mit 1 Mio. Token Kontextfenster. Nachfolger von Claude Sonnet 5.5 zum selben Preis. Adaptives Denken ist immer aktiv."
+  },
+  "url": "https://api.anthropic.com/v1/messages",
+  "provider": "anthropic",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "auto",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsTemperature": false,
+  "hint": {
+    "message": {
+      "en": "Claude Sonnet 5.6 rejects forced tool choice, so apps that define an output schema (structured output) can fail on this model.",
+      "de": "Claude Sonnet 5.6 lehnt eine erzwungene Tool-Auswahl ab; Apps mit Ausgabeschema (strukturierte Ausgabe) können mit diesem Modell fehlschlagen."
+    },
+    "level": "warning"
+  },
+  "contentMarking": {
+    "text": {
+      "by": "provider",
+      "scheme": "synthid-text",
+      "statementRef": "Anthropic, How Claude marks AI-generated content: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+    }
+  },
+  "enabled": false,
+  "default": false
+}

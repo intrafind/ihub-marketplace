@@ -6,8 +6,8 @@
     "de": "Claude Opus 5.5"
   },
   "description": {
-    "en": "Anthropic's recommended model for most workloads: long-running agentic coding and knowledge work. Adaptive thinking is always on.",
-    "de": "Anthropics empfohlenes Modell für die meisten Aufgaben: langlaufendes agentisches Coding und Wissensarbeit. Adaptives Denken ist immer aktiv."
+    "en": "Anthropic's previous Opus model for long-running agentic coding and knowledge work, succeeded by Claude Opus 5.6. Does not require 30-day data retention. Adaptive thinking is always on.",
+    "de": "Anthropics bisheriges Opus-Modell für langlaufendes agentisches Coding und Wissensarbeit, abgelöst durch Claude Opus 5.6. Setzt keine 30-tägige Datenspeicherung voraus. Adaptives Denken ist immer aktiv."
   },
   "url": "https://api.anthropic.com/v1/messages",
   "provider": "anthropic",

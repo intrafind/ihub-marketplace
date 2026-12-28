@@ -179,7 +179,7 @@ Apps marked with *file upload* work best when users upload their own reference m
 | `personal-coach` | Personal Coach | Miscellaneous | utility | — |
 | `ai-use-case-finder` | AI Use Case Finder | Miscellaneous | utility | — |
 
-### Models (56)
+### Models (58)
 
 Model configurations mirror the defaults shipped with the current iHub Apps release. Gemini models start at Gemini 3; iHub no longer supports Gemini 2.x.
 
@@ -194,6 +194,8 @@ Model configurations mirror the defaults shipped with the current iHub Apps rele
 | `gpt-6-astra` | GPT-6 Astra | OpenAI (Responses API) |
 | `gpt-4.1` | GPT-4.1 (deprecated, shutdown January 14, 2027) | OpenAI |
 | `claude-fable-5-2` | Claude Fable 5.2 | Anthropic |
+| `claude-opus-5-6` | Claude Opus 5.6 | Anthropic |
+| `claude-sonnet-5-6` | Claude Sonnet 5.6 | Anthropic |
 | `claude-opus-5-5` | Claude Opus 5.5 | Anthropic |
 | `claude-sonnet-5-5` | Claude Sonnet 5.5 | Anthropic |
 | `claude-haiku-5-5` | Claude Haiku 5.5 | Anthropic |
