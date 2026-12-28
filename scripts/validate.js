@@ -150,7 +150,8 @@ for (const item of items) {
 // edges and runs on the old engine, which a later iHub release removes; a file
 // with `schemaVersion: 2` uses steps. Every workflow item names the iHub
 // versions it runs on in `compatibility.ihub`, so iHub refuses one it cannot
-// run; an item on the old node types needs an upper bound there.
+// run; an item on the old node types needs an upper bound there. A workflow
+// that iHub 6 ships itself is not offered here again.
 
 /** The step kinds of a version 2 workflow, as iHub's step schema accepts them. */
 const WORKFLOW_STEP_KINDS = new Set([
@@ -164,6 +165,34 @@ const WORKFLOW_STEP_KINDS = new Set([
   'branch',
   'action',
   'write-result'
+]);
+
+/**
+ * The workflows iHub 6 ships itself (`server/defaults/workflows` in ihub-apps),
+ * and the ids their copies once had here. Installing a copy would replace the
+ * shipped one, and the copy would no longer follow iHub's own updates.
+ */
+const SHIPPED_WITH_IHUB_6 = new Set([
+  'approval-workflow',
+  'autonomous-research',
+  'claude-style-agent',
+  'claude-style-agent-phased',
+  'corpus-analysis',
+  'document-analysis',
+  'iterative-research-human',
+  'knowledge-qa',
+  'law-consultation-ifinder',
+  'law-consultation-upload',
+  'meeting-minutes',
+  'research-assistant',
+  'summary-and-reply',
+  'topic-deep-dive',
+  // ids of the former copies
+  'approval-example',
+  'document-analysis-steps',
+  'iterative-research',
+  'knowledge-qa-steps',
+  'research-assistant-steps'
 ]);
 
 /** Whether every alternative of a semver range has an upper bound (`<`, `<=`, `^`, `~`, `x`, a hyphen or an exact version). */
@@ -241,6 +270,10 @@ for (const item of items.filter(entry => entry.type === 'workflow')) {
     continue;
   }
   for (const problem of workflowProblems(workflow, range)) fail(`${label}: ${problem}`);
+  if (workflow?.schemaVersion === 2) {
+    const shipped = [item.name, workflow.id].find(id => SHIPPED_WITH_IHUB_6.has(id));
+    if (shipped) fail(`${label}: iHub 6 ships "${shipped}" itself; offer only workflows it does not have`);
+  }
 }
 
 // ---------------------------------------------------------------------------
