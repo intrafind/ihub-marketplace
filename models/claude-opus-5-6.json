@@ -1,0 +1,36 @@
+{
+  "id": "claude-opus-5-6",
+  "modelId": "claude-opus-5-6",
+  "name": {
+    "en": "Claude Opus 5.6",
+    "de": "Claude Opus 5.6"
+  },
+  "description": {
+    "en": "Anthropic's recommended model for most workloads: long-running agentic coding and knowledge work. Successor of Claude Opus 5.5 at the same price, 1M token context window. Adaptive thinking is always on. Requires 30-day data retention at Anthropic.",
+    "de": "Anthropics empfohlenes Modell für die meisten Aufgaben: langlaufendes agentisches Coding und Wissensarbeit. Nachfolger von Claude Opus 5.5 zum selben Preis, 1 Mio. Token Kontextfenster. Adaptives Denken ist immer aktiv. Setzt eine 30-tägige Datenspeicherung bei Anthropic voraus."
+  },
+  "url": "https://api.anthropic.com/v1/messages",
+  "provider": "anthropic",
+  "contextWindow": 1000000,
+  "maxOutputTokens": 128000,
+  "supportsTools": "auto",
+  "supportsVision": true,
+  "supportsImages": true,
+  "supportsTemperature": false,
+  "hint": {
+    "message": {
+      "en": "Claude Opus 5.6 requires 30-day data retention at Anthropic: organizations with zero data retention get an error unless Anthropic has made them eligible. It rejects forced tool choice, so apps that define an output schema (structured output) can fail on this model.",
+      "de": "Claude Opus 5.6 setzt eine 30-tägige Datenspeicherung bei Anthropic voraus: Organisationen mit Zero Data Retention erhalten einen Fehler, sofern Anthropic sie nicht dafür zugelassen hat. Das Modell lehnt eine erzwungene Tool-Auswahl ab; Apps mit Ausgabeschema (strukturierte Ausgabe) können mit diesem Modell fehlschlagen."
+    },
+    "level": "warning"
+  },
+  "contentMarking": {
+    "text": {
+      "by": "provider",
+      "scheme": "synthid-text",
+      "statementRef": "Anthropic, How Claude marks AI-generated content: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+    }
+  },
+  "enabled": false,
+  "default": false
+}

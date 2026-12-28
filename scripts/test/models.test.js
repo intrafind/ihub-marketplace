@@ -49,12 +49,14 @@ const ANTHROPIC_MARKED = [
   'claude-mythos-5-2',
   'claude-mythos-5-1',
   'claude-mythos-5',
+  'claude-opus-5-6',
   'claude-opus-5-5',
   'claude-opus-5',
   'claude-opus-4-8',
   'claude-opus-4-7',
   'claude-opus-4-6',
   'claude-opus-4-5',
+  'claude-sonnet-5-6',
   'claude-sonnet-5-5',
   'claude-sonnet-5',
   'claude-sonnet-4-6',
@@ -174,7 +176,7 @@ describe('model capabilities', () => {
   const byId = id => all.find(({ model }) => model.id === id)?.model;
 
   it('offers the current Claude lineup, each with a 1M context and 128K output', () => {
-    for (const id of ['claude-fable-5-2', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']) {
+    for (const id of ['claude-fable-5-2', 'claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5']) {
       const model = byId(id);
       assert.ok(model, `${id} is missing`);
       assert.equal(model.modelId, id);
@@ -183,9 +185,19 @@ describe('model capabilities', () => {
       assert.equal(model.supportsTemperature, false, id);
     }
     // Earlier 5-series models allow the same 128K output.
-    for (const id of ['claude-fable-5-1', 'claude-opus-5', 'claude-sonnet-5']) {
+    for (const id of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-fable-5-1', 'claude-opus-5', 'claude-sonnet-5']) {
       assert.equal(byId(id).maxOutputTokens, 128000, id);
     }
+  });
+
+  it('warns on Claude Opus 5.6 and Sonnet 5.6 about what their API rejects', () => {
+    // Both answer a forced tool choice with a 400; iHub forces one for an output schema.
+    for (const id of ['claude-opus-5-6', 'claude-sonnet-5-6']) {
+      assert.equal(byId(id).hint?.level, 'warning', id);
+      assert.match(byId(id).hint.message.en, /output schema/, id);
+      assert.equal(byId(id).enabled, false, id);
+    }
+    assert.match(byId('claude-opus-5-6').hint.message.en, /30-day data retention/);
   });
 
   it('offers the current Gemini 4 and Nano Banana models', () => {
@@ -274,8 +286,8 @@ describe('model capabilities', () => {
     assert.match(byId('gemini-3.1-flash-image').description.en, /Deprecated/);
   });
 
-  it('points the Voxtral realtime model at Voxtral 3, not at the deprecated 2602 version', () => {
-    assert.equal(byId('voxtral-mini-transcribe-realtime').modelId, 'voxtral-mini-transcribe-realtime-3-0');
+  it('points the Voxtral realtime model at Voxtral 3.1, not at the deprecated 2602 version', () => {
+    assert.equal(byId('voxtral-mini-transcribe-realtime').modelId, 'voxtral-mini-transcribe-realtime-3-1');
   });
 
   it('offers Gemini Transcribe 1 next to the 3.5 models it upgrades', () => {

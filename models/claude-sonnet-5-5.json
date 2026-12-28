@@ -6,8 +6,8 @@
     "de": "Claude Sonnet 5.5"
   },
   "description": {
-    "en": "Anthropic's best combination of speed and intelligence for everyday and enterprise workloads, with a 1M token context window.",
-    "de": "Anthropics beste Kombination aus Geschwindigkeit und Intelligenz für Alltags- und Unternehmensaufgaben mit 1 Mio. Token Kontextfenster."
+    "en": "Anthropic's previous Sonnet model for everyday and enterprise workloads, succeeded by Claude Sonnet 5.6, with a 1M token context window.",
+    "de": "Anthropics bisheriges Sonnet-Modell für Alltags- und Unternehmensaufgaben, abgelöst durch Claude Sonnet 5.6, mit 1 Mio. Token Kontextfenster."
   },
   "url": "https://api.anthropic.com/v1/messages",
   "provider": "anthropic",

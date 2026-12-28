@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "quantizations": [
     {
       "id": "q8",
@@ -245,6 +245,410 @@
     }
   ],
   "models": [
+    {
+      "id": "ling-3.3-flash",
+      "name": "Ling-3.3-flash",
+      "family": "Ling",
+      "vendor": "inclusionAI (Ant Group)",
+      "country": "CN",
+      "released": "2026-12-24",
+      "huggingface": "inclusionAI/Ling-3.3-flash",
+      "architecture": "moe",
+      "paramsB": 564.5,
+      "activeParamsB": 25,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "reasoning",
+        "vision-documents",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Native multimodal mixture-of-experts model (card: 560B parameters, 25B active) with text, image and video input and a 1-million-token context. The card reports an Artificial Analysis Intelligence Index of 41 (Ling-3.2-flash: 30), better document understanding (GDP.pdf 24.8% to 38.0%) and a hallucination rate down from 34.7% to 20.8%. Thinking is on by default and can be switched off per request.",
+        "de": "Nativ multimodales Mixture-of-Experts-Modell (laut Karte 560 Mrd. Parameter, 25 Mrd. aktiv) mit Text-, Bild- und Videoeingabe und 1 Mio. Token Kontext. Die Modellkarte nennt einen Artificial-Analysis-Intelligence-Index von 41 (Ling-3.2-flash: 30), besseres Dokumentenverständnis (GDP.pdf 24,8 % auf 38,0 %) und eine von 34,7 % auf 20,8 % gesunkene Halluzinationsrate. Das Denken ist standardmäßig aktiv und pro Anfrage abschaltbar."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and sell the model for any purpose, including commercially, as long as the copyright and license notice is kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, weitergegeben und verkauft werden, solange Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: 1M context on 8 GPUs of the 141 GB class (H200, B200) or on 4 GB300 GPUs, with SGLang or vLLM.",
+        "de": "Laut Modellkarte 1 Mio. Token Kontext auf 8 GPUs der 141-GB-Klasse (H200, B200) oder auf 4 GB300-GPUs, mit SGLang oder vLLM."
+      },
+      "serving": [
+        "SGLang",
+        "vLLM"
+      ],
+      "quantized": {
+        "gguf": "Xylolabs/Ling-3.3-flash-GGUF",
+        "other": [
+          {
+            "repo": "Xylolabs/Ling-3.3-flash-NVFP4",
+            "format": "NVFP4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hy4.1-flash",
+      "name": "Hy4.1 flash",
+      "family": "Hy4 (Tencent Hunyuan)",
+      "vendor": "Tencent",
+      "country": "CN",
+      "released": "2026-12-24",
+      "huggingface": "tencent/Hy4.1-flash",
+      "architecture": "moe",
+      "paramsB": 220.3,
+      "activeParamsB": 12,
+      "nativePrecision": "bf16",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "long-context",
+        "vision-documents",
+        "general"
+      ],
+      "strengths": {
+        "en": "Successor of Hy4 flash at the same size: 220B parameters in total (64B of them n-gram embedding parameters) with 12B active, a 1-million-token context and text and image input. The card reports large gains in editing slides, documents and spreadsheets, in front-end development and in computer use (OSWorld 2.1: 74.9%, up 6.8 points). Reasoning is on by default and can be switched off.",
+        "de": "Nachfolger von Hy4 flash in derselben Größe: 220 Mrd. Parameter insgesamt (davon 64 Mrd. N-Gramm-Embedding-Parameter), 12 Mrd. aktiv, 1 Mio. Token Kontext und Text- und Bildeingabe. Die Modellkarte nennt deutliche Fortschritte beim Bearbeiten von Folien, Dokumenten und Tabellen, bei der Frontend-Entwicklung und bei der Computernutzung (OSWorld 2.1: 74,9 %, plus 6,8 Punkte). Das Denken ist standardmäßig aktiv und abschaltbar."
+      },
+      "license": {
+        "name": "Tencent Hy License 1.0",
+        "spdx": null,
+        "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "Apache-2.0-style duties on redistribution: give recipients a copy of the license, mark modified files, and keep copyright, patent, trademark and attribution notices (and the NOTICE file, if any). Fine-tuned, quantized, distilled, merged or pruned versions count as derivative works.",
+            "If you operate a \"MaaS\" business (giving third parties remote access to model inference or fine-tuning, e.g. via API) and your aggregate worldwide gross revenue exceeds US$50 million in any consecutive 12 months (whether or not it comes from the model), you need a separate written license from Tencent before using the model or derivatives.",
+            "A MaaS operator also needs a separate license before using the model or derivatives in or for any product or service with more than 100 million monthly active users in any calendar month.",
+            "Internal use is exempt as long as neither the model, nor derivatives, nor their outputs are made available to third parties.",
+            "Not counted as MaaS: end-user products whose model capabilities are confined to specific features or workflows without general-purpose model access, and merely relaying requests to an independently operated third-party model service.",
+            "Terms you add for derivatives must not remove or limit the MaaS terms, which bind every recipient. Patent licenses end if you sue alleging that the model infringes a patent."
+          ],
+          "de": [
+            "Weitergabepflichten wie bei Apache 2.0: Empfängern eine Kopie der Lizenz mitgeben, geänderte Dateien kennzeichnen sowie Urheberrechts-, Patent-, Marken- und Zuschreibungshinweise (und eine vorhandene NOTICE-Datei) erhalten. Feinabgestimmte, quantisierte, destillierte, zusammengeführte oder beschnittene Fassungen gelten als abgeleitete Werke.",
+            "Wer ein „MaaS“-Geschäft betreibt (Dritten Fernzugriff auf Inferenz oder Fine-Tuning geben, etwa per API) und als Gruppe weltweit in zwölf aufeinanderfolgenden Monaten mehr als 50 Millionen US-Dollar Bruttoumsatz erzielt (gleich ob aus dem Modell oder nicht), braucht vor der Nutzung des Modells oder seiner Ableitungen eine gesonderte schriftliche Lizenz von Tencent.",
+            "Ein MaaS-Betreiber braucht außerdem eine gesonderte Lizenz, bevor er Modell oder Ableitungen in oder für ein Produkt oder einen Dienst mit mehr als 100 Millionen monatlich aktiven Nutzern in einem Kalendermonat einsetzt.",
+            "Die interne Nutzung ist ausgenommen, solange weder Modell noch Ableitungen noch deren Ausgaben Dritten zugänglich gemacht werden.",
+            "Nicht als MaaS zählen Endnutzerprodukte, in denen die Modellfähigkeiten auf einzelne Funktionen oder Abläufe beschränkt sind und kein allgemeiner Modellzugriff besteht, sowie das bloße Weiterleiten von Anfragen an einen unabhängig betriebenen fremden Modelldienst.",
+            "Eigene Bedingungen für Ableitungen dürfen die MaaS-Regeln nicht aufheben oder einschränken; sie gelten für jeden Empfänger. Patentlizenzen enden, wenn Sie klagen und behaupten, das Modell verletze ein Patent."
+          ]
+        },
+        "summary": {
+          "en": "Apache-2.0-based terms allow use, modification, redistribution and commercial deployment; operators of a model-as-a-service business with more than 50 million US dollars revenue (or a product with more than 100 million monthly users) need a separate license from Tencent, internal use is exempt.",
+          "de": "Auf Apache 2.0 beruhende Bedingungen erlauben Nutzung, Veränderung, Weitergabe und kommerziellen Betrieb; Betreiber eines Model-as-a-Service-Geschäfts mit mehr als 50 Millionen US-Dollar Umsatz (oder eines Produkts mit mehr als 100 Millionen monatlichen Nutzern) brauchen eine gesonderte Lizenz von Tencent, die interne Nutzung ist ausgenommen."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the vLLM and SGLang examples serve Hy4.1-flash-INT4 with tensor parallelism across 8 GPUs (prebuilt images vllm/vllm-openai:hy41-flash and lmsysorg/sglang:hy4.1-flash); a built-in DFly2.1 drafter (0.85B parameters) supports speculative decoding.",
+        "de": "Laut Modellkarte bedienen die vLLM- und SGLang-Beispiele Hy4.1-flash-INT4 mit Tensor-Parallelität über 8 GPUs (fertige Images vllm/vllm-openai:hy41-flash und lmsysorg/sglang:hy4.1-flash); ein eingebauter DFly2.1-Drafter (0,85 Mrd. Parameter) unterstützt spekulatives Dekodieren."
+      },
+      "serving": [
+        "vLLM",
+        "SGLang",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "AngelSlim/Hy4.1-flash-GGUF",
+        "other": [
+          {
+            "repo": "tencent/Hy4.1-flash-INT4",
+            "format": "INT4 (official)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "family": "GLM-5",
+      "vendor": "Z.ai (Zhipu AI)",
+      "country": "CN",
+      "released": "2026-12-23",
+      "huggingface": "zai-org/GLM-5.4",
+      "architecture": "moe",
+      "paramsB": 754.0,
+      "activeParamsB": null,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "yes",
+      "languages": {
+        "count": 2,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "coding",
+        "agents",
+        "reasoning",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Z.ai's flagship and its first Loop Transformer: a shared block of layers runs twice per token, which deepens the reasoning without more parameters. First GLM flagship with image and video input, 1-million-token context. Z.ai compares it with models of 2 to 3 trillion parameters and names overly long thinking loops as a limitation.",
+        "de": "Z.ais Spitzenmodell und dessen erster Loop Transformer: Ein gemeinsamer Block von Schichten läuft pro Token zweimal, was das Reasoning ohne zusätzliche Parameter vertieft. Erstes GLM-Spitzenmodell mit Bild- und Videoeingabe, 1 Mio. Token Kontext. Z.ai vergleicht es mit Modellen mit 2 bis 3 Billionen Parametern und nennt überlange Denkschleifen als Einschränkung."
+      },
+      "license": {
+        "name": "GLM-5.4 License",
+        "spdx": null,
+        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+        "category": "conditional",
+        "commercialUse": "conditions",
+        "selfHosting": "yes",
+        "offerAsService": "conditions",
+        "modifications": "yes",
+        "conditions": {
+          "en": [
+            "Keep the copyright notice and the permission notice in all copies or substantial portions.",
+            "Use must comply with applicable laws and regulations.",
+            "If you or an affiliate operate a \"Model as a Service\" business (third-party access to inference or fine-tuning, e.g. via API, with meaningful control over inputs, parameters or training data) and the group's aggregate revenue exceeds 1 billion US dollars over any consecutive 12 months, you must pass Z.AI's security review before any commercial use of the model or derivatives.",
+            "Not counted as Model as a Service: end-user products with model capabilities embedded in specific features or harnesses, and mere relaying of requests to models hosted by others."
+          ],
+          "de": [
+            "Urheberrechts- und Lizenzhinweis müssen in allen Kopien oder wesentlichen Teilen erhalten bleiben.",
+            "Die Nutzung muss geltendem Recht entsprechen.",
+            "Wer selbst oder über verbundene Unternehmen ein „Model as a Service“-Geschäft betreibt (Zugriff Dritter auf Inferenz oder Fine-Tuning, etwa per API, mit wesentlicher Kontrolle über Eingaben, Parameter oder Trainingsdaten) und als Gruppe in zwölf aufeinanderfolgenden Monaten mehr als 1 Milliarde US-Dollar Umsatz erzielt, muss vor jeder kommerziellen Nutzung des Modells oder seiner Ableitungen eine Sicherheitsprüfung von Z.AI bestehen.",
+            "Nicht als Model as a Service gelten Endnutzerprodukte, in denen das Modell nur in einzelne Funktionen eingebettet ist, sowie das bloße Weiterleiten von Anfragen an fremd gehostete Modelle."
+          ]
+        },
+        "summary": {
+          "en": "MIT-style terms allow use, modification, redistribution and commercial deployment; only model-as-a-service operators with group revenue above 1 billion US dollars per 12 months need to pass a Z.AI security review first.",
+          "de": "MIT-ähnliche Bedingungen erlauben Nutzung, Veränderung, Weitergabe und kommerziellen Betrieb; nur Model-as-a-Service-Anbieter mit mehr als 1 Milliarde US-Dollar Gruppenumsatz in zwölf Monaten müssen zuvor eine Sicherheitsprüfung von Z.AI bestehen."
+        },
+        "gated": false
+      },
+      "vendorHardware": null,
+      "serving": [
+        "SGLang",
+        "vLLM",
+        "TokenSpeed",
+        "Transformers"
+      ],
+      "quantized": {
+        "gguf": "shardiolabs/GLM-5.4-GGUF",
+        "other": [
+          {
+            "repo": "zai-org/GLM-5.4-BF16",
+            "format": "BF16 (official full precision)"
+          },
+          {
+            "repo": "RadixArk/GLM-5.4-NVFP4",
+            "format": "NVFP4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nvidia-nemotron-labs-dory2.0-4b",
+      "name": "Nemotron-Labs Dory2.0 4B",
+      "family": "Nemotron Dory",
+      "vendor": "NVIDIA",
+      "country": "US",
+      "released": "2026-12-22",
+      "huggingface": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "architecture": "dense",
+      "paramsB": 4.12,
+      "activeParamsB": null,
+      "nativePrecision": "bf16",
+      "contextWindow": 262144,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "toggle",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": 1,
+        "german": "no"
+      },
+      "bestFor": [
+        "reasoning",
+        "on-device",
+        "math-science"
+      ],
+      "strengths": {
+        "en": "Small looped language model: a shared block of layers runs one to four times per token, adjustable at inference, so one checkpoint trades speed for accuracy (AIME25 74.8 with one loop, 94.6 with four). NVIDIA recommends two loops; more loops lower the tokens per second, which the speed estimate on this page does not include. English only, 256K context.",
+        "de": "Kleines Looped-Sprachmodell: Ein gemeinsamer Block von Schichten läuft ein- bis viermal pro Token, bei der Inferenz einstellbar, sodass ein Checkpoint Geschwindigkeit gegen Genauigkeit tauscht (AIME25 74,8 mit einem Durchlauf, 94,6 mit vier). NVIDIA empfiehlt zwei Durchläufe; mehr Durchläufe senken die Token pro Sekunde, was die Geschwindigkeitsschätzung dieser Seite nicht berücksichtigt. Nur Englisch, 256K Kontext."
+      },
+      "license": {
+        "name": "OpenMDW 1.1",
+        "spdx": null,
+        "url": "https://openmdw.ai/license/1-1/",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, host and redistribute the model and all related materials without restriction, including commercially, as long as the license and notices travel with any distribution.",
+          "de": "Das Modell und alle zugehörigen Materialien dürfen ohne Einschränkung, auch kommerziell, genutzt, verändert, betrieben und weitergegeben werden, solange Lizenztext und Hinweise bei einer Weitergabe beiliegen."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: supports NVIDIA Hopper and Blackwell, tested on H100. vLLM support is still under review, until then a vLLM branch is needed; llama.cpp runs the GGUF export.",
+        "de": "Laut Modellkarte unterstützt auf NVIDIA Hopper und Blackwell, getestet auf H100. Die vLLM-Unterstützung ist noch in Prüfung, bis dahin ist ein vLLM-Branch nötig; llama.cpp nutzt den GGUF-Export."
+      },
+      "serving": [
+        "vLLM",
+        "llama.cpp"
+      ],
+      "quantized": {
+        "gguf": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+        "other": [
+          {
+            "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+            "format": "NVFP4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "intellect-4",
+      "name": "INTELLECT-4",
+      "family": "INTELLECT",
+      "vendor": "Prime Intellect",
+      "country": "US",
+      "released": "2026-12-18",
+      "huggingface": "PrimeIntellect/INTELLECT-4",
+      "architecture": "moe",
+      "paramsB": 284.3,
+      "activeParamsB": 13,
+      "nativePrecision": "fp8",
+      "contextWindow": 1048576,
+      "maxOutputTokens": null,
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "reasoning": "always",
+      "toolCalling": "yes",
+      "structuredOutput": "unknown",
+      "languages": {
+        "count": null,
+        "german": "unknown"
+      },
+      "bestFor": [
+        "agents",
+        "coding",
+        "long-context"
+      ],
+      "strengths": {
+        "en": "Post-trained from DeepSeek-V4-Flash-Base for long-running agent work: it writes Python in a persistent kernel, calls tools from code, compacts its own context and delegates to sub-agents. Works best in Prime Intellect's own Prime Agent harness, which the card's scores use. 284B parameters, 13B active, 1M-token context, text only, reasoning effort low, high or max.",
+        "de": "Aus DeepSeek-V4-Flash-Base für lang laufende Agentenarbeit nachtrainiert: schreibt Python in einem dauerhaften Kernel, ruft Tools aus dem Code auf, verdichtet den eigenen Kontext und delegiert an Sub-Agenten. Am besten in Prime Intellects eigener Umgebung Prime Agent, auf der auch die Werte der Modellkarte beruhen. 284 Mrd. Parameter, 13 Mrd. aktiv, 1 Mio. Token Kontext, nur Text, Denkstärke low, high oder max."
+      },
+      "license": {
+        "name": "MIT",
+        "spdx": "MIT",
+        "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4/blob/main/LICENSE",
+        "category": "permissive",
+        "commercialUse": "yes",
+        "selfHosting": "yes",
+        "offerAsService": "yes",
+        "modifications": "yes",
+        "conditions": {
+          "en": [],
+          "de": []
+        },
+        "summary": {
+          "en": "You may use, modify, redistribute and sell the model for any purpose, including commercially, as long as the copyright and license notice is kept.",
+          "de": "Das Modell darf für beliebige Zwecke, auch kommerziell, genutzt, verändert, weitergegeben und verkauft werden, solange Urheber- und Lizenzhinweis erhalten bleiben."
+        },
+        "gated": false
+      },
+      "vendorHardware": {
+        "en": "Card: the vLLM example uses tensor parallelism across 4 GPUs; needs a vLLM nightly build until vLLM 0.37.0.",
+        "de": "Laut Modellkarte nutzt das vLLM-Beispiel Tensor-Parallelität über 4 GPUs; bis vLLM 0.37.0 ist ein Nightly-Build nötig."
+      },
+      "serving": [
+        "vLLM"
+      ],
+      "quantized": {
+        "gguf": "Xylolabs/INTELLECT-4-GGUF",
+        "other": [
+          {
+            "repo": "PrimeIntellect/INTELLECT-4-BF16",
+            "format": "BF16 (official)"
+          },
+          {
+            "repo": "Xylolabs/INTELLECT-4-NVFP4",
+            "format": "NVFP4"
+          }
+        ]
+      }
+    },
     {
       "id": "muse-glimmer-1.5-30b",
       "name": "Muse Glimmer 1.5 30B",
