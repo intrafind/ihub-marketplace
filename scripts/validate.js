@@ -244,6 +244,60 @@ for (const item of items.filter(entry => entry.type === 'workflow')) {
 }
 
 // ---------------------------------------------------------------------------
+// agents: templates that people start their own agent from
+
+/** The keys iHub accepts in an agent file; it refuses any other. */
+const AGENT_KEYS = new Set([
+  'id', 'enabled', 'order', 'icon', 'name', 'description', 'goal', 'instructions', 'mode', 'planApproval', 'tools'
+]);
+/** The texts of an agent and iHub's limit for each, in characters. */
+const AGENT_TEXTS = { name: 100, description: 500, goal: 4000, instructions: 20000 };
+
+/** The problems of one agent file. */
+function agentProblems(agent, name) {
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (!isObject(agent)) return ['the file does not hold an agent object'];
+  const problems = [];
+  if (agent.id !== name) problems.push(`id ${JSON.stringify(agent.id ?? null)} is not the catalog name`);
+  for (const key of Object.keys(agent)) {
+    if (!AGENT_KEYS.has(key)) problems.push(`unknown key "${key}"`);
+  }
+  for (const [field, max] of Object.entries(AGENT_TEXTS)) {
+    const texts = isObject(agent[field]) ? agent[field] : {};
+    if (typeof texts.en !== 'string') problems.push(`${field}.en is missing`);
+    for (const [language, text] of Object.entries(texts)) {
+      if (typeof text !== 'string' || !text.trim()) problems.push(`${field}.${language} is empty`);
+      else if (text.length > max) problems.push(`${field}.${language} is longer than ${max} characters`);
+    }
+  }
+  if (agent.mode !== undefined && !['free', 'planned'].includes(agent.mode)) {
+    problems.push(`unknown mode ${JSON.stringify(agent.mode)}`);
+  }
+  for (const [index, entry] of (agent.tools?.integrations ?? []).entries()) {
+    const named = typeof entry?.definition === 'string' && entry.definition.includes('/') && entry.name;
+    if (!named || !Array.isArray(entry.actions) || entry.actions.length === 0) {
+      problems.push(`tools.integrations[${index}] needs a definition ID, a name and actions`);
+    }
+  }
+  return problems;
+}
+
+for (const item of items.filter(entry => entry.type === 'agent')) {
+  const label = `agent/${item.name}`;
+  if (item.compatibility?.ihub === undefined) {
+    fail(`${label}: compatibility.ihub is missing; iHub before 6.0.0 cannot install agents`);
+  }
+  const file = item.source?.type === 'relative' ? path.join(ROOT, item.source.path) : null;
+  if (!file || !fs.existsSync(file)) continue;
+  try {
+    const agent = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const problem of agentProblems(agent, item.name)) fail(`${label}: ${problem}`);
+  } catch (error) {
+    fail(`${label}: ${item.source.path} is not valid JSON: ${error.message}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // definition migrations (declarative steps, and `module` steps from trusted registries)
 
 /** An install field key or an action name, as iHub's definition schema accepts it. */

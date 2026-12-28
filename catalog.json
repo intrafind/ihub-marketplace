@@ -2279,6 +2279,65 @@
       "source": { "type": "relative", "path": "workflows/answer-mailbox.json" }
     },
     {
+      "type": "workflow",
+      "name": "prepare-meetings",
+      "displayName": {
+        "en": "Prepare my meetings: the day's calendar with a briefing for each meeting",
+        "de": "Meetings vorbereiten: der Kalender des Tages mit einem Briefing je Meeting"
+      },
+      "description": {
+        "en": "Lists the meetings of a day from your own Outlook calendar, reads the invitation and related mail for each one, and writes a briefing: what it is about, what is open, what to have ready. It only reads. Needs the Outlook Mail integration with its calendar switched on.",
+        "de": "Listet die Meetings eines Tages aus dem eigenen Outlook-Kalender auf, liest zu jedem die Einladung und passende Mails und schreibt ein Briefing: worum es geht, was offen ist, was bereitliegen sollte. Es wird nur gelesen. Benötigt die Integration Outlook Mail mit eingeschaltetem Kalender."
+      },
+      "version": "1.0.0",
+      "compatibility": {
+        "ihub": ">=6.0.0"
+      },
+      "author": "IntraFind Software AG",
+      "category": "productivity",
+      "tags": [
+        "calendar",
+        "meetings",
+        "outlook",
+        "microsoft-365",
+        "workflow",
+        "steps"
+      ],
+      "icon": "calendar",
+      "license": "BSD-3-Clause-with-Mandatory-Attribution",
+      "licenseUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/LICENSE",
+      "source": {
+        "type": "relative",
+        "path": "workflows/prepare-meetings.json"
+      }
+    },
+    {
+      "type": "agent",
+      "name": "mail-calendar-assistant",
+      "displayName": {
+        "en": "Mail and calendar assistant",
+        "de": "Mail- und Kalenderassistent"
+      },
+      "description": {
+        "en": "Sorts your inbox, drafts answers and prepares you for your meetings, from your own Outlook mail and calendar. It saves drafts and sends nothing. Needs the Outlook Mail integration, with its calendar switched on for meetings.",
+        "de": "Ordnet Ihren Posteingang, entwirft Antworten und bereitet Sie auf Ihre Meetings vor, mit Ihren eigenen Outlook-Mails und Ihrem Kalender. Er speichert Entwürfe und sendet nichts. Benötigt die Integration Outlook Mail, für Meetings mit eingeschaltetem Kalender."
+      },
+      "version": "1.0.0",
+      "compatibility": {
+        "ihub": ">=6.0.0"
+      },
+      "author": "IntraFind Software AG",
+      "category": "productivity",
+      "tags": ["mail", "calendar", "meetings", "outlook", "microsoft-365", "agent"],
+      "icon": "mail",
+      "license": "BSD-3-Clause-with-Mandatory-Attribution",
+      "licenseUrl": "https://github.com/intrafind/ihub-marketplace/blob/main/LICENSE",
+      "source": {
+        "type": "relative",
+        "path": "agents/mail-calendar-assistant.json"
+      }
+    },
+    {
       "type": "prompt",
       "name": "summarize",
       "displayName": { "en": "Summarize Text", "de": "Text zusammenfassen" },
