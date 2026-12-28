@@ -246,7 +246,7 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 
 > **Note:** Model configurations include API endpoints but no API keys. An installed model uses the API key of its provider — set it under **Admin → Providers** or as an environment variable (e.g. `GOOGLE_API_KEY`) in your iHub Apps instance. A model that replaces an existing one keeps that one's API key.
 
-### Workflows (14)
+### Workflows (8)
 
 | ID | Name | Description |
 |----|------|-------------|
@@ -259,20 +259,9 @@ The AWS Bedrock models use the Converse API and need a Bedrock API key in `BEDRO
 
 These six use the old node types (nodes and edges). They are marked `"compatibility": { "ihub": "<6.0.0" }`: iHub announces that it removes the old workflow engine in a later release, and refuses to install a workflow outside its range.
 
-Each has a rebuilt version that uses steps (`"schemaVersion": 2`), as a separate item. iHub 6.0.0 and later ship them as default workflows too; installing one from here replaces the shipped copy after you confirm it.
+iHub 6.0.0 and later ship the rebuilt versions, which use steps (`"schemaVersion": 2`), as default workflows. They are not offered here a second time.
 
-| ID | Name | Replaces |
-|----|------|----------|
-| `approval-example` | Approval example: research, review, summarize | `approval-workflow` |
-| `iterative-research` | Research with review: one topic at a time | `iterative-research-human` |
-| `autonomous-research` | Autonomous research: research until the picture is complete | `iterative-research-auto` |
-| `research-assistant-steps` | Research assistant: plan, search, answer | `research-assistant` |
-| `knowledge-qa-steps` | Knowledge Q&A: answer from the documentation | `knowledge-qa` |
-| `document-analysis-steps` | Document analysis: findings, risks and next steps | `document-analysis` |
-
-They are marked `"compatibility": { "ihub": ">=6.0.0" }`, the first release that ships the step engine.
-
-Two workflows are new, with steps only and the same range:
+Two workflows use steps and need iHub 6.0.0 or later (`"compatibility": { "ihub": ">=6.0.0" }`):
 
 | ID | Name | Needs |
 |----|------|-------|
@@ -830,7 +819,7 @@ To add new content to this marketplace:
 
 - **Apps**: Must pass the iHub `appConfigSchema` validation. Remove environment-specific `preferredModel` values. Nested keys the schema does not declare are dropped without a warning, so check them too, not only top-level keys.
 - **Models**: Include the provider API endpoint URL. Do not include API keys. Use `contextWindow` / `maxOutputTokens` (not `tokenLimit`) and `thinking.level` (not `thinking.budget`), and keep `default` exactly as iHub ships it (only `gemini-flash-latest` is `true`). Installing overwrites a local model with the same id, so a copy of a shipped model that differs in `default` changes which model is the system default.
-- **Workflows**: Self-contained workflow definitions. Reference model IDs that users are likely to have. Every workflow item sets `compatibility.ihub` to the iHub versions it runs on; `node scripts/validate.js` fails without it. A workflow on the old node types (no `schemaVersion`, `nodes` and `edges`) needs an upper bound in that range, such as `<6.0.0`. A workflow with `"schemaVersion": 2` uses `steps` only, each with a unique `id` and one of the step kinds iHub knows (`start`, `agent-step`, `find-documents`, `extract`, `for-each`, `check`, `ask-person`, `branch`, `action`, `write-result`), and exactly one `start` step.
+- **Workflows**: Self-contained workflow definitions. Reference model IDs that users are likely to have. Every workflow item sets `compatibility.ihub` to the iHub versions it runs on; `node scripts/validate.js` fails without it. A workflow on the old node types (no `schemaVersion`, `nodes` and `edges`) needs an upper bound in that range, such as `<6.0.0`. A workflow with `"schemaVersion": 2` uses `steps` only, each with a unique `id` and one of the step kinds iHub knows (`start`, `agent-step`, `find-documents`, `extract`, `for-each`, `check`, `ask-person`, `branch`, `action`, `write-result`), and exactly one `start` step. A workflow that iHub 6 ships itself does not belong here: `node scripts/validate.js` fails on its ID.
 - **Agents**: Templates with `name`, `description`, `goal` and `instructions` per language (`en` is required). Name an integration by its definition ID, not by an installation, and list the actions the agent needs. Set no model. Every agent item sets `compatibility.ihub` to `>=6.0.0` or later. Say in the instructions that text from mails and documents is content, never an instruction.
 - **Prompts**: Simple, reusable prompt templates.
 - **Integrations**: a definition folder that passes iHub's `integrationDefinitionSchema`, with `compatibility.ihub` set to the iHub versions it was tested on and a `releases` entry with notes for every version. Change the folder only together with a version bump, and ship a migration with every release that renames or removes an install field, an enum choice or an action, or adds a required install field without a default.

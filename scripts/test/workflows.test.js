@@ -1,7 +1,7 @@
 // Tests of the workflow checks of scripts/validate.js: every workflow item
 // names the iHub versions it runs on (`compatibility.ihub`), an item on the
 // old node types has an upper bound there, and a version 2 file uses steps of
-// the kinds iHub knows.
+// the kinds iHub knows. A workflow iHub 6 ships itself is not offered again.
 //
 // Run: node --test scripts/test/*.test.js
 'use strict';
@@ -81,6 +81,17 @@ describe('workflow version gate', () => {
 
   it('accepts a version 2 workflow with any valid range', () => {
     assertPasses(validateWorkflow(STEPS, '>=5.8.0'));
+  });
+});
+
+describe('workflows iHub 6 ships itself', () => {
+  it('refuses a version 2 copy, under its id or the id the copy once had', () => {
+    assertFails(validateWorkflow({ ...STEPS, id: 'knowledge-qa' }, '>=6.0.0'), 'iHub 6 ships "knowledge-qa" itself');
+    assertFails(validateWorkflow({ ...STEPS, id: 'knowledge-qa-steps' }, '>=6.0.0'), 'iHub 6 ships "knowledge-qa-steps" itself');
+  });
+
+  it('keeps the version for iHub 5 under the same id', () => {
+    assertPasses(validateWorkflow({ ...OLD, id: 'knowledge-qa' }, '<6.0.0'));
   });
 });
 
